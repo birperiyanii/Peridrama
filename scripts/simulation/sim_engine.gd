@@ -1,0 +1,253 @@
+class_name SimEngine
+extends RefCounted
+## Karakter simülasyonunun yürütücüsü. Autoload'lara bağımlı değildir (test edilebilir);
+## olaylar sinyallerle dışarı verilir, GameState bunları dinler.
+##
+## Her tick: ihtiyaç -> duygu -> istek -> (Utility AI seçimi) -> Behavior Tree yürütme.
+## Çevrimdışı geçen süre catch_up() ile kontrollü adımlarla hesaplanır.
+## time_scale yalnızca geliştirme/test hızıdır (ihtiyaç ve aktivite hızı); saat, tarih ve
+## yaş gerçek zamanla ilerler.
+
+signal activity_started(activity_id: String)
+signal activity_finished(activity_id: String)
+signal memory_added(memory: Dictionary)
+signal journal_added(entry: Dictionary)
+signal desire_created(desire: Dictionary)
+signal suggestion_resolved(activity_id: String, result: String)
+
+var c: CharacterData
+var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var time_scale: float = 1.0
+var activities_finished: int = 0
+
+var _tree: BTNode = null
+var _start_urgency: float = 0.0
+var _day_check_timer: float = 0.0
+var _now: float = 0.0
+
+
+func _init(p_character: CharacterData, seed_value: int = 0) -> void:
+	c = p_character
+	if seed_value == 0:
+		rng.randomize()
+	else:
+		rng.seed = seed_value
+
+
+func tick(real_dt: float, now_unix: float) -> void:
+	_now = now_unix
+	var dt: float = real_dt * time_scale
+	NeedsSystem.tick(c, dt, false)
+	EmotionSystem.update(c, dt)
+	var created: Dictionary = DesireSystem.tick(c, rng, dt, now_unix)
+	if not created.is_empty():
+		desire_created.emit(created)
+	_decay_annoyance(dt)
+	_behave(dt, now_unix)
+	_day_check_timer += real_dt
+	if _day_check_timer >= 10.0:
+		_day_check_timer = 0.0
+		_check_day_roll(now_unix)
+
+
+# ---------------------------------------------------------------- davranış
+
+func _behave(dt: float, now_unix: float) -> void:
+	if c.current_activity == "":
+		_choose_and_start(now_unix)
+	if _tree == null:
+		_build_tree()
+	var status: int = _tree.tick({}, dt)
+	if status != BTNode.RUNNING:
+		_tree = null
+		c.current_activity = ""
+
+
+func _choose_and_start(now_unix: float) -> void:
+	var pick: Dictionary = UtilityAI.choose(c, rng, LifeClock.local_hour(now_unix), now_unix)
+	start_activity(str(pick["activity"]))
+
+
+func start_activity(id: String) -> void:
+	var def: Dictionary = ActivityDB.get_def(id)
+	if def.is_empty():
+		push_error("Bilinmeyen aktivite: %s" % id)
+		return
+	c.current_activity = id
+	c.activity_total = float(def["duration_sec"])
+	c.activity_remaining = c.activity_total
+	_tree = null
+	_start_urgency = ActivityDB.driver_urgency(c, id)
+	activity_started.emit(id)
+
+
+func _build_tree() -> void:
+	var seq := BTSequence.new()
+	seq.add(BTWait.new(float(PConfig.simulation()["behavior"]["approach_sec"])))
+	seq.add(BTAction.new(_bt_perform))
+	seq.add(BTAction.new(_bt_finish))
+	_tree = seq
+
+
+func _bt_perform(_ctx: Dictionary, dt: float) -> int:
+	var def: Dictionary = ActivityDB.get_def(c.current_activity)
+	if def.is_empty() or c.activity_total <= 0.0:
+		return BTNode.FAILURE
+	var step: float = minf(dt, c.activity_remaining)
+	var fraction: float = step / c.activity_total
+	NeedsSystem.apply_effects(c, def.get("effects", {}), fraction)
+	EmotionSystem.apply_impulses(c, def.get("emotion_impulses", {}), fraction)
+	c.activity_remaining -= step
+	if c.activity_remaining > 0.0:
+		return BTNode.RUNNING
+	return BTNode.SUCCESS
+
+
+func _bt_finish(_ctx: Dictionary, _dt: float) -> int:
+	var id: String = c.current_activity
+	var def: Dictionary = ActivityDB.get_def(id)
+	var valence: float = float(def.get("memory_valence", 0.0)) + 0.3 * _start_urgency + rng.randfn(0.0, 0.1)
+	valence = clampf(valence, -1.0, 1.0)
+	if id != "idle":
+		var m: Dictionary = MemorySystem.add(c, "activity", id, valence, 0.3 + 0.4 * absf(valence), _now)
+		memory_added.emit(m)
+	c.habits[id] = float(c.habits.get(id, 0.0)) + 1.0
+	DesireSystem.fulfill(c, id)
+	c.last_activity = id
+	activities_finished += 1
+	activity_finished.emit(id)
+	if id == "sleep":
+		_write_journal_if_due(_now, "day")
+	return BTNode.SUCCESS
+
+
+# ---------------------------------------------------------------- oyuncu önerisi
+
+## Oyuncu bir aktivite önerir; karakter kabul eder, reddeder, erteler veya kararsız kalır.
+func suggest(activity_id: String, now_unix: float) -> String:
+	var hour: float = LifeClock.local_hour(now_unix)
+	var evaluation: Dictionary = UtilityAI.evaluate_suggestion(c, activity_id, rng, hour, now_unix)
+	var result: String = str(evaluation["result"])
+	_apply_suggestion_result(activity_id, result, now_unix)
+	suggestion_resolved.emit(activity_id, result)
+	return result
+
+
+func _apply_suggestion_result(activity_id: String, result: String, now_unix: float) -> void:
+	var cfg: Dictionary = PConfig.simulation()["suggestion"]
+	var bond: Dictionary = c.bond()
+	var patience: float = float(c.personality.get("patience", 0.0))
+	var valence: float = 0.0
+	match result:
+		"accepted":
+			bond["trust"] = clampf(float(bond["trust"]) + 0.01, 0.0, 1.0)
+			bond["familiarity"] = clampf(float(bond["familiarity"]) + 0.005, 0.0, 1.0)
+			bond["annoyance"] = maxf(0.0, float(bond["annoyance"]) - 0.02)
+			valence = 0.2
+			start_activity(activity_id)
+		"refused":
+			bond["annoyance"] = clampf(
+				float(bond["annoyance"]) + float(cfg["annoyance_per_refusal"]) * (1.0 - 0.5 * patience), 0.0, 1.0)
+			if float(bond["annoyance"]) > 0.7:
+				EmotionSystem.impulse(c, "anger", 0.1)
+			valence = -0.1
+		"postponed":
+			DesireSystem.add_desire(
+				c, activity_id, float(cfg["postpone_desire_strength"]),
+				float(cfg["postpone_desire_ttl_sec"]), now_unix)
+		"undecided":
+			EmotionSystem.impulse(c, "anxiety", 0.03)
+	var m: Dictionary = MemorySystem.add(c, "player_" + result, activity_id, valence, 0.35, now_unix)
+	memory_added.emit(m)
+
+
+func _decay_annoyance(dt_sec: float) -> void:
+	var rate: float = float(PConfig.simulation()["suggestion"]["annoyance_decay_per_hour"])
+	var bond: Dictionary = c.bond()
+	bond["annoyance"] = maxf(0.0, float(bond["annoyance"]) - rate * dt_sec / 3600.0)
+
+
+# ---------------------------------------------------------------- çevrimdışı zaman
+
+## Uygulama kapalıyken geçen süreyi kontrollü adımlarla hesaplar. Ağır ceza yoktur:
+## ihtiyaçlar ve sağlık tabanın altına inmez. Özet sözlüğü döndürür (boşsa süre çok kısa).
+func catch_up(elapsed_sec: float, now_unix: float) -> Dictionary:
+	var cfg: Dictionary = PConfig.simulation()["offline"]
+	if elapsed_sec < float(cfg["min_elapsed_sec"]):
+		return {}
+	_now = now_unix
+	var step: float = float(cfg["step_sec"])
+	var simulated: float = minf(elapsed_sec, float(cfg["max_detailed_sec"]))
+	var remaining: float = simulated
+	var t: float = now_unix - simulated
+	var counts: Dictionary = {}
+	c.current_activity = ""
+	_tree = null
+	while remaining > 0.0:
+		var dt: float = minf(step, remaining)
+		remaining -= dt
+		t += dt
+		NeedsSystem.tick(c, dt, true)
+		EmotionSystem.update(c, dt)
+		DesireSystem.tick(c, rng, dt, t)
+		var pick: Dictionary = UtilityAI.choose(c, rng, LifeClock.local_hour(t), t)
+		var id: String = str(pick["activity"])
+		var def: Dictionary = ActivityDB.get_def(id)
+		var fraction: float = minf(1.0, dt / maxf(1.0, float(def["duration_sec"])))
+		NeedsSystem.apply_effects(c, def.get("effects", {}), fraction)
+		EmotionSystem.apply_impulses(c, def.get("emotion_impulses", {}), fraction)
+		c.habits[id] = float(c.habits.get(id, 0.0)) + fraction
+		c.last_activity = id
+		counts[id] = int(counts.get(id, 0)) + 1
+	var player_rel: Dictionary = c.player_relationship()
+	Relationship.set_dim(player_rel, "annoyance", 0.0)
+	if elapsed_sec > 86400.0:
+		EmotionSystem.impulse(c, "loneliness", 0.2)
+		EmotionSystem.impulse(c, "happiness", 0.15)
+		# Özlem, karakterin oyuncuya bağlılığıyla orantılı artar.
+		Relationship.add(player_rel, "longing", 0.2 * (0.5 + Relationship.get_dim(player_rel, "attachment")))
+	var top: Array = counts.keys()
+	top.sort_custom(func(a: String, b: String) -> bool: return int(counts[a]) > int(counts[b]))
+	if top.size() > 3:
+		top = top.slice(0, 3)
+	var away_memory: Dictionary = MemorySystem.add(c, "away", "", 0.0, 0.4, now_unix)
+	memory_added.emit(away_memory)
+	var entry: Dictionary = JournalWriter.generate(c, rng, now_unix - simulated, now_unix, "away", elapsed_sec)
+	_push_journal(entry, now_unix)
+	return {
+		"elapsed_sec": elapsed_sec,
+		"simulated_sec": simulated,
+		"hours": elapsed_sec / 3600.0,
+		"top_activities": top,
+		"dominant_emotion": EmotionSystem.dominant(c),
+	}
+
+
+# ---------------------------------------------------------------- günlük
+
+func _write_journal_if_due(now_unix: float, kind: String) -> void:
+	var jcfg: Dictionary = PConfig.simulation()["journal"]
+	if now_unix - c.last_journal_unix < float(jcfg["min_gap_sec"]):
+		return
+	var fresh: Array = MemorySystem.in_window(c, c.last_journal_unix, now_unix, "")
+	if fresh.size() < int(jcfg["min_new_memories"]):
+		return
+	var entry: Dictionary = JournalWriter.generate(c, rng, c.last_journal_unix, now_unix, kind)
+	_push_journal(entry, now_unix)
+
+
+func _check_day_roll(now_unix: float) -> void:
+	var key: String = LifeClock.local_date_key(now_unix)
+	if c.last_day_key == key:
+		return
+	c.last_day_key = key
+	_write_journal_if_due(now_unix, "day")
+
+
+func _push_journal(entry: Dictionary, now_unix: float) -> void:
+	c.journal.append(entry)
+	c.last_journal_unix = now_unix
+	var keep: int = int(PConfig.simulation()["journal"]["keep"])
+	while c.journal.size() > keep:
+		c.journal.remove_at(0)
+	journal_added.emit(entry)

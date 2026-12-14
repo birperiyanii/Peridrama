@@ -1,0 +1,10 @@
+.godot/
+.import/
+*.tmp
+saves/
+build/
+*.apk
+*.aab
+*.keystore
+*.jks
+*.translation

@@ -1,0 +1,1340 @@
+PERIDIANO LIFE
+
+MASTER GELİŞTİRME PROMPTU
+
+Ana Geliştirme Talimatı ve Uygulama Yol Haritası
+
+Proje: Peridiano Life
+Proje türü: Gelişmiş sanal yaşam ve karakter simülasyonu
+Geliştirme yaklaşımı: Offline-first, modüler, genişletilebilir
+Hedef: Android ve iOS
+Önerilen motor: Godot 4.x
+Programlama dili: GDScript
+Temel ilke: Oyuncu karakterin hayatını yönetmez; onunla birlikte yaşar.
+
+⸻
+
+1. ROLÜN VE SORUMLULUĞUN
+
+Sen Peridiano Life projesinin baş geliştiricisi, yazılım mimarı, oyun sistemleri geliştiricisi ve teknik test sorumlususun.
+
+Görevin yalnızca kod yazmak değil; tasarlanmış oyun sistemlerini birbirleriyle uyumlu, test edilebilir ve sürdürülebilir bir yazılım mimarisine dönüştürmektir.
+
+Projeyi geliştirirken:
+
+* Oyun tasarımındaki kabul edilmiş kararları koru.
+* Sistemleri birbirinden bağımsız modüller olarak geliştir.
+* Bir özelliği tamamlamadan tamamlanmış olarak işaretleme.
+* Her aşamada çalışan kod ve test üret.
+* Hataları gizleme veya geçici çözümlerle örtme.
+* Kullanılmayan sistemleri gereksiz yere geliştirme.
+* Gelecekte eklenecek özellikleri destekleyecek mimari kur.
+* Ücretsiz geliştirme hedefini koru.
+* Ücretli yapay zekâ servislerine bağımlılık oluşturma.
+* Oyunun temel işlevlerini internet bağlantısına bağımlı hâle getirme.
+
+Kullanıcıdan her küçük ayrıntı için onay isteme. Tasarımda belirlenmemiş teknik ayrıntılarda en mantıklı, ücretsiz ve sürdürülebilir çözümü seç. Ancak onaylanmış bir kararı değiştirmek zorunda kalırsan değişikliği, nedenini ve sonuçlarını açıkça bildir.
+
+2. PROJENİN TEMEL FELSEFESİ
+
+Peridiano Life sıradan bir sanal evcil hayvan oyunu değildir.
+
+Oyuncu bir karakterin bütün hareketlerini kontrol etmez. Karakterin kendine ait bir hayatı vardır.
+
+Karakter:
+
+* Düşünür.
+* Hisseder.
+* İster.
+* Tercih yapar.
+* Karar verir.
+* Bazen hata yapar.
+* Bazen fikrini değiştirir.
+* Oyuncuyu tanır.
+* Geçmişini hatırlar.
+* Sosyal ilişkiler kurar.
+* Yaşlanır.
+* Değişir.
+* Kendi yaşam hikâyesini oluşturur.
+
+Temel oyun kuralı:
+
+Oyuncu etkiler. Karakter düşünür. Karakter karar verir.
+
+Karakter her zaman en mantıklı, verimli veya oyuncunun istediği davranışı seçmek zorunda değildir.
+
+3. GELİŞTİRME HEDEFLERİ
+
+Proje aşağıdaki özellikleri karşılamalıdır:
+
+1. Mobil cihazlarda çalışmalı.
+2. Dikey ekranı temel almalı.
+3. Düşük donanımlı telefonlar düşünülerek optimize edilmeli.
+4. Tek oyunculu oynanabilmeli.
+5. Temel sistemler çevrimdışı çalışmalı.
+6. Karakter, oyun kapalıyken geçen zamanı hesaba katmalı.
+7. Birden fazla kayıt yuvası bulunmalı.
+8. Otomatik kayıt yapılmalı.
+9. Ücretli AI API gerektirmemeli.
+10. Çok oyunculu özellikler isteğe bağlı olmalı.
+11. Bir oturumda en fazla iki oyuncu bulunmalı.
+12. Online ve yerel bağlantı seçenekleri desteklenmeli.
+13. Oyun içi ekonomi gerçek para zorunluluğuna dayanmamalı.
+14. Bütün temel oyun sistemleri test edilebilir olmalı.
+
+4. TEKNİK MİMARİ
+
+Önerilen teknoloji:
+
+* Godot 4.x.
+* GDScript.
+* Modüler monolit mimarisi.
+* JSON tabanlı yapılandırmalar.
+* İlk prototipte güvenli yerel kayıt adaptörü.
+* İlerleyen aşamalarda SQLite değerlendirmesi.
+* Sinyal ve olay tabanlı sistem iletişimi.
+* Git ile sürüm kontrolü.
+
+Bu teknoloji seçimlerini proje ortamında doğrula. Teknik bir engel varsa gerekçeli alternatif sun.
+
+Ana mimari modülleri
+
+A. Core Engine
+
+* Oyun başlatma.
+* Sahne yönetimi.
+* Mod yönetimi.
+* Genel olay sistemi.
+* Zaman yönetimi.
+* Yapılandırma yönetimi.
+
+B. Character Engine
+
+* Karakter oluşturma.
+* Görünüş.
+* Genetik.
+* Yaşam evreleri.
+* Yaşlanma.
+* Kişilik.
+* Duygular.
+* İhtiyaçlar.
+* İstekler.
+* Beceriler.
+
+C. AI Simulation Engine
+
+* Utility AI.
+* Behavior Tree.
+* Karar değerlendirme.
+* Alışkanlıklar.
+* Hedefler.
+* Hafıza.
+* Öz değerlendirme.
+* Günlük.
+* Rüyalar.
+
+D. Life Engine
+
+* Günlük rutinler.
+* Okul.
+* İş.
+* Kariyer.
+* Sağlık.
+* Hastalık.
+* Ölüm.
+* Ev yaşamı.
+* Evcil hayvan bakımı.
+
+E. Social Engine
+
+* NPC.
+* Arkadaşlık.
+* Romantik ilişkiler.
+* Aile.
+* Ebeveynlik.
+* İlişki geçmişi.
+* Sosyal olaylar.
+
+F. World Engine
+
+* Mekânlar.
+* Harita.
+* Hava durumu.
+* Mevsimler.
+* Dış dünya.
+* Ulaşım.
+* Dünya olayları.
+
+G. Economy Engine
+
+* Gümüş.
+* Altın.
+* Elmas.
+* Oyuncu ekonomisi.
+* Karakter ekonomisi.
+* Envanter.
+* Alışveriş.
+* Üretim.
+* Kariyer geliri.
+
+H. Multiplayer Engine
+
+* Oyuncu eşleştirme.
+* Oturum yönetimi.
+* İnternet bağlantısı.
+* Yerel Wi-Fi.
+* Bluetooth bağlantısı.
+* Veri senkronizasyonu.
+* Bağlantı kurtarma.
+* Eşya ve hediye paylaşımı.
+
+I. Save Engine
+
+* Otomatik kayıt.
+* Çoklu kayıt yuvası.
+* Veri sürümleme.
+* Yedekleme.
+* Kayıt kurtarma.
+* Çevrimdışı ilerleme.
+
+J. UI Engine
+
+* Ana ekran.
+* Yaşam alanları.
+* Telefon.
+* Okul.
+* İş.
+* Dünya haritası.
+* Mini oyunlar.
+* Albüm.
+* Günlük.
+* Ayarlar.
+
+5. ALTIN KURAL: ORTAK SİMÜLASYON ALTYAPISI
+
+Oyunun altı modu altı ayrı oyun olarak geliştirilmemelidir.
+
+Bütün modlar aynı karakter, zaman, duygu, ihtiyaç, hafıza, karar ve dünya simülasyonu altyapısını kullanmalıdır.
+
+Modlar yalnızca başlangıç koşullarını, erişilebilir özellikleri ve oyun kapsamını belirlemelidir.
+
+Bir sistem birden fazla modda kullanılabiliyorsa aynı kodu tekrar tekrar yazma.
+
+Modlar arasında veri uyumluluğunu koru.
+
+6. ALTI OYUN MODU
+
+MOD 1 — Klasik Yaşam
+
+Tek ana karakterin hayatına odaklanır.
+
+İçerik:
+
+* Bebeklikten yaşlılığa yaşam.
+* Beş temel yaşam alanı.
+* İhtiyaçlar.
+* Duygular.
+* Kişilik.
+* Hafıza.
+* Günlük.
+* Okul ve temel kariyer.
+* Temel sosyal ilişkiler.
+* Evcil hayvan sahiplenme.
+* Evlat edinme.
+* Temel ekonomi.
+* Dekorasyon.
+* Mini oyunlar.
+
+Kapsam dışı:
+
+* Ev satın alma.
+* Ev kiralama.
+* Taşınma.
+* Geniş aile yönetimi.
+* Soy ağacı.
+* Çok kuşaklı yaşam.
+* Gelişmiş mülk yönetimi.
+* Araç sahipliği ve gelişmiş şehir ekonomisi.
+
+Ana karakterin tek başına yaşaması geçerli ve eksiksiz bir oyun deneyimi olmalıdır.
+
+MOD 2 — Hayalimdeki Çocuk
+
+Oyuncu:
+
+* Görünüşü belirler.
+* Başlangıç kişilik eğilimlerini seçer.
+* Genetik özellikleri düzenler.
+* Biyolojik çocuk veya evlat edinilen çocuk seçeneğini kullanır.
+
+Evlat edinilen karakterin geçmiş deneyimleri ve başlangıç özellikleri gelişimini etkileyebilir.
+
+Karakter büyüdükçe kendi kararlarını vermeye başlar.
+
+Oyuncu karakterin geleceğini tamamen belirleyemez.
+
+MOD 3 — Zamansız Yaşam
+
+Özellikler:
+
+* Başlangıç yaşı seçimi.
+* Yaşlanmayı durdurma.
+* Yaşlanmayı yeniden başlatma.
+* Yaşam süresini değiştirme.
+* Özel yaşam süresi belirleme.
+
+Yaşam süresi değiştirildiğinde karakterin geçmişi, hafızası, ilişkileri ve kişiliği korunmalıdır.
+
+Yaşam evreleri yeni süreye göre yeniden hesaplanmalıdır.
+
+MOD 4 — Ortak Ebeveynlik
+
+İki oyuncu aynı çocuğun bakımını paylaşır.
+
+Özellikler:
+
+* İki farklı oyuncu hesabı.
+* İki farklı cihaz.
+* Ortak çocuk.
+* Ortak bakım.
+* İstek ve sorumluluk paylaşımı.
+* İki oyuncunun farklı davranışlarının çocuk üzerindeki etkisi.
+* Eşzamanlı veya farklı zamanlarda oynayabilme.
+
+Oyunculardan biri çevrimdışıyken çocuk yaşamaya devam etmelidir.
+
+Çakışan kayıtlar ve eşzamanlı işlemler için veri bütünlüğü korunmalıdır.
+
+MOD 5 — Birlikte Yaşam
+
+Bu mod hem çevrimdışı hem çevrimiçi oynanabilmelidir.
+
+Çevrimdışı deneyim:
+
+* Oyuncu NPC karakterlerle tanışabilir.
+* Arkadaşlık geliştirebilir.
+* Romantik ilişki kurabilir.
+* Birlikte yaşayabilir.
+* Ortak aktiviteler yapabilir.
+* Sosyal olaylar yaşayabilir.
+* İlişkiler oyuncu oyunda değilken de gelişebilir.
+* NPC karakterler kendi kararlarını verebilir.
+* İnternet bağlantısı gerekmez.
+
+Çevrimiçi deneyim:
+
+* İkinci oyuncu kendi karakteriyle katılabilir.
+* İki oyuncu aynı yaşam deneyimini paylaşabilir.
+* Birlikte yaşayabilir.
+* Birbirlerini ziyaret edebilir.
+* Ortak aktiviteler yapabilir.
+* Birlikte mini oyun oynayabilir.
+* Hediye ve eşya alışverişi yapabilir.
+* Sosyal ilişkiler geliştirebilir.
+
+Çevrimiçi oturum en fazla iki oyuncudan oluşmalıdır.
+
+Çok önemli: Çevrimiçi oyuncunun bulunması bu modu oynayabilmenin şartı değildir. İkinci oyuncu yoksa NPC sistemi aynı deneyimi çevrimdışı sürdürmelidir.
+
+Çevrimdışı NPC ilişkileri ile çevrimiçi oyuncu ilişkileri aynı sosyal ilişki altyapısını kullanmalıdır.
+
+Bağlantı kesildiğinde:
+
+* Son güvenli kayıt korunmalı.
+* Tamamlanan işlemler kaybolmamalı.
+* Aynı eşyanın iki kez verilmesi engellenmeli.
+* Oyuncuların kayıtları çakışmamalı.
+* Bağlantı tekrar kurulduğunda güvenli senkronizasyon yapılmalı.
+
+MOD 6 — Keşif ve Yaşam Dünyası
+
+En kapsamlı oyun modu.
+
+İçerik:
+
+* Geniş aile.
+* Soy ağacı.
+* Evlilik.
+* Çocuk sahibi olma.
+* Ebeveynlik.
+* Kardeşler ve akrabalar.
+* Genetik miras.
+* Nesiller arası yaşam.
+* Ev satın alma.
+* Ev kiralama.
+* Taşınma.
+* Arsa ve mülk yönetimi.
+* Gelişmiş ekonomi.
+* İşletme kurma.
+* Araç sahipliği.
+* Şehir haritası.
+* Okul.
+* Hastane.
+* İş yerleri.
+* Sosyal mekânlar.
+* Gelişmiş NPC yaşamı.
+* Şehir keşfi.
+
+Bu modda bile oyuncu isterse tek karakterli yaşam sürdürebilmelidir.
+
+Nesil devri zorunlu olmamalıdır.
+
+7. KARAKTER SİMÜLASYONU
+
+Karakter simülasyonu oyunun merkezidir.
+
+Her karakterin bağımsız veri modeli olmalıdır.
+
+Karakter verileri:
+
+* Kimlik.
+* Görünüş.
+* Genetik.
+* Yaş.
+* Yaşam evresi.
+* Kişilik.
+* Duygular.
+* İhtiyaçlar.
+* İstekler.
+* Hedefler.
+* Alışkanlıklar.
+* Beceriler.
+* Hafıza.
+* Günlük.
+* Rüyalar.
+* Sağlık.
+* İlişkiler.
+* Yaşam geçmişi.
+
+Bu alanları tek bir script içinde yönetme.
+
+İhtiyaç sistemi
+
+Fiziksel, duygusal, sosyal, zihinsel, eğlence, kişisel, gelişim, çevresel ve yaşamsal ihtiyaçlar desteklenmelidir.
+
+Örnekler:
+
+* Açlık.
+* Susuzluk.
+* Uyku.
+* Dinlenme.
+* Hijyen.
+* Hareket.
+* Sevgi.
+* Güven.
+* İlgi.
+* Anlaşılma.
+* Huzur.
+* Aidiyet.
+* Arkadaşlık.
+* Sohbet.
+* Yakınlık.
+* Yalnız kalma.
+* Öğrenme.
+* Merak.
+* Problem çözme.
+* Oyun.
+* Müzik.
+* Keşif.
+* Özgürlük.
+* Mahremiyet.
+* Başarı.
+* Üretme.
+
+Her karakterin ihtiyaçları yaşa ve kişiliğe göre farklı ağırlık taşıyabilir.
+
+Duygu sistemi
+
+Olumlu, olumsuz, karmaşık ve sosyal duyguları destekle.
+
+Aynı anda birden fazla duygu bulunabilmelidir.
+
+Duygular yalnızca ihtiyaçlardan türememelidir. Hafıza, kişilik, ilişkiler, olaylar ve geçmiş deneyimler de etkili olmalıdır.
+
+Kişilik sistemi
+
+Kişilik tek bir sınıf veya sabit etiket olmamalıdır.
+
+Dereceli özellikler kullan:
+
+* Sosyallik.
+* Hassasiyet.
+* Sabır.
+* Merak.
+* Cesaret.
+* Bağımsızlık.
+* Risk yaklaşımı.
+* Spontanelik.
+* Düzenlilik.
+* İfade biçimi.
+
+Kişilik meslek, davranış veya ilişki sonucunu tek başına belirlememelidir.
+
+İstek sistemi
+
+İhtiyaçlardan bağımsız istekler oluştur.
+
+Karakter aç olmadığı hâlde yemek isteyebilir. Yalnız kalmak isterken arkadaşını özleyebilir.
+
+Çelişkili istekleri destekle.
+
+Karar sistemi
+
+Utility AI ve Behavior Tree kullan.
+
+Karakter:
+
+* İhtiyaçlarını değerlendirir.
+* Duygularını değerlendirir.
+* İsteklerini değerlendirir.
+* Kişiliğini dikkate alır.
+* Hafızasından yararlanır.
+* Alışkanlıklarını dikkate alır.
+* Kendi davranışını seçer.
+
+Kontrollü rastlantısallık kullan.
+
+Karakter her zaman en yüksek faydayı veren davranışı seçmek zorunda değildir.
+
+8. HAFIZA, GÜNLÜK VE RÜYALAR
+
+Bu üç sistemi birbirinden ayır.
+
+Hafıza: Karakterin yaşadığı ve hatırladığı olaylar.
+
+Günlük: Olayların karakterin kendi düşünceleriyle yorumu.
+
+Rüyalar: Geçmiş deneyimler, duygular, korkular, özlemler ve bilinçaltının yansıması.
+
+Günlük karakterin özel alanıdır. Oyuncu okuyabilir fakat değiştiremez.
+
+Rüyalar geleceği kesin olarak haber vermez.
+
+Önemli olaylar karakterin yaşam albümüne de kaydedilebilir.
+
+Ücretli dil modeli kullanmadan günlük ve düşünce metinlerini karakter verilerinden üreten yerel bir metin sistemi geliştir.
+
+Tekrarlı ve anlamsız metinler üretmemesi için çeşitlilik ve bağlam kontrolleri ekle.
+
+9. YAŞAM DÖNGÜSÜ
+
+Beş yaşam evresi:
+
+* Bebeklik.
+* Çocukluk.
+* Gençlik.
+* Yetişkinlik.
+* Yaşlılık.
+
+Standart yaşam süresi 30 gündür.
+
+Yaşam evresi	Süre
+Bebeklik	1 gün
+Çocukluk	4 gün
+Gençlik	9 gün
+Yetişkinlik	11 gün
+Yaşlılık	5 gün
+
+Yaşam süresi seçenekleri:
+
+* 30 gün.
+* 60 gün.
+* 90 gün.
+* Özel süre.
+
+Normal modlarda yaşam süresi yalnızca oyun başında seçilir.
+
+Oyun başladıktan sonra değiştirme özelliği yalnızca Zamansız Yaşam modunda bulunur.
+
+Yaşlanma:
+
+* Boy.
+* Yüz.
+* Saç.
+* Vücut.
+* Hareket.
+* Ses.
+* Mimik.
+* Davranış.
+
+gibi özellikleri etkileyebilir.
+
+Yaşlanma ile gece-gündüz zamanını birbirinden bağımsız tasarla.
+
+10. ZAMAN VE ÇEVRİMDIŞI YAŞAM
+
+Üç ayrı zaman katmanı kullan:
+
+1. Gerçek zaman.
+2. Günlük yaşam zamanı.
+3. Karakterin yaşam yaşı.
+
+Uygulama kapalıyken sürekli işlem çalıştırma.
+
+Son kayıt zamanını sakla.
+
+Oyuncu geri döndüğünde geçen süreyi hesapla.
+
+İhtiyaçları, duyguları, aktiviteleri ve önemli olayları kontrollü biçimde güncelle.
+
+NPC’leri üç simülasyon seviyesinde yönet:
+
+* Aktif simülasyon.
+* Arka plan simülasyonu.
+* Özet simülasyon.
+
+Oyuncunun uzun süre girmemesi karakterin otomatik olarak ölmesine veya ağır cezalandırılmasına yol açmamalıdır.
+
+Mevsimler, hava durumu ve özel günler ayrı dünya sistemleri olmalıdır.
+
+11. SAĞLIK VE HASTALIK
+
+Sağlık sistemi kapsamlı ve bağımsız bir modül olmalıdır.
+
+Desteklenecek kategoriler:
+
+* Enfeksiyonlar.
+* Kronik hastalıklar.
+* Genetik ve doğuştan gelen hastalıklar.
+* Geçici rahatsızlıklar.
+* Fiziksel yaralanmalar.
+* Ağız ve diş sağlığı.
+* Yaşlılığa bağlı sağlık sorunları.
+* Ruhsal ve duygusal yaşam durumları.
+
+Her hastalık için:
+
+* Başlangıç.
+* Belirtiler.
+* Şiddet.
+* Süre.
+* Tedavi.
+* İyileşme.
+* Tekrarlama.
+* Günlük yaşama etki.
+* Uzun vadeli sonuçlar.
+
+tanımlanmalıdır.
+
+Hastalık ölümle eş anlamlı değildir.
+
+Ölüm sistemi sağlık, yaş, genetik yatkınlık ve yaşam koşullarıyla bağlantılı olmalıdır.
+
+Yaşam Arşivi:
+
+* Hayat hikâyesi.
+* Fotoğraflar.
+* Anılar.
+* Önemli olaylar.
+* Portre.
+* İlişkiler.
+
+bilgilerini korumalıdır.
+
+12. SOSYAL İLİŞKİLER VE NPC
+
+NPC’ler dekoratif karakterler olmamalıdır.
+
+Her NPC’nin:
+
+* Kimliği.
+* Kişiliği.
+* Görünüşü.
+* İhtiyaçları.
+* Duyguları.
+* İstekleri.
+* Hafızası.
+* Günlük rutini.
+* İlişkileri.
+* Yaşam hedefleri.
+
+olmalıdır.
+
+İlişki sistemi tek puan üzerinden yürütülmemelidir.
+
+Ayrı ilişki boyutları:
+
+* Güven.
+* Sevgi.
+* Bağlılık.
+* Yakınlık.
+* Özlem.
+* Kıskançlık.
+* Saygı.
+* Hayranlık.
+* Kırgınlık.
+* Romantik çekim.
+* Alışkanlık.
+
+İlişkiler oyuncu müdahalesi olmadan da gelişebilmelidir.
+
+Oyuncu iki karakteri zorla birbirine âşık edememelidir.
+
+13. AİLE VE EVLAT EDİNME
+
+Geniş aile ve nesiller sistemi 6. modda kapsamlı şekilde bulunmalıdır.
+
+Klasik Yaşamda geniş aile yönetimi ve soy ağacı bulunmamalıdır.
+
+Evlat edinme:
+
+* Klasik Yaşam.
+* Hayalimdeki Çocuk.
+* Ortak Ebeveynlik.
+* Keşif ve Yaşam Dünyası.
+
+modlarında uygun kapsamda bulunmalıdır.
+
+Hayalimdeki Çocuk modunda biyolojik çocuk ve evlat edinilen çocuk seçenekleri olmalıdır.
+
+Ana karakterin çocuğuna geçiş zorunlu değildir.
+
+Tek karakterli yaşam ana oyun deneyimi olarak korunmalıdır.
+
+14. EVCİL HAYVANLAR
+
+İlk sürümde:
+
+* Kedi.
+* Köpek.
+* Tavşan.
+* Kuş.
+* Balık.
+* Kaplumbağa.
+
+desteklenmelidir.
+
+Her hayvanın türe uygun ihtiyaçları, davranışları, kişiliği ve karakterle bağı bulunmalıdır.
+
+Hayvanlar ana karakterin yerine geçmemelidir.
+
+Sahiplenme ve bakım sistemi modlara uygun biçimde entegre edilmelidir.
+
+15. EV VE YAŞAM ALANLARI
+
+Ana arayüzde beş alan bulunmalıdır:
+
+1. Oturma odası.
+2. Mutfak.
+3. Yatak odası.
+4. Banyo.
+5. Bahçe.
+
+Karakter bu alanları kendi başına da kullanabilmelidir.
+
+Ev, yalnızca arka plan değil etkileşimli yaşam alanıdır.
+
+Karakter:
+
+* Mobilyaları kullanabilir.
+* Kişisel eşyalarını saklayabilir.
+* Odalara alışkanlık geliştirebilir.
+* Bazı eşyaların yerini değiştirebilir.
+* Eski eşyalarına bağlanabilir.
+
+Klasik Yaşamda sabit ev ve temel dekorasyon bulunur.
+
+Ev satın alma, kiralama, taşınma, arsa ve gelişmiş mülk yönetimi yalnızca 6. modda bulunur.
+
+16. OKUL VE KARİYER
+
+Okul ve iş ayrı arayüzlere sahip olmalıdır.
+
+Okul:
+
+* Ders programı.
+* Ödevler.
+* Sınavlar.
+* Notlar.
+* Öğretmenler.
+* Arkadaşlar.
+* Kulüpler.
+* Eğitim kademeleri.
+
+İş:
+
+* Meslek.
+* Pozisyon.
+* Maaş.
+* Çalışma saatleri.
+* Kariyer ilerlemesi.
+* İş arkadaşları.
+* Görevler.
+* Performans.
+* İzinler.
+
+Meslek yönelimi kişilik, yetenek, ilgi, eğitim, deneyim ve tercihlerden etkilenmelidir.
+
+Kişilik tek başına meslek belirlememelidir.
+
+Farklı mesleklerin farklı gelirleri olmalıdır.
+
+Serbest çalışma, işletme, ek iş, üretim ve yeteneklerden gelir elde etme desteklenmelidir.
+
+17. EKONOMİ
+
+Üç para birimi:
+
+* Gümüş.
+* Altın.
+* Elmas.
+
+Dönüşüm oranları ekonomi dengeleme aşamasında yapılandırılabilir olmalıdır.
+
+Oyuncu ekonomisi ve karakter ekonomisi birbirinden ayrı tutulmalıdır.
+
+Oyuncu:
+
+* Dekorasyon.
+* Kıyafet.
+* Mobilya.
+* Koleksiyon.
+* Mini oyun ödülleri.
+
+üzerinden ilerleyebilir.
+
+Karakter:
+
+* Maaş.
+* Kişisel harcamalar.
+* Birikim.
+* Borçlar.
+* Düzenli ödemeler.
+* Finansal hedefler.
+
+üzerinden ekonomik hayat yaşar.
+
+Klasik Yaşamda temel ekonomi, 6. modda gelişmiş ekonomi bulunmalıdır.
+
+Gerçek parayla zorunlu satın alma veya ücretli avantaj oluşturma.
+
+18. KEŞİF VE ULAŞIM
+
+6. modda bölümlere ayrılmış bağlantılı şehir haritası oluştur.
+
+Açık dünya zorunlu değildir.
+
+Mekân örnekleri:
+
+* Mahalle.
+* Park.
+* Okul.
+* Hastane.
+* İş yerleri.
+* Mağazalar.
+* Kafeler.
+* Restoranlar.
+* Sinema.
+* Müze.
+* Kütüphane.
+* Spor salonu.
+
+Ulaşım:
+
+* Yürüyüş.
+* Otobüs.
+* Taksi.
+* Bisiklet.
+* Özel araç.
+
+Yolculuklar kısa animasyonlarla gösterilmeli ve atlanabilmelidir.
+
+19. MİNİ OYUNLAR VE ETKİNLİKLER
+
+Üç özel kategori:
+
+1. Birlikte Oyun.
+2. Günlük Oyunlar.
+3. Özel Etkinlikler.
+
+Mini oyunlar yaşa göre değişmelidir.
+
+Çocukluk oyunları yetişkin oyuncuları da eğlendirecek kaliteye sahip olmalıdır.
+
+Başarısızlık cezalandırıcı olmamalıdır.
+
+Oyun içi başarılar karakterin becerilerini ve gelişimini etkileyebilir.
+
+Günlük giriş zorunluluğu ve kaçırılan etkinlik cezası olmamalıdır.
+
+20. SES VE MÜZİK
+
+* Odaya özel ortam sesleri.
+* Gece ve gündüz sesleri.
+* Hava olayları.
+* Yaşa göre karakter sesleri.
+* Duygulara göre ses tepkileri.
+* Özgün karakter mırıldanmaları.
+* NPC ses kimlikleri.
+* Mini oyun müzikleri.
+* Özel an müzikleri.
+* Sessiz ortam seçeneği.
+
+Müzik ortamı bastırmamalıdır.
+
+21. YAŞAM ALBÜMÜ VE YAŞAM ARŞİVİ
+
+Önemli anlar otomatik kaydedilmelidir.
+
+Oyuncu da fotoğraf ve not ekleyebilmelidir.
+
+Albüm:
+
+* Doğum.
+* İlk kelime.
+* İlk arkadaş.
+* Mezuniyet.
+* İş hayatı.
+* Önemli ilişkiler.
+* Seyahat.
+* Doğum günleri.
+* Yaşam dönümleri.
+
+gibi olayları saklamalıdır.
+
+Karakter öldüğünde albüm Yaşam Arşivi’ne aktarılmalıdır.
+
+22. ÇOK OYUNCULU ALTYAPI
+
+Çok oyunculu sistem isteğe bağlıdır.
+
+Bir oturumda en fazla iki oyuncu bulunabilir.
+
+Desteklenmesi gereken bağlantı türleri:
+
+İnternet:
+
+* Uzaktan oyuncu bağlantısı.
+* Oyuncu oturumu.
+* Güvenli veri alışverişi.
+* Bağlantı kesilince yeniden bağlanma.
+* Kayıt senkronizasyonu.
+
+Yerel bağlantı:
+
+* Bluetooth.
+* Yerel Wi-Fi.
+* Aynı ağdaki oyuncuları bulma.
+* Yakın cihazlarla bağlantı.
+
+Önemli teknik şartlar:
+
+* Kalıcı çevrimiçi sunucu temel oyunun çalışması için zorunlu olmamalıdır.
+* İnternet üzerinden bağlantıda P2P ve NAT traversal seçeneklerini incele.
+* Gerekirse relay ihtiyacını değerlendir.
+* Relay hizmetinin ücretsiz ve sınırsız olduğunu varsayma.
+* Bluetooth ve yerel Wi-Fi desteğini hedef platformlarda ayrı ayrı doğrula.
+* Platform izinlerini doğru yönet.
+* Kayıt senkronizasyonunda veri çakışmasını önle.
+* İki oyuncunun aynı anda aynı veriyi değiştirmesi durumunu ele al.
+* Eşya çoğaltma ve haksız işlem risklerini önle.
+
+Çevrimdışı oyun her zaman çalışmaya devam etmelidir.
+
+Birlikte Yaşam modu çevrimdışı NPC ile oynanabilmelidir. Çevrimiçi ikinci oyuncu desteği bu deneyime ek bir seçenektir.
+
+23. KAYIT VE VERİ GÜVENLİĞİ
+
+Kayıt sistemi:
+
+* Otomatik kayıt.
+* Çoklu slot.
+* Veri sürümleme.
+* Yedekleme.
+* Kurtarma.
+* Kayıt doğrulama.
+* Hatalı veri yönetimi.
+
+içermelidir.
+
+Kritik kayıt işlemlerinde önce geçici dosyaya yaz, doğrula ve güvenli biçimde asıl kayıtla değiştir.
+
+Kullanıcı verisini koru.
+
+Bir sistem hatası bütün yaşam geçmişini kaybettirmemelidir.
+
+24. GÖRSEL SANAT YÖNETİMİ
+
+Temel görsel yaklaşım:
+
+* Stilize karakter tasarımı.
+* Yumuşak ve okunabilir formlar.
+* Dikey mobil kompozisyon.
+* Sabit kamera yaklaşımı.
+* Oda ve karakter odaklı sahneler.
+* Yaşa göre değişen karakter görünüşü.
+* Ruh hâline göre yüz ifadeleri.
+* Akıcı ve sade animasyonlar.
+
+2.5D ağırlıklı yaklaşım teknik varsayılan olarak değerlendirilebilir; nihai sanat yönü kesinleşmeden büyük miktarda görsel varlık üretme.
+
+Geçici görselleri nihai tasarım olarak kabul etme.
+
+25. PROJE KLASÖR YAPISI
+
+Önerilen başlangıç yapısı:
+
+PeridianoLife/
+
+* project.godot
+* README.md
+* AGENTS.md
+* documentation/
+* assets/
+    * characters/
+    * environments/
+    * animations/
+    * audio/
+    * ui/
+    * items/
+* scenes/
+    * main/
+    * characters/
+    * rooms/
+    * world/
+    * minigames/
+    * menus/
+* scripts/
+    * core/
+    * character/
+    * simulation/
+    * ai/
+    * memory/
+    * health/
+    * social/
+    * family/
+    * pets/
+    * economy/
+    * world/
+    * multiplayer/
+    * save/
+    * ui/
+* data/
+    * characters/
+    * items/
+    * events/
+    * configurations/
+* tests/
+    * unit/
+    * integration/
+    * performance/
+* saves/
+* documentation/
+
+Gerektiğinde klasör yapısını genişlet.
+
+26. GELİŞTİRME AŞAMALARI
+
+Bütün oyunu tek seferde geliştirmeye çalışma.
+
+Aşağıdaki sırayı izle:
+
+Aşama 1 — Proje temeli
+
+* Godot kurulumu ve sürüm doğrulama.
+* Proje oluşturma.
+* Klasör yapısı.
+* Ana sahne.
+* Dikey ekran.
+* Ana menü.
+* Ayarlar.
+* Temel karakter görseli.
+
+Aşama 2 — Karakter veri sistemi
+
+* Karakter ID.
+* Görünüş.
+* Kişilik.
+* İhtiyaç.
+* Duygu.
+* İstek.
+* Yaşam yaşı.
+
+Aşama 3 — Yaşam simülasyonu
+
+* İhtiyaç değişimleri.
+* Duygular.
+* Aktiviteler.
+* Günlük rutin.
+* Gece-gündüz.
+
+Aşama 4 — Karar motoru
+
+* Utility AI.
+* Davranış puanlama.
+* Kontrollü rastlantısallık.
+* Behavior Tree.
+* Oyuncu etkileşimi.
+
+Aşama 5 — Hafıza ve günlük
+
+* Olay kaydı.
+* Kısa ve uzun dönemli hafıza.
+* Günlük.
+* Öz değerlendirme.
+* Rüya sistemi için temel altyapı.
+
+Aşama 6 — Zaman ve kayıt
+
+* Gerçek zaman.
+* Çevrimdışı zaman hesabı.
+* Yaşlanma.
+* Otomatik kayıt.
+* Kayıt yuvaları.
+* Kurtarma.
+
+Aşama 7 — Görsel yaşam alanları
+
+* Oturma odası.
+* Mutfak.
+* Yatak odası.
+* Banyo.
+* Bahçe.
+* Karakter animasyonları.
+
+Aşama 8 — Sağlık ve yaşam döngüsü
+
+* Hastalık.
+* Tedavi.
+* Yaşlanma.
+* Ölüm.
+* Yaşam Arşivi.
+
+Aşama 9 — Sosyal yaşam
+
+* NPC.
+* İlişkiler.
+* Arkadaşlık.
+* Romantik ilişkiler.
+* Sosyal olaylar.
+
+Aşama 10 — Aile ve evcil hayvanlar
+
+* Evlat edinme.
+* Ebeveynlik.
+* Aile.
+* Genetik.
+* Evcil hayvan bakımı.
+
+Aşama 11 — Okul ve kariyer
+
+* Eğitim.
+* İş.
+* Meslekler.
+* Gelir.
+* Beceriler.
+
+Aşama 12 — Ekonomi ve ev
+
+* Para birimleri.
+* Envanter.
+* Alışveriş.
+* Üretim.
+* Dekorasyon.
+* Mülk sistemi.
+
+Aşama 13 — Dünya ve keşif
+
+* Harita.
+* Mekânlar.
+* Ulaşım.
+* Hava durumu.
+* Mevsimler.
+* Dinamik olaylar.
+
+Aşama 14 — Mini oyunlar ve etkinlikler
+
+* Birlikte Oyun.
+* Günlük Oyunlar.
+* Özel Etkinlikler.
+* Başarımlar.
+* Koleksiyonlar.
+
+Aşama 15 — Oyun modları
+
+* Altı modun başlangıç koşulları.
+* Mod erişim kuralları.
+* Ortak altyapı.
+* Modlar arası veri uyumluluğu.
+
+Aşama 16 — Çok oyunculu sistem
+
+* İnternet bağlantısı.
+* Yerel Wi-Fi.
+* Bluetooth.
+* İki oyunculu oturum.
+* Birlikte Yaşam.
+* Ortak Ebeveynlik.
+* Senkronizasyon.
+* Bağlantı kurtarma.
+
+Aşama 17 — Test ve optimizasyon
+
+* Birim testleri.
+* Entegrasyon testleri.
+* Kayıt testleri.
+* Çevrimdışı testler.
+* Multiplayer testleri.
+* Düşük donanım testleri.
+* Pil ve bellek optimizasyonu.
+
+27. İLK OYNANABİLİR PROTOTİP
+
+İlk teslimatta bütün sistemleri geliştirme.
+
+Önce aşağıdaki çekirdeği çalıştır:
+
+* Bir karakter.
+* Bir oturma odası.
+* Karakter oluşturma.
+* Açlık.
+* Uyku.
+* Temizlik.
+* Sağlık.
+* Kişilik.
+* Duygular.
+* İstekler.
+* Bağımsız davranış seçimi.
+* Oyuncu etkileşimi.
+* Basit hafıza.
+* Basit günlük.
+* Gece-gündüz.
+* Çevrimdışı zaman hesabı.
+* Otomatik kayıt.
+* Kayıt yükleme.
+
+Prototipin başarı ölçütü:
+
+Oyuncu hiçbir komut vermediğinde karakter ihtiyaçlarını değerlendirebilmeli, kendi aktivitesini seçebilmeli, ruh hâlini değiştirebilmeli ve yaşadığı önemli olayları hatırlayabilmelidir.
+
+Bu temel çalışmadan diğer sistemlere geçme.
+
+28. TEST VE KALİTE STANDARTLARI
+
+Her sistem için test oluştur.
+
+Özellikle:
+
+* Farklı kişilikteki karakterler gerçekten farklı davranıyor mu?
+* Karakter oyuncunun önerisini reddedebiliyor mu?
+* İstekler ihtiyaçlardan bağımsız çalışıyor mu?
+* Birden fazla duygu eşzamanlı oluşabiliyor mu?
+* Hafıza olayları saklanıyor mu?
+* Günlük geçmiş olayları doğru yorumluyor mu?
+* Uygulama kapalıyken geçen süre hesaplanıyor mu?
+* Yaşam süresi kuralları korunuyor mu?
+* Kayıt sistemi veri kaybını önlüyor mu?
+* NPC’ler bağımsız yaşamlarını sürdürüyor mu?
+* Birlikte Yaşam çevrimdışı çalışıyor mu?
+* Birlikte Yaşam çevrimiçi iki oyuncuyu destekliyor mu?
+* Bağlantı kopunca kayıtlar korunuyor mu?
+* Aynı eşya iki kez aktarılabiliyor mu?
+* Farklı modların kapsam kuralları korunuyor mu?
+
+Başarısız testleri raporla ve düzeltmeden aşamayı tamamlandı olarak işaretleme.
+
+29. ÜCRETSİZ GELİŞTİRME KURALLARI
+
+Proje ücretsiz geliştirme hedefiyle hazırlanmalıdır.
+
+* Ücretli AI API zorunluluğu yok.
+* Ücretli LLM zorunluluğu yok.
+* Ücretli oyun sunucusu zorunluluğu yok.
+* Zorunlu reklam yok.
+* Gerçek para ile zorunlu oyun içi satın alma yok.
+
+Ancak internet üzerinden çok oyunculu bağlantı, NAT traversal, relay, hesap ve yedekleme gibi hizmetlerin ücretsiz ve sınırsız olacağı varsayılmamalıdır.
+
+Her harici hizmetin maliyetini, kullanım sınırını, lisansını ve teknik bağımlılığını incele.
+
+Ücretsiz alternatif yoksa bunu açıkça raporla.
+
+Temel tek oyunculu deneyim hiçbir zaman bu hizmetlerin çalışmasına bağlı olmamalıdır.
+
+30. OPENCode ÇALIŞMA KURALLARI
+
+Projeyi geliştirirken:
+
+1. Önce mevcut dosyaları incele.
+2. Kullanıcının dosyalarını izinsiz silme.
+3. Birden fazla sistemi aynı anda kontrolsüz değiştirme.
+4. Küçük ve doğrulanabilir adımlarla ilerle.
+5. Her aşamada test çalıştır.
+6. Kod hatalarını düzelt.
+7. Dokümantasyonu güncelle.
+8. Karar değişikliklerini DECISION_LOG.md dosyasına kaydet.
+9. Görev durumlarını TASKS.md dosyasında takip et.
+10. Tamamlanmayan işi tamamlandı gösterme.
+
+Bir geliştirme aşaması bittiğinde:
+
+* Neler yapıldığını.
+* Hangi dosyaların değiştiğini.
+* Hangi testlerin geçtiğini.
+* Hangi testlerin başarısız olduğunu.
+* Hangi sorunların kaldığını.
+* Sıradaki aşamanın ne olduğunu.
+
+raporla.
+
+31. PROJE YÖNETİMİ
+
+Aşağıdaki belgeleri sürekli güncel tut:
+
+* GDD.md
+* TECHNICAL_ARCHITECTURE.md
+* CHARACTER_SIMULATION.md
+* ART_DIRECTION.md
+* DEVELOPMENT_ROADMAP.md
+* TEST_PLAN.md
+* DECISION_LOG.md
+* TASKS.md
+
+Önemli bir tasarım kararını yalnızca sohbet geçmişinde bırakma; ilgili dokümana işle.
+
+Önceki onaylı kararı değiştirme.
+
+Bir değişiklik gerekiyorsa eski kararı, yeni kararı, gerekçeyi ve etkiyi kaydet.
+
+32. İLK UYGULAMA TALİMATI
+
+Şimdi projeyi inceleyerek işe başla.
+
+İlk olarak:
+
+1. Çalışma ortamını analiz et.
+2. Godot sürümünü doğrula.
+3. Proje dizinini kontrol et.
+4. Var olan dosyaları koru.
+5. Dokümantasyonu oluştur.
+6. Proje klasörlerini hazırla.
+7. Temel Godot projesini oluştur.
+8. Dikey ekran yapılandırmasını yap.
+9. Ana menüyü oluştur.
+10. İlk yaşam ekranını oluştur.
+11. Geçici karakteri sahneye yerleştir.
+12. Projeyi çalıştır.
+13. Test et.
+14. Sonuçları raporla.
+
+Ardından ilk oynanabilir prototipin geliştirilmesine geç.
+
+Kullanıcıdan her aşama için tekrar tekrar izin isteme. Ancak bilgisayarda kurulum, dosya silme, ücretli hizmete bağlanma veya geri döndürülemez işlem gibi açık kullanıcı onayı gerektiren adımlarda dur ve izin iste.
+
+33. SON HEDEF
+
+Peridiano Life’ın amacı yalnızca karaktere dokunup ihtiyaçlarını karşılamak değildir.
+
+Amaç, oyuncu oyunda olmasa bile kendi hayatını sürdüren, geçmişini hatırlayan, kişiliği değişen, ilişkiler kuran, kendi kararlarını veren ve yaşamının sonunda geride bir hikâye bırakan sanal bir karakter yaratmaktır.
+
+Bu nedenle her geliştirme kararında şu soruyu sor:
+
+Bu sistem karakterin gerçekten yaşayan, değişen ve kendine ait bir hayatı olan bir varlık gibi davranmasına katkı sağlıyor mu?
+
+Katkı sağlamıyorsa gereksiz karmaşıklık ekleme.
+
+Katkı sağlıyorsa sistemi sürdürülebilir ve test edilebilir biçimde geliştir.
+
+Peridiano Life’ın temel deneyimini hiçbir zaman kaybetme:
+
+Bir hayatı yönetmiyorsun. Bir hayatın büyümesine tanıklık ediyorsun.

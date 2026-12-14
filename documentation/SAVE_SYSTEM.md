@@ -1,0 +1,21 @@
+# Kayıt Sistemi
+
+- Konum: `user://saves/slot_N.json` (N = 1..3). Proje klasörüne kayıt yazılmaz.
+- Ayarlar ayrı dosyada: `user://settings.cfg` (görünüm modu vb.). Yaşam kaydından bağımsızdır.
+- Biçim: `{version, saved_at, checksum (SHA-256), payload (karakter JSON metni)}`.
+- Yazma: `.tmp` dosyasına yaz → oku ve sağlama toplamını doğrula → geçerli eski ana kayıt `.bak` olur
+  → `.tmp` ana kayıt olur. Okunamayan eski ana kayıt silinmez, `.corrupt_<zaman>` olarak saklanır.
+- Okuma sırası: geçerli `.tmp` → ana → `.bak`. Biri bozuksa sıradaki denenir.
+- Ne zaman: yeni yaşamda, 30 saniyede bir, menüden "Kaydet", uygulama arka plana alınınca/kapanırken.
+- Dolu bir yuvaya yeni yaşam başlatılamaz. Yuva silme özelliği henüz yok.
+
+## Sürümler
+| Sürüm | Değişiklik | Geçiş |
+|---|---|---|
+| 1 | İlk sürüm; oyuncu bağı tek `player_bond` sözlüğü | — |
+| 2 | `relationships` koleksiyonu (oyuncu, NPC, ikinci oyuncu ilişkileri) | v1 `player_bond` otomatik olarak oyuncu ilişkisine dönüştürülür (test: `t_v1_save_migration`) |
+
+Daha yeni sürümlü bir kayıt eski oyunla yüklenmez; dosya korunur. Eksik alanlar yüklemede
+varsayılanla tamamlanır.
+
+Planlanan: SQLite adaptörü (doğrulanmış eklenti bulunursa), isteğe bağlı bulut yedek.

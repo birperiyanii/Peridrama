@@ -1,0 +1,1389 @@
+PERIDRAMA
+
+MASTER ANA PROJE PROMPTU
+
+Nihai Oyun Kimliği, Tasarım Felsefesi ve Kapsam Belgesi
+
+⸻
+
+1. PROJE TANIMI
+
+Proje adı: Peridrama
+
+Tür: Sanal yaşam simülasyonu, karakter simülasyonu, sosyal simülasyon, gündelik yaşam ve hikâye deneyimi.
+
+Platform hedefi: Android ve iOS.
+
+Ekran yönü: Dikey mobil ekran.
+
+Oyuncu sayısı: Temel deneyim tek oyunculu; isteğe bağlı çok oyunculu sistem en fazla iki oyuncuyu destekler.
+
+Bağlantı: Çevrimdışı ve çevrimiçi çalışma.
+
+Geliştirme yaklaşımı: Ücretsiz araçlar ve mümkün olduğunca ücretsiz teknolojiler kullanılarak geliştirme. Ücretli yapay zekâ API’si, zorunlu bulut sunucusu veya ücretli hizmet gerektiren bir temel mimari kurulmayacak.
+
+Temel hedef: Oyuncunun yalnızca bakımını yaptığı değil, zamanla kişiliğini, alışkanlıklarını, ilişkilerini, anılarını ve kendi yaşam hikâyesini oluşturan bağımsız bir sanal karakterle bağ kurmasını sağlamak.
+
+Peridrama sıradan bir sanal evcil hayvan oyunu veya yalnızca ihtiyaç çubuklarını doldurmaya dayalı bir bakım oyunu değildir. Kendi hayatını yaşayan, değişen, düşünen, hisseden, hatırlayan ve oyuncudan bağımsız kararlar alabilen sanal karakterlerin bulunduğu kapsamlı bir yaşam simülasyonudur.
+
+⸻
+
+2. TEMEL OYUN FELSEFESİ
+
+Peridrama’nın temel düşüncesi:
+
+“Bir hayatı yönetmiyorsun. Bir hayatın büyümesine tanıklık ediyorsun.”
+
+Oyuncu karakterin hayatına eşlik eder. Ancak karakter oyuncunun tamamen kontrol ettiği bir kukla değildir.
+
+Oyunun en önemli tasarım ilkesi:
+
+* Oyuncu etkiler.
+* Karakter düşünür.
+* Karakter hisseder.
+* Karakter karar verir.
+* Karakter yaşar.
+* Zamanla değişir.
+
+Karakter, oyuncunun her isteğini yerine getirmek zorunda değildir. Bazen önerileri kabul eder, bazen reddeder, bazen kendi istediğini yapar.
+
+Oyuncu karakterin hayatında önemli bir yere sahip olabilir ancak karakterin bütün dünyası oyuncudan ibaret olmamalıdır.
+
+Karakterin kendisine ait:
+
+* Kişiliği,
+* Duyguları,
+* İhtiyaçları,
+* İstekleri,
+* Hayalleri,
+* Korkuları,
+* Alışkanlıkları,
+* Hafızası,
+* İlişkileri,
+* İlgi alanları,
+* Hedefleri,
+* Özgür iradesi bulunmalıdır.
+
+Her karakter aynı olaylara aynı tepkiyi vermemelidir.
+
+Peridrama’nın başarısı, oyuncunun karakteri yalnızca bir oyun nesnesi olarak değil, kendine özgü bir yaşamı olan sanal bir birey olarak algılamasına dayanır.
+
+⸻
+
+3. KARAKTER OLUŞTURMA VE YAŞAM DÖNGÜSÜ
+
+Oyuncu karakterinin görünüşünü ve başlangıç özelliklerini belirleyebilmelidir.
+
+Karakter oluşturma sisteminde:
+
+* Yüz biçimi,
+* Gözler,
+* Kaşlar,
+* Burun,
+* Ağız,
+* Saç,
+* Saç rengi,
+* Ten rengi,
+* Kıyafet,
+* Aksesuar,
+* Vücut yapısı,
+* Başlangıç mizacı,
+* Bazı kişilik eğilimleri bulunmalıdır.
+
+Karakterin görünüşü yaşlandıkça değişmelidir. Yaşlanma yalnızca boy uzamasından ibaret olmamalıdır.
+
+Yüz hatları, vücut oranları, saç, cilt görünümü, ses, hareketler ve kıyafet tercihleri yaşam evresine göre değişebilmelidir.
+
+Yaşam evreleri
+
+1. Bebeklik: 0–2 yaş.
+2. Çocukluk: 3–9 yaş.
+3. Gençlik: 10–17 yaş.
+4. Yetişkinlik: 18–59 yaş.
+5. Yaşlılık: 60 yaş ve üzeri.
+
+Standart yaşam süresi
+
+Standart yaşam döngüsü toplam 30 gerçek gün olarak tasarlanmıştır.
+
+Yaşam evresi	Süre
+Bebeklik	1 gün
+Çocukluk	4 gün
+Gençlik	9 gün
+Yetişkinlik	11 gün
+Yaşlılık	5 gün
+Toplam	30 gün
+
+Ek yaşam süresi seçenekleri:
+
+* 30 gün.
+* 60 gün.
+* 90 gün.
+* Özel süre.
+
+Seçilen toplam süre, yaşam evrelerinin standart oranlarına göre dağıtılmalıdır.
+
+Normal oyun modlarında yaşam süresi yalnızca oyun başlangıcında belirlenir. Oyun başladıktan sonra değiştirilebilmesi yalnızca Zamansız Yaşam moduna aittir.
+
+30 günlük yaşam döngüsünün tamamlanması otomatik ölüm anlamına gelmez. Yaşam süresi ve ölüm sistemi birbirinden bağımsız olmalıdır.
+
+⸻
+
+4. KARAKTER SİMÜLASYONU VE YAPAY ZEKÂ
+
+Peridrama’nın en önemli sistemi karakter simülasyonudur.
+
+Karakterin davranışları basit rastgele animasyonlardan ibaret olmamalıdır.
+
+Ücretsiz ve yerel çalışabilecek bir karar mekanizması hedeflenmelidir. Temel simülasyon ücretli yapay zekâ API’sine veya sürekli internet bağlantısına bağımlı olmamalıdır.
+
+Önerilen mimari:
+
+* Utility AI: Karakterin hangi davranışı seçeceğini belirler.
+* Behavior Tree: Seçilen davranışın nasıl gerçekleştirileceğini yönetir.
+* Hafıza sistemi: Deneyimleri saklar.
+* Duygu sistemi: Ruh hâlini hesaplar.
+* Kişilik sistemi: Davranış eğilimlerini etkiler.
+* İhtiyaç sistemi: Fiziksel ve psikolojik gereksinimleri takip eder.
+* İstek sistemi: İhtiyaçlardan bağımsız arzular oluşturur.
+* Hedef sistemi: Kısa ve uzun vadeli amaçları yönetir.
+* Rastlantısallık sistemi: Beklenmedik fakat mantıklı davranışlar üretir.
+
+Karakterin davranışları kişilik, ihtiyaçlar, duygular, geçmiş deneyimler, ilişkiler, çevre ve mevcut koşullara göre belirlenmelidir.
+
+Karakter:
+
+* Kendi kendine aktivite seçebilmeli.
+* Oyuncu yokken günlük yaşamını sürdürebilmeli.
+* Kendi hedeflerini oluşturabilmeli.
+* Bazı isteklerini erteleyebilmeli.
+* Kararsız kalabilmeli.
+* Çelişkili duygular yaşayabilmeli.
+* Bazen beklenmedik kararlar verebilmeli.
+* Geçmiş deneyimlerinden öğrenebilmeli.
+* Alışkanlıklar geliştirebilmeli.
+* İlgi alanları edinebilmeli.
+* Oyuncunun davranışlarına göre değişebilmelidir.
+
+Rastgelelik karakterin mantığını bozmamalıdır. Beklenmedik davranışlar karakterin kişiliği ve yaşam koşullarıyla uyumlu olmalıdır.
+
+⸻
+
+5. İHTİYAÇLAR, DUYGULAR VE KİŞİLİK
+
+İhtiyaç sistemi
+
+İhtiyaçlar yalnızca açlık ve uyku gibi fiziksel gereksinimlerden oluşmamalıdır.
+
+İhtiyaç kategorileri:
+
+* Fiziksel ihtiyaçlar.
+* Duygusal ihtiyaçlar.
+* Sosyal ihtiyaçlar.
+* Zihinsel ihtiyaçlar.
+* Eğlence ihtiyaçları.
+* Kişisel alan ve özgürlük ihtiyaçları.
+* Gelişim ihtiyaçları.
+* Çevresel ihtiyaçlar.
+* Yaşamsal ihtiyaçlar.
+
+Örnek ihtiyaçlar:
+Açlık, susuzluk, uyku, dinlenme, hijyen, hareket, güven, sevgi, ilgi, anlaşılma, huzur, aidiyet, arkadaşlık, sohbet, yakınlık, yalnız kalma, öğrenme, merak, problem çözme, oyun, müzik, keşif, özgürlük, mahremiyet, başarı, üretme ve konfor.
+
+İhtiyaçlar birbirini etkileyebilmelidir.
+
+Duygu sistemi
+
+Karakter aynı anda birden fazla duygu yaşayabilmelidir.
+
+Duygular:
+
+* Mutluluk.
+* Sevinç.
+* Huzur.
+* Heyecan.
+* Umut.
+* Gurur.
+* Şefkat.
+* Hayranlık.
+* Minnettarlık.
+* Üzüntü.
+* Öfke.
+* Korku.
+* Kaygı.
+* Kıskançlık.
+* Hayal kırıklığı.
+* Suçluluk.
+* Utanç.
+* Yalnızlık.
+* Pişmanlık.
+* Çaresizlik.
+* Kırgınlık.
+* Özlem.
+* Nostalji.
+* Kararsızlık.
+* Buruk mutluluk.
+* İkilem.
+* Aidiyet.
+* Dışlanmışlık.
+* Kabul görme.
+* Reddedilme korkusu.
+* Bağlılık.
+* Güvensizlik.
+* Empati.
+* Rekabet.
+* Takdir edilme.
+
+Duyguların şiddeti, süresi ve birbirleriyle etkileşimi bulunmalıdır.
+
+Karakter her zaman mutlu olmak zorunda değildir. Her şey yolunda görünse bile huzursuz, gergin veya kararsız olabilir.
+
+Kişilik sistemi
+
+Kişilik tek bir etiket üzerinden belirlenmemelidir.
+
+Dereceli kişilik boyutları kullanılmalıdır:
+
+* Dışa dönüklük / içe dönüklük.
+* Hassasiyet / soğukkanlılık.
+* Sabır / acelecilik.
+* Spontanelik / temkinlilik.
+* Sevecenlik / mesafelilik.
+* Merak / analitiklik.
+* Kararlılık / kararsızlık.
+* Cesaret / tedbirlilik.
+* Düzenlilik / dağınıklık.
+* Tutumluluk / savurganlık.
+* Konuşkanlık / sessizlik.
+* Bağımsızlık / bağlılık.
+
+Kişilik zamanla değişebilir. Ancak her deneyim karakterin temel kişiliğini tamamen değiştirmemelidir.
+
+İstek ve arzular
+
+İstekler ihtiyaçlardan bağımsız olmalıdır.
+
+Örneğin:
+
+* Aç olmadığı hâlde tatlı yemek istemesi.
+* Uykusu olmadığı hâlde yatakta kitap okumak istemesi.
+* Arkadaşını görmek istemesine rağmen dışarı çıkmak istememesi.
+* Bir şey öğrenmek istemesi ama üşenmesi.
+* Yalnız kalmak isterken aynı zamanda ilgi beklemesi.
+
+Bu çelişkiler karakterin insan benzeri davranışlar göstermesini sağlamalıdır.
+
+⸻
+
+6. HAFIZA, GÜNLÜK, RÜYALAR VE YAŞAM ALBÜMÜ
+
+Peridrama’da karakterin geçmişi yalnızca istatistiklerden oluşmamalıdır.
+
+Birbirinden ayrı ama bağlantılı sistemler bulunmalıdır:
+
+1. Hafıza.
+2. Günlük.
+3. Yaşam albümü.
+4. Öz değerlendirme.
+5. Rüyalar.
+
+Hafıza
+
+Karakter önemli olayları hatırlamalıdır:
+
+* Oyuncuyla yaşadığı anlar.
+* Mutlu ve üzücü olaylar.
+* Aile ve arkadaş deneyimleri.
+* Başarılar ve başarısızlıklar.
+* Korkular ve hayal kırıklıkları.
+* Önemli kararlar.
+* Yaşam dönümleri.
+
+Her olay aynı derecede hatırlanmamalıdır. Duygusal önemi yüksek olaylar daha kalıcı olabilir.
+
+Günlük
+
+Karakter kendi bakış açısından günlük yazabilmelidir.
+
+Günlükte:
+
+* Gün içinde yaşadıkları.
+* Hissettikleri.
+* Düşündükleri.
+* İstedikleri.
+* Oyuncuyla ilişkisi.
+* Arkadaşları ve ailesi.
+* Gelecek düşünceleri.
+* Pişmanlıkları.
+* Hayalleri.
+* Kendi değişimini fark etmesi yer alabilir.
+
+Günlük karakterin özel alanıdır. Oyuncu okuyabilir fakat karakterin yazdıklarını değiştiremez.
+
+Metin üretimi ücretli LLM olmadan, karakter verilerinden bağlamlı ve çeşitli cümleler oluşturabilen yerel bir sistemle tasarlanmalıdır.
+
+Rüyalar
+
+Rüya çeşitleri:
+
+* Günlük rüyalar.
+* Anı rüyaları.
+* Duygusal rüyalar.
+* Hayal rüyaları.
+* Kâbuslar.
+* Tekrarlayan rüyalar.
+* Fantastik ve sembolik rüyalar.
+
+Rüyalar karakterin deneyimlerinden, duygularından ve hafızasından etkilenmelidir. Geleceği kesin olarak haber veren bir sistem olmamalıdır.
+
+Yaşam albümü
+
+Önemli anlar fotoğraf ve hatıralarla saklanmalıdır.
+
+Doğum, doğum günleri, yaşam dönümleri, arkadaşlıklar, aile, evcil hayvanlar, başarılar, geziler ve özel olaylar albümde yer alabilir.
+
+Karakterin hayatı sona erdiğinde albümü Yaşam Arşivi’ne aktarılmalıdır.
+
+⸻
+
+7. SAĞLIK, HASTALIK VE ÖLÜM
+
+Sağlık sistemi yalnızca bir sağlık çubuğundan oluşmamalıdır.
+
+Hastalık kategorileri:
+
+* Enfeksiyonlar.
+* Kronik hastalıklar.
+* Genetik ve doğuştan gelen hastalıklar.
+* Geçici rahatsızlıklar.
+* Fiziksel yaralanmalar.
+* Ağız ve diş sağlığı.
+* Yaşlılığa bağlı sağlık sorunları.
+* Duygusal ve ruhsal yaşam durumları.
+
+Her hastalıkta uygun olduğunda:
+
+* Başlangıç.
+* Belirtiler.
+* Şiddet.
+* Gelişim.
+* Süre.
+* Tedavi.
+* İyileşme.
+* Tekrarlama.
+* Günlük yaşama etkiler.
+* Uzun vadeli sonuçlar bulunmalıdır.
+
+Her karakter hastalanmak zorunda değildir. Her hastalık ölümcül olmamalıdır.
+
+Ölüm riski; yaş, genetik yatkınlık, kronik hastalıklar, bakım, yaşam koşulları ve sağlık geçmişi gibi faktörlerden etkilenmelidir.
+
+Doğal ölüm sistemi bulunmalıdır. Ölüm yalnızca yaşam takviminin bitmesine bağlanmamalıdır.
+
+Ölüm yaklaştığında oyuncuya karakterin son dönemine ilişkin anlamlı işaretler verilmelidir. Sistem ani ve cezalandırıcı olmamalıdır.
+
+Karakter öldüğünde:
+
+* Gömme seçeneği.
+* Müzede veya özel bir alanda anısını yaşatma seçeneği.
+* Yaşam albümünü koruma.
+* Biyografisini saklama.
+* Yaşam Arşivi’nde geçmişini inceleme seçenekleri sunulmalıdır.
+
+⸻
+
+8. OYUNCUYLA BAĞ VE SOSYAL İLİŞKİLER
+
+Karakter oyuncuyu zamanla tanımalıdır.
+
+Öğrenebileceği bilgiler:
+
+* Oyuncunun etkileşim alışkanlıkları.
+* Sevdiği aktiviteler.
+* Tercih ettiği oyunlar.
+* Verdiği bakım.
+* Uzun süreli yoklukları.
+* Sık yaptığı davranışlar.
+* Karaktere yaklaşım biçimi.
+
+Karakter oyuncuya karşı güven, sevgi, bağlılık, yakınlık ve alışkanlık geliştirebilmelidir. Bu değerler birbirinden ayrı tutulmalıdır.
+
+Karakter bazen ilgi isteyebilir, bazen oyuncuya yaklaşabilir, bazen de kendi alanını tercih edebilir.
+
+Sosyal ilişki türleri
+
+* Aile.
+* Arkadaşlık.
+* Romantik ilişkiler.
+* Sosyal ilişkiler.
+* Komşuluk.
+* İş ve okul arkadaşlıkları.
+* Mentor ve koruyucu ilişkileri.
+* Sırdaşlık.
+* Rekabet.
+* Anlaşmazlık.
+* Güvensizlik.
+* Düşmanlık.
+
+İlişkiler tek bir puanla ölçülmemelidir.
+
+Güven, sevgi, bağlılık, yakınlık, özlem, kıskançlık, saygı, hayranlık, kırgınlık ve romantik çekim gibi farklı boyutlar bulunmalıdır.
+
+NPC’ler oyuncu yokken de ilişki geliştirebilmeli, uzaklaşabilmeli, çatışabilmeli ve barışabilmelidir.
+
+İlişkiler iki taraflıdır. Oyuncu başka bir karakteri zorla sevemez veya affettiremez.
+
+⸻
+
+9. AİLE, ÇOCUK VE NESİLLER
+
+Aile sistemi oyun modlarına göre farklı kapsamda çalışmalıdır.
+
+Klasik Yaşam’da sade aile yapısı bulunur. Geniş aile ve nesiller arası yönetim temel modun kapsamına girmez.
+
+Evlat edinme:
+
+* Klasik Yaşam.
+* Hayalimdeki Çocuk.
+* Ortak Ebeveynlik.
+* Keşif ve Yaşam Dünyası modlarında bulunmalıdır.
+
+Hayalimdeki Çocuk modunda biyolojik çocuk veya evlat edinilmiş çocuk seçilebilmelidir.
+
+Keşif ve Yaşam Dünyası modunda:
+
+* Evlilik.
+* Çocuk sahibi olma.
+* Ebeveynlik.
+* Kardeşler.
+* Akrabalık.
+* Soy ağacı.
+* Genetik miras.
+* Birden fazla nesil.
+* Nesiller arası ilişkiler bulunmalıdır.
+
+Çocuklar ebeveynlerinin birebir kopyası olmamalıdır. Genetik özellikler olasılıksal biçimde aktarılmalıdır.
+
+Oyuncu ana karakterden çocuğa geçmek zorunda olmamalıdır. Tek karakterli yaşam her zaman mümkün olmalıdır.
+
+⸻
+
+10. EVCİL HAYVANLAR
+
+İlk sürümde desteklenecek hayvanlar:
+
+* Kedi.
+* Köpek.
+* Tavşan.
+* Kuş.
+* Balık.
+* Kaplumbağa.
+
+Hayvanların türlerine uygun kişilikleri, ihtiyaçları, tercihleri ve davranışları bulunmalıdır.
+
+Bakım sistemleri:
+
+* Beslenme.
+* Su.
+* Uyku.
+* Temizlik.
+* Hareket.
+* Oyun.
+* İlgi.
+* Güven.
+* Sağlık.
+* Veteriner.
+* Kişisel alan.
+
+Hayvanlarla bağ sistemi:
+
+* Güven.
+* Yakınlık.
+* Bağlılık.
+* Özlem.
+* Alışkanlık.
+* Birlikte oyun.
+* Takip etme.
+* Oyuncunun yanında uyuma.
+* Üzgünken yanında durma.
+
+Hayvanların yavru, genç, yetişkin ve yaşlı yaşam evreleri bulunmalıdır.
+
+Sahiplenme yolları:
+
+* Barınak.
+* Hayvan merkezi.
+* Sahipsiz bir hayvanla zaman içinde güven geliştirme.
+
+Evcil hayvanlar ana karakterin yerine geçmemelidir.
+
+⸻
+
+11. ALTI OYUN MODU
+
+Peridrama altı farklı oyun moduna sahip olmalıdır.
+
+Bütün modlar ortak karakter simülasyonu ve yaşam altyapısını kullanmalıdır. Modlar birbirinden bağımsız oyunlar gibi geliştirilmemelidir.
+
+MOD 1 — KLASİK YAŞAM
+
+Oyunun temel deneyimidir.
+
+Özellikler:
+
+* Tek ana karakter.
+* Temel ev.
+* Beş yaşam alanı.
+* İhtiyaç ve duygu sistemi.
+* Kişilik ve hafıza.
+* Günlük yaşam.
+* Okul ve temel kariyer.
+* Sosyal ilişkiler.
+* Evcil hayvan sahiplenme.
+* Evlat edinme.
+* Temel ekonomi.
+* Dekorasyon.
+* Kıyafet ve kişisel eşyalar.
+
+Kapsam sınırları:
+
+* Ev satın alma yok.
+* Ev kiralama yok.
+* Taşınma yok.
+* Geniş aile yönetimi yok.
+* Soy ağacı ve nesil yönetimi yok.
+* Gelişmiş mülk ekonomisi yok.
+
+MOD 2 — HAYALİMDEKİ ÇOCUK
+
+Oyuncu kendi çocuğunu oluşturur.
+
+Özellikler:
+
+* Görünüş oluşturma.
+* Genetik özellikler.
+* Başlangıç mizacı.
+* Biyolojik çocuk veya evlat edinilmiş çocuk.
+* Bağımsız karakter gelişimi.
+* Yaşam evreleri.
+* Duygusal bağ.
+* Öğrenme ve beceriler.
+* Kişilik gelişimi.
+
+Çocuk oyuncunun kontrolündeki bir nesne değil, bağımsız bir karakter olmalıdır.
+
+MOD 3 — ZAMANSIZ YAŞAM
+
+Oyuncu yaşam döngüsü üzerinde daha fazla kontrol sahibi olur.
+
+Özellikler:
+
+* Başlangıç yaşı seçimi.
+* Yaşlanmayı durdurma.
+* Yaşam süresini değiştirme.
+* Yaşlanmayı yeniden başlatma.
+* Özel yaşam süresi.
+* Geçmişi koruma.
+
+Yaşam süresi değiştirildiğinde anılar, ilişkiler, gelişim ve geçmiş sıfırlanmamalıdır.
+
+MOD 4 — ORTAK EBEVEYNLİK
+
+İki oyuncu aynı çocuğun bakımını üstlenir.
+
+Özellikler:
+
+* İki farklı oyuncu.
+* Farklı cihaz ve hesaplar.
+* Ortak çocuk.
+* Ortak sorumluluklar.
+* Ayrı oyuncu etkileşimleri.
+* Ortak yaşam kararları.
+* Eşzamanlı çevrimiçi olma zorunluluğu olmadan ilerleyebilme.
+
+Bağlantı kesildiğinde kayıtlar korunmalıdır.
+
+MOD 5 — BİRLİKTE YAŞAM
+
+Bu mod hem çevrimdışı hem çevrimiçi oynanabilmelidir.
+
+Çevrimdışı deneyim
+
+Oyuncu bir NPC ile birlikte yaşam kurabilir.
+
+NPC:
+
+* Kendi kişiliğine sahip olmalı.
+* Bağımsız kararlar verebilmeli.
+* Oyuncuyla ilişki geliştirebilmeli.
+* Ortak yaşam aktivitelerine katılabilmeli.
+* Zamanla oyuncuyu tanımalı.
+* Oyuncu yokken de hayatını sürdürebilmelidir.
+
+Çevrimiçi deneyim
+
+En fazla iki oyuncu aynı yaşam alanında bulunabilmelidir.
+
+İkinci oyuncu kendi karakteriyle katılır.
+
+Özellikler:
+
+* Birlikte yaşama.
+* Ziyaret.
+* Ortak aktiviteler.
+* Mini oyunlar.
+* Hediye verme.
+* Eşya alışverişi.
+* Ortak etkinlikler.
+* Sosyal etkileşimler.
+
+Çevrimdışı NPC ile çevrimiçi ikinci oyuncu, mümkün olduğunca aynı sosyal simülasyon altyapısını kullanmalıdır.
+
+Bu iki deneyim birbirinden kopuk sistemler olarak tasarlanmamalıdır.
+
+MOD 6 — KEŞİF VE YAŞAM DÜNYASI
+
+En kapsamlı yaşam simülasyonu modudur.
+
+Özellikler:
+
+* Geniş aile.
+* Evlilik.
+* Çocuklar.
+* Ebeveynlik.
+* Soy ağacı.
+* Genetik miras.
+* Nesiller arası yaşam.
+* Ev satın alma.
+* Ev kiralama.
+* Taşınma.
+* Farklı mahalleler.
+* Mülk yönetimi.
+* Araçlar ve ulaşım.
+* Gelişmiş ekonomi.
+* İşletme kurma.
+* Şehir haritası.
+* Okul.
+* Hastane.
+* İş yerleri.
+* Sosyal alanlar.
+* Parklar.
+* Eğlence mekânları.
+
+Oyuncu bu modda da yalnızca tek karakterle yaşamayı seçebilmelidir. Nesil devri zorunlu olmamalıdır.
+
+⸻
+
+12. YAŞAM ALANLARI VE ARAYÜZ
+
+Peridrama mobil cihazlara uygun, dikey ekranlı ve karakter merkezli bir arayüze sahip olmalıdır.
+
+Tom ve Pou gibi oyunların kolay anlaşılır oda tabanlı kullanımından esinlenilebilir; ancak kendine özgü, modern ve kapsamlı bir görsel kimlik oluşturulmalıdır.
+
+Ana ekran
+
+Üst bölüm:
+
+* Saat.
+* Tarih.
+* Mevsim.
+* Hava durumu.
+* Karakterin temel durumu.
+
+Orta bölüm:
+
+* Karakter.
+* Aktif yaşam alanı.
+* Dokunma ve sürükleme etkileşimleri.
+* Mobilyalar ve kullanılabilir nesneler.
+
+İhtiyaç paneli:
+
+* Açlık.
+* Uyku.
+* Temizlik.
+* Sağlık.
+* Yaşa ve karaktere özgü diğer ihtiyaçlar.
+
+Hızlı erişim:
+
+* Gardırop.
+* Envanter.
+* Yaşam albümü.
+* Telefon.
+* Ayarlar.
+
+Alt navigasyon
+
+Alt navigasyonda kesin olarak beş yaşam alanı bulunmalıdır:
+
+1. Oturma odası.
+2. Mutfak.
+3. Yatak odası.
+4. Banyo.
+5. Bahçe.
+
+Her alan işlevsel olmalıdır.
+
+Karakter bu alanları oyuncu komutu olmadan da kullanabilmelidir.
+
+Odalar yaşa ve yaşam evresine göre dönüşebilmelidir.
+
+Ev dekorasyonu:
+
+* Mobilya yerleştirme.
+* Mobilya taşıma.
+* Döndürme.
+* Duvar tasarımı.
+* Zemin tasarımı.
+* Perde.
+* Aydınlatma.
+* Kişisel eşyalar.
+* Evcil hayvan alanları.
+
+Okul, iş ve diğer ekranlar alt navigasyona eklenmemelidir. Telefon, bilgisayar, program veya ilgili mekân üzerinden erişilmelidir.
+
+⸻
+
+13. MİNİ OYUNLAR
+
+Mini oyunlar üç ana kategoriye ayrılmalıdır:
+
+1. Birlikte Oyun.
+2. Günlük Oyunlar.
+3. Özel Etkinlikler.
+
+Oyunlar:
+
+* Kolay öğrenilebilir.
+* Tekrar oynanabilir.
+* Adil zorlukta.
+* Yaşa uygun.
+* Yetişkin oyuncuların da eğlenebileceği kalitede.
+* Çevrimdışı oynanabilir olmalıdır.
+
+Yaşam evrelerine göre temalar ve etkileşim biçimleri değişmelidir.
+
+Bebeklikte basit duyusal aktiviteler, çocuklukta öğrenme ve eğlence, gençlikte beceri ve sosyal aktiviteler, yetişkinlikte daha çeşitli oyunlar kullanılabilir.
+
+Yaş evreleri oyunların eğlence kalitesini sınırlamamalıdır.
+
+Başarısızlık cezalandırıcı olmamalıdır.
+
+⸻
+
+14. OKUL, EĞİTİM VE KARİYER
+
+Eğitim
+
+Okul sistemi:
+
+* İlkokul.
+* Ortaokul.
+* Lise.
+* Üniversite.
+
+Okul ekranında:
+
+* Ders programı.
+* Ödev.
+* Sınav.
+* Notlar.
+* Öğretmenler.
+* Arkadaşlar.
+* Kulüpler.
+* Etkinlikler.
+* Devam durumu bulunmalıdır.
+
+Mini aktiviteler:
+
+* Matematik.
+* Mantık.
+* Kelime.
+* Fen.
+* Hafıza.
+* Sanat.
+* Müzik.
+* Sınav.
+
+Kariyer
+
+Meslek seçimi yalnızca kişiliğe göre belirlenmemelidir.
+
+Meslek yöneliminde:
+
+* İlgi alanları.
+* Yetenekler.
+* Eğitim.
+* Deneyim.
+* Kişilik.
+* Tercihler.
+* Yaşam koşulları etkili olmalıdır.
+
+İş ekranı:
+
+* Meslek.
+* Pozisyon.
+* Maaş.
+* Çalışma saatleri.
+* İş arkadaşları.
+* Görevler.
+* Projeler.
+* Performans.
+* İzin.
+* Tatil.
+
+Karakter mesleğini değiştirebilmelidir.
+
+Serbest çalışma, ek iş, işletme ve emeklilik gibi sistemler bulunmalıdır.
+
+Oyuncu katılmadığında karakter okuluna veya işine kendi başına devam edebilmelidir.
+
+Başarısızlıklar hemen okuldan atılma veya işten çıkarılma sonucunu doğurmamalıdır.
+
+⸻
+
+15. EKONOMİ VE ENVANTER
+
+Peridrama’da oyuncunun ekonomisi ile karakterin kişisel ekonomisi birbirinden ayrı tutulmalıdır.
+
+Para birimleri
+
+Üç oyun içi para birimi bulunmalıdır:
+
+* Gümüş.
+* Altın.
+* Elmas.
+
+Üç para birimi de oyun içinde kazanılabilmelidir.
+
+Elmas gerçek parayla satılan premium para birimi olarak tasarlanmamalıdır.
+
+Önerilen dönüşüm oranları:
+
+* 100 Gümüş = 1 Altın.
+* 100 Altın = 1 Elmas.
+
+Bu oranlar ekonomik dengeleme aşamasında test edilmelidir.
+
+Oyuncu ekonomisi
+
+Oyuncu:
+
+* Mobilya.
+* Dekorasyon.
+* Kıyafet.
+* Aksesuar.
+* Kozmetik.
+* Koleksiyon eşyası satın alabilmelidir.
+
+Karakter ekonomisi
+
+Karakter:
+
+* Maaş kazanabilmeli.
+* Market alışverişi yapabilmeli.
+* Kişisel harcama yapabilmeli.
+* Kira ve fatura ödeyebilmeli.
+* Sağlık ve ulaşım masraflarına sahip olabilmeli.
+* Para biriktirebilmelidir.
+
+Oyuncunun bakiyesi ile karakterin bakiyesi birbirine karıştırılmamalıdır.
+
+Envanter
+
+Envanter kategorileri:
+
+* Mobilya.
+* Dekorasyon.
+* Kıyafet.
+* Aksesuar.
+* Yiyecek.
+* Üretim malzemesi.
+* Bahçe malzemesi.
+* Evcil hayvan eşyası.
+* Koleksiyon.
+* Hatıra.
+
+Hatıra eşyaları yanlışlıkla satılmamalı veya silinmemelidir.
+
+Mağazalar
+
+* Market.
+* Mobilyacı.
+* Giyim mağazası.
+* Evcil hayvan mağazası.
+* Bahçe mağazası.
+* Teknoloji mağazası.
+* İkinci el mağazası.
+
+Üretim
+
+* Mobilya.
+* Dekorasyon.
+* Bahçe ürünleri.
+* Yemek.
+* El işi.
+* Kıyafet ve aksesuar.
+* Evcil hayvan oyuncakları.
+
+Zorunlu gerçek para satın alımı, ücretli avantaj veya zorunlu reklam bulunmamalıdır.
+
+⸻
+
+16. EV, MÜLK VE YAŞAM DÜNYASI
+
+Klasik Yaşam’da sabit bir ev ve beş yaşam alanı bulunur.
+
+Ev satın alma, kiralama, taşınma ve mülk yönetimi yalnızca Keşif ve Yaşam Dünyası modunda yer almalıdır.
+
+Keşif ve Yaşam Dünyası ev sistemi
+
+Ev seçenekleri:
+
+* Stüdyo daire.
+* Apartman.
+* Müstakil ev.
+* Villa.
+* Kır evi.
+
+Özellikler:
+
+* Ev satın alma.
+* Ev kiralama.
+* Taşınma.
+* Arsa.
+* Oda genişletme.
+* Bahçe.
+* Balkon.
+* Teras.
+* Havuz.
+* Birden fazla mülk.
+* Kira.
+* Fatura.
+* Bakım.
+* Tadilat.
+
+Karakter evine ve eşyalarına bağlanabilmelidir. Taşındığında eski evini özleyebilir.
+
+Dünya
+
+Açık dünya zorunlu değildir. Bağlantılı ve bölümlere ayrılmış bir şehir haritası yeterlidir.
+
+Mekânlar:
+
+* Mahalle.
+* Şehir merkezi.
+* Eğitim alanları.
+* Sağlık alanları.
+* İş yerleri.
+* Sosyal alanlar.
+* Eğlence mekânları.
+* Parklar.
+* Doğa alanları.
+* Ulaşım merkezleri.
+
+Ulaşım
+
+* Yürüyüş.
+* Otobüs.
+* Taksi.
+* Özel araç.
+* Bisiklet.
+
+Yolculukta hedef, ulaşım türü, ücret ve süre gösterilmelidir.
+
+Yolculuk animasyonu kısa olmalı ve atlanabilmelidir.
+
+NPC’ler kendi günlük ulaşım rutinlerini seçebilmelidir.
+
+Şehirde bütün araçları ve NPC’leri sürekli tam ayrıntıyla simüle etmek zorunlu değildir. Performans için kademeli simülasyon kullanılmalıdır.
+
+⸻
+
+17. ETKİNLİKLER, KOLEKSİYONLAR VE BAŞARIMLAR
+
+Peridrama yalnızca ihtiyaçları karşılamaya dayalı bir oyun olmamalıdır.
+
+Oyuncuya keşfedilecek, tamamlanacak ve hatırlanacak içerikler sunulmalıdır.
+
+Başarımlar
+
+* Yaşam.
+* Sosyal ilişkiler.
+* Keşif.
+* Yetenek.
+* Mini oyun.
+* Koleksiyon.
+* Nadir olaylar.
+
+Koleksiyonlar
+
+* Hatıralar.
+* Oyuncaklar.
+* Figürler.
+* Kıyafetler.
+* Bitkiler.
+* Fotoğraflar.
+* Anılar.
+* Sanat eserleri.
+* Etkinlik eşyaları.
+* Nadir keşifler.
+
+Etkinlikler
+
+* Mevsim etkinlikleri.
+* Doğum günleri.
+* Yaşam dönümleri.
+* Sosyal etkinlikler.
+* Özel günler.
+* Sürpriz olaylar.
+
+Günlük ve haftalık görevler isteğe bağlı olmalıdır. Oyuncu giriş yapmadığında cezalandırılmamalıdır.
+
+Ödüller:
+
+* Gümüş.
+* Altın.
+* Elmas.
+* Kozmetik.
+* Rozet.
+* Koleksiyon.
+* Animasyon.
+* Hatıra.
+
+İlerleme yalnızca seviye puanlarına bağlı olmamalıdır. Yaşam deneyimleri, beceriler, keşifler, ilişkiler, koleksiyonlar ve anılar da ilerlemenin parçası olmalıdır.
+
+⸻
+
+18. DEĞİŞEN DÜNYA VE DİNAMİK YAŞAM
+
+Dünya durağan olmamalıdır.
+
+Sistemler:
+
+* Dört mevsim.
+* Hava olayları.
+* Yağmur.
+* Kar.
+* Rüzgâr.
+* Gök gürültüsü.
+* Doğum günleri.
+* Özel günler.
+* Takvim.
+* Mevsim etkinlikleri.
+* NPC hayatlarının değişimi.
+* Sürpriz olaylar.
+
+Dinamik hikâye sistemi sabit bir senaryoya bağlı kalmamalıdır.
+
+Hikâyeler karakterin:
+
+* Geçmişinden.
+* Kişiliğinden.
+* Duygularından.
+* İlişkilerinden.
+* İhtiyaçlarından.
+* Tercihlerinden.
+* Rastlantısal olaylardan doğmalıdır.
+
+Her oyuncunun yaşam deneyimi aynı olmak zorunda değildir.
+
+⸻
+
+19. SES, MÜZİK VE ANİMASYON
+
+Ses tasarımı yaşam alanlarına ve karakterin durumuna göre değişmelidir.
+
+Örnekler:
+
+* Sabah ve gece sesleri.
+* Oda ambiyansı.
+* Yağmur.
+* Rüzgâr.
+* Kar.
+* Gök gürültüsü.
+* Ev içi sesler.
+* Bahçe sesleri.
+* Karakterin yaşına ve duygusuna uygun sesler.
+* Özgün mırıldanmalar.
+* Hafif arka plan müzikleri.
+
+Sesler oyuncuyu rahatsız edecek kadar yoğun olmamalıdır.
+
+Sessiz oynama seçeneği bulunmalıdır.
+
+Animasyonlar karakterin yaşına, kişiliğine, duygularına ve fiziksel durumuna göre değişebilmelidir.
+
+Tekrarlanan hareketler robotik görünmemelidir. Doğal bekleme, çevreyi inceleme, küçük jestler ve kendiliğinden davranışlar kullanılmalıdır.
+
+⸻
+
+20. KAYIT, ÇEVRİMDIŞI YAŞAM VE ÇOK OYUNCULU SİSTEM
+
+Çevrimdışı çalışma
+
+Temel oyun internet bağlantısı olmadan çalışmalıdır.
+
+Oyun kapalıyken karakterin yaşamı tamamen durmamalıdır.
+
+Bunun için:
+
+* Son kayıt zamanı saklanmalı.
+* Oyuncu geri döndüğünde geçen süre hesaplanmalı.
+* İhtiyaçlar ve duygular kontrollü güncellenmeli.
+* Aktiviteler ve olaylar hesaplanmalı.
+* Karakterin gelişimi korunmalıdır.
+
+Oyuncu uzun süre oyuna girmedi diye karakter aşırı cezalandırılmamalıdır.
+
+Karakter oyuncu yokken açlıktan veya susuzluktan otomatik olarak ölüme sürüklenmemelidir.
+
+Kayıt sistemi
+
+* Otomatik kayıt.
+* Birden fazla kayıt alanı.
+* Kayıt kurtarma.
+* Veri bütünlüğü kontrolü.
+* Sürüm geçişlerinde veri koruma.
+* İsteğe bağlı bulut yedekleme.
+
+Çok oyunculu sistem
+
+En fazla iki oyuncu desteklenmelidir.
+
+Bağlantı seçenekleri:
+
+* İnternet.
+* Bluetooth.
+* Yerel Wi-Fi.
+
+Desteklenen etkileşimler:
+
+* Birlikte yaşam.
+* Ziyaret.
+* Ortak aktiviteler.
+* Mini oyunlar.
+* Hediye.
+* Eşya takası.
+* Ortak etkinlikler.
+
+Çevrimiçi bağlantı kesildiğinde kayıtlar korunmalıdır.
+
+Kalıcı sunucu temel oyun deneyiminin zorunlu parçası olmamalıdır.
+
+P2P, NAT geçişi ve relay gereksinimleri teknik olarak değerlendirilmelidir. Ücretsiz relay veya sınırsız sunucu hizmeti varsayılmamalıdır.
+
+Bluetooth ve yerel ağ desteği Android ve iOS platformlarında ayrıca doğrulanmalıdır.
+
+⸻
+
+21. GÖRSEL TASARIM VE KULLANICI DENEYİMİ
+
+Peridrama’nın görsel kimliği kendine özgü olmalıdır.
+
+Hedef:
+
+* Karakter merkezli.
+* Dikey mobil kullanım.
+* Modern.
+* Kolay anlaşılır.
+* Duygusal bağ kurmayı destekleyen.
+* Sade ama içerik açısından zengin.
+* Yaşam evrelerine göre dönüşebilen arayüz.
+
+Karakter, oyuncunun ekranla kurduğu ilişkinin merkezinde olmalıdır.
+
+Arayüz gereksiz menülerle doldurulmamalıdır.
+
+Önemli etkileşimler kolay erişilebilir olmalıdır.
+
+Oyuncunun görebildiği her buton ve etkileşimli öğe gerçek bir işlev taşımalıdır. Dekoratif ama çalışmayan kontrol kullanılmamalıdır.
+
+Erişilebilirlik:
+
+* Ses seviyesi ayarları.
+* Müzik ve efektleri ayrı kapatma.
+* Metin okunabilirliği.
+* Renk kontrastı.
+* Animasyon yoğunluğu ayarı.
+* Performans seçenekleri.
+* Uygun dokunma alanları.
+
+⸻
+
+22. TEKNİK VE PERFORMANS İLKELERİ
+
+Teknik altyapı bu proje kapsamına uygun, ücretsiz ve sürdürülebilir olmalıdır.
+
+Godot 4.x ve GDScript başlangıç için değerlendirilebilir; ancak motor ve teknoloji seçimi proje ortamında doğrulanmadan kesinleştirilmemelidir.
+
+Temel teknik ilkeler:
+
+* Modüler mimari.
+* Ortak simülasyon altyapısı.
+* Veri odaklı tasarım.
+* Ayrı sistem sorumlulukları.
+* Olay tabanlı iletişim.
+* Sürüm kontrollü veri yapıları.
+* Otomatik kayıt.
+* Hata kurtarma.
+* Performans optimizasyonu.
+* Düşük donanım desteği.
+* Android ve iOS uyumluluğu.
+
+NPC simülasyonu kademeli olmalıdır:
+
+* Ekrandaki karakter tam simülasyon.
+* Yakındaki NPC’ler orta ayrıntı.
+* Uzak NPC’ler özet simülasyon.
+* Uzun süreli geçmiş olayları toplu hesaplama.
+
+Oyun kapalıyken gerçek zamanlı işlem çalıştırılmamalıdır. Geçen süre, kayıtlı zaman damgaları ve kontrollü simülasyon adımlarıyla hesaplanmalıdır.
+
+Bütün modlar aynı temel karakter, ihtiyaç, duygu, hafıza, ilişki ve zaman altyapısını kullanmalıdır.
+
+⸻
+
+23. ÜCRETSİZ GELİŞTİRME VE EKONOMİK SINIRLAR
+
+Peridrama ücretsiz geliştirme hedefiyle hazırlanmalıdır.
+
+Zorunlu olarak ücretli:
+
+* Yapay zekâ API’si.
+* Bulut LLM.
+* Sunucu.
+* Veritabanı.
+* Üçüncü taraf hizmet.
+* Reklam altyapısı kullanılmamalıdır.
+
+Ücretsiz araçlar ve yerel sistemler önceliklidir.
+
+Ancak internet üzerinden çok oyunculu bağlantı, relay, sunucu, mağaza dağıtımı ve bulut yedekleme gibi hizmetlerin gelecekte maliyet doğurabileceği kabul edilmelidir.
+
+Ücretsiz olduğu doğrulanmamış bir hizmet ücretsizmiş gibi sunulmamalıdır.
+
+Oyunun temel çevrimdışı deneyimi hiçbir dış hizmete bağımlı olmamalıdır.
+
+⸻
+
+24. ÖNCELİK VE GELİŞTİRME KAPSAMI
+
+Peridrama kapsamlı bir oyun olsa da bütün sistemler aynı anda geliştirilmemelidir.
+
+Önce temel yaşam simülasyonu çalışır hâle getirilmelidir.
+
+İlk oynanabilir prototip
+
+* Bir karakter.
+* Bir oturma odası.
+* Temel karakter hareketleri.
+* İhtiyaç sistemi.
+* Duygu sistemi.
+* Basit kişilik.
+* Bağımsız aktivite seçimi.
+* Oyuncu etkileşimi.
+* Gece-gündüz döngüsü.
+* Çevrimdışı geçen sürenin hesaplanması.
+* Otomatik kayıt.
+
+İlk prototipin başarı ölçütü:
+
+Oyuncu hiçbir komut vermediğinde bile karakter ihtiyaçlarını değerlendirmeli, kendi aktivitesini seçmeli, çevreyle etkileşime girmeli, duygularında değişim göstermeli ve deneyimlerinden izler taşımalıdır.
+
+Sonraki geliştirme aşamaları
+
+1. Temel karakter simülasyonu.
+2. Yaşam evreleri ve yaşlanma.
+3. Hafıza, günlük ve rüyalar.
+4. Sağlık ve hastalık.
+5. Sosyal ilişkiler ve NPC yaşamı.
+6. Ev, odalar ve dekorasyon.
+7. Ekonomi ve envanter.
+8. Okul ve kariyer.
+9. Evcil hayvanlar.
+10. Mini oyunlar ve etkinlikler.
+11. Altı oyun modunun tamamlanması.
+12. Keşif ve Yaşam Dünyası.
+13. Çok oyunculu altyapı.
+14. Ses, animasyon ve görsel iyileştirmeler.
+15. Performans, güvenlik ve platform testleri.
+
+Bu sıralama gerektiğinde teknik bağımlılıklara göre düzenlenebilir; ancak temel karakter simülasyonu çalışmadan ileri sistemler geliştirilmemelidir.
+
+⸻
+
+25. PROJENİN DEĞİŞTİRİLEMEZ TASARIM İLKELERİ
+
+Aşağıdaki kararlar proje boyunca korunmalıdır:
+
+1. Oyunun adı Peridrama’dır.
+2. Oyunun merkezinde bağımsız bir sanal karakter bulunur.
+3. Karakterin özgür iradesi vardır.
+4. Oyuncu karakterin bütün kararlarını kontrol etmez.
+5. Tek karakterli yaşam temel deneyimdir.
+6. Standart yaşam döngüsü 30 gündür.
+7. Yaşam süresinin oyun sırasında değiştirilmesi yalnızca Zamansız Yaşam modunda mümkündür.
+8. Altı oyun modu ortak simülasyon altyapısını kullanır.
+9. Klasik Yaşam sade tutulur.
+10. Geniş aile ve nesiller arası sistem 6. modda bulunur.
+11. Ev satın alma, kiralama ve taşınma 6. mod kapsamındadır.
+12. Evlat edinme 1, 2, 4 ve 6. modlarda bulunur.
+13. Hayalimdeki Çocuk modunda biyolojik veya evlat edinilmiş çocuk seçilebilir.
+14. Evcil hayvanlar ana karakterin yerine geçmez.
+15. Oyuncu ve karakter ekonomileri ayrıdır.
+16. Gümüş, Altın ve Elmas olmak üzere üç oyun içi para birimi bulunur.
+17. Alt navigasyonda beş yaşam alanı bulunur: oturma odası, mutfak, yatak odası, banyo ve bahçe.
+18. Birlikte Yaşam modu hem çevrimdışı hem çevrimiçi çalışır.
+19. Birlikte Yaşam’ın çevrimdışı seçeneğinde NPC, çevrimiçi seçeneğinde ikinci oyuncu bulunur.
+20. Çok oyunculu sistem en fazla iki oyuncuyu destekler.
+21. Temel oyun çevrimdışı oynanabilir.
+22. Ücretli yapay zekâ API’si temel oyunun çalışması için zorunlu değildir.
+23. Zorunlu gerçek para satın alımı veya reklam bulunmaz.
+24. Karakterin geçmişi, anıları ve ilişkileri korunur.
+25. Karakterin ölümü yaşam süresinin otomatik bitişine bağlanmaz.
+26. Oyuncu ana karakterden çocuğa geçmek zorunda değildir.
+27. Günlük görevleri kaçırmak cezalandırıcı olmamalıdır.
+28. Görünen etkileşimli kontroller gerçek işlev taşımalıdır.
+29. Oyuncu uzun süre oyuna girmediğinde karakter aşırı cezalandırılmamalıdır.
+30. Henüz kesinleşmemiş teknik kararlar, onaylanmış tasarım kararlarıyla karıştırılmamalıdır.
+
+⸻
+
+26. OPENCode İÇİN PROJEYİ ANLAMA TALİMATI
+
+Bu belge Peridrama’nın ana proje tanımıdır.
+
+Projeyi geliştirirken:
+
+* Öncelikle bu belgenin tamamını analiz et.
+* Bütün sistemlerin birbirleriyle ilişkisini anla.
+* Aynı işlevi yapan gereksiz ve birbirinden kopuk sistemler oluşturma.
+* Altı oyun modunu ortak simülasyon altyapısı üzerinde kur.
+* Onaylanmış tasarım kararlarını değiştirme.
+* Eksik teknik ayrıntılarda ücretsiz, sürdürülebilir ve performanslı çözümler seç.
+* Önemli teknik değişiklikleri belgele.
+* Henüz uygulanmamış özellikleri uygulanmış gibi gösterme.
+* Çalışmayan buton, sahte kayıt, göstermelik multiplayer veya yalnızca görsel olarak var olan sistem bırakma.
+* Kod, tasarım ve dokümantasyonu birbiriyle tutarlı tut.
+* Her geliştirme aşamasında test edilebilir bir çıktı üret.
+* Öncelikle çalışan ve kararlı bir temel oluştur; ardından kapsamı genişlet.
+
+Bu ana proje belgesi, geliştirme promptu ve GDD ile birlikte kullanılmalıdır. Geliştirme promptu teknik iş akışını, mimariyi ve kodlama standartlarını; GDD ise sistemlerin ayrıntılı davranışlarını tanımlar.
+
+⸻
+
+NİHAİ HEDEF
+
+Peridrama, oyuncunun yalnızca bir karakteri besleyip büyüttüğü bir oyun olmamalıdır.
+
+Oyuncu zamanla karakterin nasıl değiştiğini, neler öğrendiğini, kimlerle bağ kurduğunu, neleri sevdiğini, nelerden korktuğunu ve nasıl bir insan hâline geldiğini gözlemlemelidir.
+
+Karakter oyuncu yokken de yaşamalı, oyuncu döndüğünde hayatına kaldığı yerden devam edebilmelidir.
+
+Her karakterin hayatı farklı olmalı; her oyuncu aynı hikâyeyi yaşamamalıdır.
+
+Bir karakterin hayatı sona erdiğinde geride yalnızca tamamlanmış görevler değil, anılar, ilişkiler, kararlar, fotoğraflar ve kendine özgü bir yaşam hikâyesi kalmalıdır.
+
+PERIDRAMA: Bir karakterin değil, bir hayatın hikâyesi.

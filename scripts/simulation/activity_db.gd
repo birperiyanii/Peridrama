@@ -1,0 +1,56 @@
+class_name ActivityDB
+extends RefCounted
+## Aktivite tanımlarına (data/configurations/activities.json) erişim.
+
+
+static func all() -> Dictionary:
+	return PConfig.activities().get("activities", {})
+
+
+static func ids() -> Array:
+	return all().keys()
+
+
+static func get_def(id: String) -> Dictionary:
+	return all().get(id, {})
+
+
+static func label(id: String) -> String:
+	return str(get_def(id).get("label", id))
+
+
+## Oyuncunun önerebileceği aktiviteler.
+static func suggestable() -> Array:
+	var out: Array = []
+	for id in ids():
+		if bool(get_def(id).get("suggestable", true)):
+			out.append(id)
+	return out
+
+
+## Kişilik eksenlerinin aktiviteye yakınlığı (toplam ağırlıklı değer).
+static func affinity(c: CharacterData, id: String) -> float:
+	var weights: Dictionary = get_def(id).get("affinity", {})
+	var total: float = 0.0
+	for axis in weights.keys():
+		total += float(c.personality.get(axis, 0.0)) * float(weights[axis])
+	return total
+
+
+## Aktivitenin giderdiği ihtiyaçların en yüksek ağırlıklı aciliyeti (0..~1.2).
+static func driver_urgency(c: CharacterData, id: String) -> float:
+	var drivers: Dictionary = get_def(id).get("drivers", {})
+	var best: float = 0.0
+	for need_id in drivers.keys():
+		var u: float = NeedsSystem.urgency(float(c.needs.get(need_id, 100.0))) * float(drivers[need_id])
+		best = maxf(best, u)
+	return best
+
+
+## Aktivite şu an yapılabilir mi? (örn. yorgun değilken uyumak)
+static func is_eligible(c: CharacterData, id: String) -> bool:
+	var limits: Dictionary = get_def(id).get("only_if_below", {})
+	for need_id in limits.keys():
+		if float(c.needs.get(need_id, 100.0)) > float(limits[need_id]):
+			return false
+	return true
