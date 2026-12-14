@@ -12,9 +12,11 @@ extends RefCounted
 ## v4 = oyuncu cüzdanı, envanter, gardırop, dekor, günlük hediye, yaşam evresi takibi
 ##      (eski kayıtlar başlangıç cüzdanı ve eşyalarıyla tamamlanır);
 ## v5 = evcil hayvanlar, sokak hayvanı, ilerleme sayaçları, başarımlar, koleksiyonlar,
-##      mini oyun skorları, beceriler (eski kayıtlarda boş başlar, mevcut veri korunur).
+##      mini oyun skorları, beceriler (eski kayıtlarda boş başlar, mevcut veri korunur);
+## v6 = sağlık durumu (hastalıklar, geçmiş, doğuştan yatkınlıklar), rüyalar, kişilik izi,
+##      yaşamın sonu ve hayvan anıları (eski kayıtlarda boş başlar).
 
-const DATA_VERSION := 5
+const DATA_VERSION := 6
 const PLAYER_ID := "player:local"
 
 const PERSONALITY_AXES: Array[String] = [
@@ -73,6 +75,13 @@ var collection: Dictionary = {}       # koleksiyon grubu → kimlikler
 var minigames: Dictionary = {}        # oyun → {best, plays, last_day}
 var skills: Dictionary = {}           # beceri → 0..1 (mini oyunlar; ileride okul ve iş)
 
+# --- sağlık, rüyalar, yaşamın sonu
+var health_state: Dictionary = {}     # HealthSystem: conditions, history, traits, sayaçlar
+var dreams: Array = []                # rüya günlüğü
+var personality_log: Dictionary = {}  # öz değerlendirme için kişilik anlık görüntüsü ve tarihi
+var life_end: Dictionary = {}         # LifeEnd: son dönem ve veda
+var pet_memorial: Array = []          # aramızdan ayrılan hayvanlar
+
 
 static func create_new(
 	p_name: String,
@@ -108,6 +117,8 @@ static func create_new(
 		if not c.appearance.has(key):
 			c.appearance[key] = {"hair_style": "short", "shirt": "shirt_coral", "pattern": "", "accessory": ""}[key]
 	c.last_day_key = LifeClock.local_date_key(now_unix)
+	HealthSystem.assign_traits(c)
+	c.health_state["last_brush"] = now_unix
 	return c
 
 
@@ -248,6 +259,11 @@ func to_dict() -> Dictionary:
 		"collection": collection,
 		"minigames": minigames,
 		"skills": skills,
+		"health_state": health_state,
+		"dreams": dreams,
+		"personality_log": personality_log,
+		"life_end": life_end,
+		"pet_memorial": pet_memorial,
 		"memories": memories,
 		"journal": journal,
 		"next_memory_id": next_memory_id,
@@ -335,7 +351,13 @@ static func from_dict(d: Dictionary) -> CharacterData:
 	c.collection = _dict(d, "collection")
 	c.minigames = _dict(d, "minigames")
 	c.skills = _dict(d, "skills")
+	c.health_state = _dict(d, "health_state")
+	c.dreams = _arr(d, "dreams")
+	c.personality_log = _dict(d, "personality_log")
+	c.life_end = _dict(d, "life_end")
+	c.pet_memorial = _arr(d, "pet_memorial")
 	c.apply_economy_defaults()
+	HealthSystem.assign_traits(c)
 	for key in ["hair_style", "shirt", "pattern", "accessory"]:
 		if not c.appearance.has(key):
 			c.appearance[key] = {"hair_style": "short", "shirt": "shirt_coral", "pattern": "", "accessory": ""}[key]

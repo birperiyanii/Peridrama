@@ -1,6 +1,6 @@
 class_name ShopPanel
 extends OverlayPanel
-## Mağaza: Market (yiyecek), Mobilyacı (dekor), Giyim (tişört, desen, aksesuar).
+## Mağaza: Market (yiyecek, mama), Mobilyacı (dekor), Giyim (tişört, desen, aksesuar), Eczane (ilaç).
 ## Fiyatlar oyun içi para birimleriyle; gerçek parayla satın alma yoktur.
 
 var shop_id: String = "market"
@@ -46,7 +46,7 @@ func _refresh() -> void:
 		ch.queue_free()
 	for sh in PConfig.load_json("res://data/configurations/economy.json").get("shops", []):
 		var id: String = str(sh["id"])
-		var b := UiStyle.pill_button(str(sh["title"]), Color(str(sh["color"])) if id == shop_id else UiStyle.WHITE, str(sh["icon"]), 24, 72)
+		var b := UiStyle.pill_button(str(sh["title"]), Color(str(sh["color"])) if id == shop_id else UiStyle.WHITE, str(sh["icon"]), 20, 68)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(func() -> void:
 			shop_id = id
@@ -103,7 +103,8 @@ func _item_card(id: String) -> Control:
 	var cat: String = str(def.get("category", ""))
 	var owned: bool = ((cat == "clothing" or cat == "accessory") and c.wardrobe.has(id)) or (cat == "decor" and Inventory.count(c, id) > 0)
 	var have: int = Inventory.count(c, id)
-	var label: String = "Sende var" if owned else ("Al" + (" (%d)" % have if cat == "food" and have > 0 else ""))
+	var counted: bool = cat == "food" or cat == "pet_food" or cat == "medicine"
+	var label: String = "Sende var" if owned else ("Al" + (" (%d)" % have if counted and have > 0 else ""))
 	var b := UiStyle.pill_button(label, UiStyle.GREEN if not owned else Color("e4dfdb"), "", 24, 64)
 	b.disabled = owned
 	b.pressed.connect(func() -> void: _buy(id, b))

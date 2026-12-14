@@ -14,6 +14,10 @@ signal memory_added(memory: Dictionary)
 signal journal_added(entry: Dictionary)
 signal desire_created(desire: Dictionary)
 signal suggestion_resolved(activity_id: String, result: String)
+signal health_event(event: Dictionary)
+signal dream_added(dream: Dictionary)
+signal life_event(kind: String)        # "final_started" | "ended"
+signal pet_passed(pet: Dictionary)
 
 var c: CharacterData
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -38,6 +42,8 @@ func _init(p_character: CharacterData, seed_value: int = 0) -> void:
 
 func tick(real_dt: float, now_unix: float) -> void:
 	_now = now_unix
+	if LifeEnd.has_ended(c):
+		return
 	var dt: float = real_dt * time_scale
 	NeedsSystem.tick(c, dt, false)
 	EmotionSystem.update(c, dt)
@@ -47,6 +53,13 @@ func tick(real_dt: float, now_unix: float) -> void:
 	_decay_annoyance(dt)
 	_behave(dt, now_unix)
 	PetSim.tick(c, dt, now_unix, rng)
+	for gone in LifeEnd.tick_pets(c, dt, now_unix, rng):
+		_on_pet_passed(gone, now_unix)
+	for ev in HealthSystem.tick(c, dt, now_unix, rng):
+		health_event.emit(ev)
+	var le: String = LifeEnd.tick(c, dt, now_unix, rng)
+	if le != "":
+		_on_life_event(le, now_unix)
 	_day_check_timer += real_dt
 	if _day_check_timer >= 10.0:
 		_day_check_timer = 0.0
@@ -122,12 +135,19 @@ func _bt_finish(_ctx: Dictionary, _dt: float) -> int:
 		Progress.bump(c, "act_" + id)
 	if id.begins_with("pet_"):
 		PetSim.on_character_activity(c, id, _now, rng)
+	var started: Dictionary = HealthSystem.on_activity(c, id, _now, rng)
+	if not started.is_empty():
+		health_event.emit({"event": "start", "id": started["id"]})
 	DesireSystem.fulfill(c, id)
 	c.last_activity = id
 	activities_finished += 1
 	activity_finished.emit(id)
 	if id == "sleep":
 		_write_journal_if_due(_now, "day")
+		if not DreamWriter.dreamt_today(c, _now):
+			var dream: Dictionary = DreamWriter.generate(c, rng, _now, UtilityAI.weather == "storm")
+			if not dream.is_empty():
+				dream_added.emit(dream)
 	return BTNode.SUCCESS
 
 
@@ -220,14 +240,20 @@ func catch_up(elapsed_sec: float, now_unix: float) -> Dictionary:
 	var remaining: float = simulated
 	var t: float = now_unix - simulated
 	var counts: Dictionary = {}
+	var life: String = ""
 	c.current_activity = ""
 	_tree = null
-	while remaining > 0.0:
+	while remaining > 0.0 and not LifeEnd.has_ended(c):
 		var dt: float = minf(step, remaining)
 		remaining -= dt
 		t += dt
 		c.age_years(t)
 		NeedsSystem.tick(c, dt, true)
+		HealthSystem.tick(c, dt, t, rng, true)
+		var le: String = LifeEnd.tick(c, dt, t, rng, true)
+		if le != "":
+			life = le
+			_on_life_event(le, t)
 		EmotionSystem.update(c, dt)
 		DesireSystem.tick(c, rng, dt, t)
 		var pick: Dictionary = UtilityAI.choose(c, rng, LifeClock.local_hour(t), t)
@@ -251,6 +277,13 @@ func catch_up(elapsed_sec: float, now_unix: float) -> Dictionary:
 	if top.size() > 3:
 		top = top.slice(0, 3)
 	var pet_top: Dictionary = PetSim.catch_up(c, elapsed_sec, now_unix, rng)
+	var passed: Array = []
+	for gone in LifeEnd.tick_pets(c, minf(elapsed_sec, 3.0 * 86400.0), now_unix, rng):
+		_on_pet_passed(gone, now_unix)
+		passed.append(str(gone["name"]))
+	var dream: Dictionary = {}
+	if counts.has("sleep") and not DreamWriter.dreamt_today(c, now_unix) and not LifeEnd.has_ended(c):
+		dream = DreamWriter.generate(c, rng, now_unix)
 	var away_memory: Dictionary = MemorySystem.add(c, "away", "", 0.0, 0.4, now_unix)
 	memory_added.emit(away_memory)
 	var entry: Dictionary = JournalWriter.generate(c, rng, now_unix - simulated, now_unix, "away", elapsed_sec)
@@ -262,6 +295,9 @@ func catch_up(elapsed_sec: float, now_unix: float) -> Dictionary:
 		"top_activities": top,
 		"dominant_emotion": EmotionSystem.dominant(c),
 		"pets": pet_top,
+		"pets_passed": passed,
+		"dream": dream,
+		"life_event": life,
 	}
 
 
@@ -315,7 +351,32 @@ func _check_day_roll(now_unix: float) -> void:
 	if c.last_day_key == key:
 		return
 	c.last_day_key = key
+	Reflection.drift(c)
+	# Öz değerlendirme 5 yaşından itibaren (bebek kendine dair sayfa yazmaz).
+	if c.age_cache >= 5.0:
+		var page: Dictionary = Reflection.maybe_reflect(c, now_unix, rng)
+		if not page.is_empty():
+			_push_journal(page, now_unix)
 	_write_journal_if_due(now_unix, "day")
+
+
+## Yaşamın sonu: son dönemde günlüğe veda düşünceleri yazılır.
+func _on_life_event(kind: String, now_unix: float) -> void:
+	if kind == "final_started":
+		var text: String = str(PConfig.journal().get("final_days", ""))
+		if text != "":
+			_push_journal({"id": "j%d" % (c.journal.size() + 1), "t": now_unix,
+				"date": LifeClock.local_date_key(now_unix), "kind": "final", "text": text, "tpl": []}, now_unix)
+	life_event.emit(kind)
+
+
+func _on_pet_passed(p: Dictionary, now_unix: float) -> void:
+	var lines: Array = PConfig.journal().get("pet_lost", [])
+	if not lines.is_empty():
+		var text: String = str(lines[rng.randi() % lines.size()]).replace("{pet}", str(p.get("name", "")))
+		_push_journal({"id": "j%d" % (c.journal.size() + 1), "t": now_unix,
+			"date": LifeClock.local_date_key(now_unix), "kind": "pet_lost", "text": text, "tpl": []}, now_unix)
+	pet_passed.emit(p)
 
 
 func _push_journal(entry: Dictionary, now_unix: float) -> void:

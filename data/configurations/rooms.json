@@ -116,6 +116,11 @@
           "item": "item_soap",
           "activity": "freshen_up",
           "mode": "drag"
+        },
+        {
+          "item": "item_toothbrush",
+          "activity": "brush_teeth",
+          "mode": "tap"
         }
       ],
       "label_loc": "Banyoda",

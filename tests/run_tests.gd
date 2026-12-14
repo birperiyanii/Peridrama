@@ -25,6 +25,10 @@ func _init() -> void:
 		t_pets_basics, t_pet_care_and_refusal, t_pet_offline_never_dies, t_pet_character_activities,
 		t_pets_in_sim, t_stray_trust, t_minigame_rewards, t_minigame_consent, t_memory_deck,
 		t_achievements_once, t_player_only_not_chosen, t_v4_migration_progress,
+		t_health_start_and_recover, t_health_blocks_and_treat, t_health_triggers, t_health_offline_safe,
+		t_health_risk_and_traits, t_medicine_flow,
+		t_dreams, t_dream_from_sleep, t_personality_drift_and_reflection, t_life_end_not_sudden,
+		t_life_end_paused_and_young, t_pet_farewell, t_life_archive,
 	]
 	for t in tests:
 		print("# ", t.get_method())
@@ -707,4 +711,307 @@ func t_v4_migration_progress() -> void:
 	var m := CharacterData.from_dict(old)
 	_check(m.pets.is_empty() and m.stats.is_empty() and m.achievements.is_empty(), "v4 kayıt yeni alanlarla açıldı")
 	_check(Wallet.balance(m, "silver") == Wallet.balance(c, "silver"), "cüzdan korundu")
-	_check(CharacterData.DATA_VERSION == 5, "kayıt sürümü 5")
+	_check(CharacterData.DATA_VERSION >= 5, "kayıt sürümü en az 5")
+
+
+
+# ---------------------------------------------------------------- Paket 3: sağlık
+
+func t_health_start_and_recover() -> void:
+	var c := _make(80)
+	var r := _rng(80)
+	_check(not HealthSystem.is_sick(c), "başta sağlıklı")
+	var cond: Dictionary = HealthSystem.start(c, "cold", T0, r)
+	_check(HealthSystem.is_sick(c) and HealthSystem.look(c) == "cold", "soğuk algınlığı başladı, görünüşü var")
+	_check(HealthSystem.start(c, "cold", T0, r).is_empty(), "aynı hastalık iki kez başlamaz")
+	var e0: float = float(c.needs["energy"])
+	var h0: float = float(c.needs["health"])
+	HealthSystem.tick(c, 3600.0, T0 + 3600.0, r)
+	_check(float(c.needs["health"]) < h0, "hastalık sağlığı azaltıyor")
+	_check(float(c.needs["energy"]) < e0, "enerji daha hızlı düşüyor")
+	var events: Array = HealthSystem.tick(c, float(cond["total"]) + 10.0, T0 + 200000.0, r)
+	var recovered: bool = false
+	for ev in events:
+		if str(ev["event"]) == "recovered":
+			recovered = true
+	_check(recovered and not HealthSystem.is_sick(c), "süre dolunca iyileşti")
+	_check(float(HealthSystem.state(c)["history"][0]["ended"]) > 0.0, "geçmişe iyileşme yazıldı")
+	var found: bool = false
+	for m in c.memories:
+		if str(m["type"]) == "health_recovered":
+			found = true
+	_check(found, "iyileşme anısı")
+
+
+func t_health_blocks_and_treat() -> void:
+	var c := _make(81)
+	var r := _rng(81)
+	_check(ActivityDB.is_eligible(c, "garden_play"), "sağlıklıyken bahçede oynar")
+	HealthSystem.start(c, "flu", T0, r)
+	_check(not ActivityDB.is_eligible(c, "garden_play"), "gripken bahçede oynamaz")
+	_check(ActivityDB.is_eligible(c, "take_medicine"), "hastayken ilaç içilebilir")
+	var cond: Dictionary = HealthSystem.active(c)[0]
+	var before: float = float(cond["left"])
+	var helped: Array = HealthSystem.treat(c, "item_medicine")
+	_check(helped.has("flu") and float(cond["left"]) < before, "ilaç iyileşmeyi hızlandırdı")
+	var mid: float = float(cond["left"])
+	HealthSystem.treat(c, "item_medicine")
+	var drop2: float = mid - float(cond["left"])
+	_check(drop2 < before - mid, "aynı ilacın tekrarı daha az etkili")
+	_check(HealthSystem.treat(c, "item_bandage").is_empty(), "yara bandı grip için işe yaramaz")
+	var c2 := _make(82)
+	_check(not ActivityDB.is_eligible(c2, "take_medicine"), "sağlıklıyken ilaç yok")
+
+
+func t_health_triggers() -> void:
+	var c := _make(83)
+	var r := _rng(83)
+	var sick: Dictionary = {}
+	for i in 4:
+		sick = HealthSystem.on_eat(c, "item_cake", T0 + i * 600.0, r)
+	_check(not sick.is_empty() and str(sick["id"]) == "stomachache", "kısa sürede çok yemek mide ağrısı yaptı")
+	var c2 := _make(84)
+	var falls: int = 0
+	for i in 400:
+		if not HealthSystem.on_activity(c2, "garden_play", T0, r).is_empty():
+			falls += 1
+			HealthSystem.state(c2)["conditions"] = []
+	_check(falls > 0 and falls < 80, "bahçede bazen düşüyor (%d/400)" % falls)
+	HealthSystem.on_activity(c2, "brush_teeth", T0 + 50.0, r)
+	_check(float(HealthSystem.state(c2)["last_brush"]) == T0 + 50.0, "diş fırçalama kaydedildi")
+	var c3 := _make(85)
+	c3.emotions["sadness"] = 0.9
+	for i in 12:
+		HealthSystem.tick(c3, 3600.0, T0 + i * 3600.0, r)
+		c3.emotions["sadness"] = 0.9
+	_check(HealthSystem.has(c3, "blue_period"), "uzun üzüntü hüzünlü döneme dönüştü")
+
+
+func t_health_offline_safe() -> void:
+	var c := _make(86)
+	var r := _rng(86)
+	HealthSystem.start(c, "flu", T0, r)
+	c.needs["health"] = 40.0
+	var sim := SimEngine.new(c, 86)
+	sim.catch_up(5.0 * 86400.0, T0 + 5.0 * 86400.0)
+	_check(float(c.needs["health"]) >= float(PConfig.simulation()["offline"]["health_floor"]) - 0.01, "çevrimdışı sağlık tabanın altına inmedi")
+	_check(not HealthSystem.has(c, "flu"), "yokken grip geçti")
+	var started_offline: int = 0
+	var c2 := _make(87)
+	for i in 50:
+		HealthSystem.tick(c2, 3600.0, T0 + i * 3600.0, r, true)
+	started_offline = HealthSystem.active(c2).size()
+	_check(started_offline == 0, "uygulama kapalıyken yeni hastalık başlamıyor")
+
+
+func t_health_risk_and_traits() -> void:
+	var c := _make(88)
+	var d: Dictionary = HealthSystem.def("cold")
+	var base: float = HealthSystem.risk(c, d, T0)
+	c.needs["hygiene"] = 10.0
+	_check(HealthSystem.risk(c, d, T0) > base, "temizlik düşükse soğuk algınlığı riski artar")
+	var t: Dictionary = HealthSystem.def("toothache")
+	HealthSystem.state(c)["last_brush"] = T0
+	var r1: float = HealthSystem.risk(c, t, T0 + 3600.0)
+	HealthSystem.state(c)["sweets"] = [T0, T0 + 10.0, T0 + 20.0]
+	var r2: float = HealthSystem.risk(c, t, T0 + 50.0 * 3600.0)
+	_check(r2 > r1, "tatlı ve fırçalamamak diş riskini artırıyor")
+	var with_trait: int = 0
+	for i in 400:
+		var x := CharacterData.create_new("T%d" % i, {}, {}, T0 + i, 1000 + i)
+		if HealthSystem.has_trait(x, "asthma"):
+			with_trait += 1
+	_check(with_trait > 3 and with_trait < 70, "astım az sayıda karakterde doğuştan (%d/400)" % with_trait)
+	var c3 := _make(89)
+	var r := _rng(89)
+	var starts: int = 0
+	for i in 200:
+		if not HealthSystem.roll(c3, 86400.0, T0 + i * 86400.0, r).is_empty():
+			starts += 1
+		HealthSystem.state(c3)["conditions"] = []
+	_check(starts > 5 and starts < 120, "hastalık her gün değil, ara sıra (%d/200 gün)" % starts)
+
+
+func t_medicine_flow() -> void:
+	var c := _make(90)
+	var r := _rng(90)
+	var d: Dictionary = c.to_dict()
+	_check(d.has("health_state") and CharacterData.DATA_VERSION == 6, "sağlık kayda yazılıyor (v6)")
+	d.erase("health_state")
+	var m := CharacterData.from_dict(d)
+	_check(m.health_state.has("traits"), "eski kayda doğuştan yatkınlık atandı")
+	HealthSystem.start(c, "scrape", T0, r)
+	_check(HealthSystem.helps(c, "item_bandage") and not HealthSystem.helps(c, "item_inhaler"), "yara bandı sıyrığa iyi gelir")
+
+
+
+# ---------------------------------------------------------------- Paket 3: rüyalar, öz değerlendirme, veda
+
+func t_dreams() -> void:
+	var c := _make(91)
+	var r := _rng(91)
+	MemorySystem.add(c, "activity", "watch_tv", 0.5, 0.6, T0 - 3600.0)
+	var kinds: Dictionary = {}
+	for i in 60:
+		var d: Dictionary = DreamWriter.generate(c, r, T0 + i * 86400.0)
+		kinds[str(d["kind"])] = true
+		if i == 0:
+			_check(str(d["text"]).length() > 10, "rüya metni var")
+	_check(kinds.size() >= 3, "farklı rüya türleri (%d)" % kinds.size())
+	_check(kinds.has("recurring"), "tekrar eden rüya görülebiliyor")
+	_check(c.dreams.size() <= 40, "rüya günlüğü sınırlı")
+	var c2 := _make(92)
+	c2.emotions["anxiety"] = 0.95
+	var nightmares: int = 0
+	for i in 30:
+		if str(DreamWriter.generate(c2, r, T0 + i * 86400.0, true)["kind"]) in ["nightmare", "recurring"]:
+			nightmares += 1
+	_check(nightmares >= 8, "kaygı ve fırtına kâbusu artırıyor (%d/30)" % nightmares)
+	var no_future: bool = true
+	for d in c.dreams + c2.dreams:
+		if str(d["text"]).find("olacak") >= 0:
+			no_future = false
+	_check(no_future, "rüyalar geleceği haber vermiyor")
+
+
+func t_dream_from_sleep() -> void:
+	var c := _make(93)
+	var sim := SimEngine.new(c, 93)
+	sim.start_activity("sleep")
+	c.activity_remaining = 1.0
+	var approach: float = float(PConfig.simulation()["behavior"]["approach_sec"])
+	for i in int(approach) + 5:
+		sim.tick(1.0, T0 + float(i))
+	_check(c.dreams.size() == 1, "uykudan sonra bir rüya")
+	_check(DreamWriter.dreamt_today(c, T0 + 10.0), "aynı gece ikinci rüya yok")
+	var c2 := _make(94)
+	var sim2 := SimEngine.new(c2, 94)
+	var summary: Dictionary = sim2.catch_up(20.0 * 3600.0, T0 + 20.0 * 3600.0)
+	_check(not summary.get("dream", {}).is_empty() or c2.dreams.size() > 0 or not summary.get("top_activities", []).has("sleep"), "yokken uyuduysa rüya gördü")
+
+
+func t_personality_drift_and_reflection() -> void:
+	var c := _make(95)
+	var r := _rng(95)
+	Reflection.drift(c)
+	var before: float = float(c.personality["curiosity"])
+	c.habits["read_book"] = float(c.habits.get("read_book", 0.0)) + 20.0
+	var ch: Dictionary = Reflection.drift(c)
+	_check(float(c.personality["curiosity"]) > before, "çok kitap okumak merakı artırdı")
+	var cap: float = float(DreamWriter.cfg()["drift"]["max_per_day"])
+	_check(absf(float(ch.get("curiosity", 0.0))) <= cap + 0.0001, "günlük değişim sınırlı")
+	_check(Reflection.maybe_reflect(c, T0, r).is_empty(), "ilk çağrı yalnızca anlık görüntü alır")
+	c.habits["read_book"] = float(c.habits["read_book"]) + 6.0
+	c.personality["curiosity"] = float(c.personality["curiosity"]) + 0.1
+	for i in 4:
+		MemorySystem.add(c, "player_refused", "watch_tv", -0.1, 0.3, T0 + 100.0 + i)
+	var page: Dictionary = Reflection.maybe_reflect(c, T0 + 3.0 * 86400.0, r)
+	_check(not page.is_empty() and str(page["kind"]) == "reflection", "öz değerlendirme sayfası yazıldı")
+	var text: String = str(page.get("text", ""))
+	_check(text.find("merak") >= 0, "kişilik değişimini fark etti")
+	_check(text.find("kitap okumak") >= 0, "en çok yaptığını yazdı")
+	_check(text.find("hayır") >= 0, "reddettiği önerileri düşündü")
+
+
+func t_life_end_not_sudden() -> void:
+	var c := _make(96)
+	var r := _rng(96)
+	c.start_at_age(79.5, T0)
+	c.age_years(T0)
+	var t: float = T0
+	var ev: String = ""
+	var hours: int = 0
+	while ev != "final_started" and hours < 24 * 60:
+		ev = LifeEnd.tick(c, 3600.0, t, r)
+		t += 3600.0
+		hours += 1
+	_check(ev == "final_started", "yaşlılıkta son dönem başladı")
+	var ended_early: bool = false
+	for i in 72:
+		if LifeEnd.tick(c, 3600.0, t + i * 3600.0, r) == "ended":
+			ended_early = true
+	_check(not ended_early, "oyuncu haberi görmeden yaşam sona ermiyor")
+	LifeEnd.mark_notice_shown(c)
+	var since: float = float(c.life_end["since"])
+	var end_t: float = 0.0
+	for i in 24 * 30:
+		var tt: float = t + 72.0 * 3600.0 + i * 3600.0
+		if LifeEnd.tick(c, 3600.0, tt, r) == "ended":
+			end_t = tt
+			break
+	_check(end_t > 0.0, "son dönem sonunda sona erdi")
+	_check(end_t - since >= float(LifeEnd.cfg()["final_min_hours"]) * 3600.0, "son dönem en az 24 saat sürdü")
+	var sim := SimEngine.new(c, 96)
+	var acts_before: int = sim.activities_finished
+	sim.tick(100.0, end_t + 10.0)
+	_check(sim.activities_finished == acts_before and LifeEnd.has_ended(c), "veda sonrası simülasyon durdu")
+
+
+func t_life_end_paused_and_young() -> void:
+	var c := _make(97)
+	var r := _rng(97)
+	var any: bool = false
+	for i in 24 * 30:
+		if LifeEnd.tick(c, 3600.0, T0 + i * 3600.0, r) != "":
+			any = true
+	_check(not any, "25 yaşında son dönem yok")
+	var e := _make(98)
+	e.setup_mode("timeless", {"life_days": 30, "start_age": 79.0}, T0)
+	e.set_aging_paused(true, T0)
+	for i in 24 * 30:
+		if LifeEnd.tick(e, 3600.0, T0 + i * 3600.0, r) != "":
+			any = true
+	_check(not any, "yaşlanma durdurulunca risk yok")
+	var g := _make(99)
+	g.start_at_age(78.0, T0)
+	g.age_years(T0)
+	for n in ["hunger", "energy", "hygiene", "health"]:
+		g.needs[n] = 95.0
+	var good: float = LifeEnd.care_factor(g)
+	for n in ["hunger", "energy", "hygiene", "health"]:
+		g.needs[n] = 20.0
+	_check(LifeEnd.care_factor(g) > good, "iyi bakım riski azaltıyor")
+	_check(LifeEnd.hazard_per_day(70.0) < LifeEnd.hazard_per_day(79.0), "risk yaşla artıyor")
+
+
+func t_pet_farewell() -> void:
+	var c := _make(100)
+	var r := _rng(100)
+	var p: Dictionary = PetSim.adopt(c, "fish", "Blup", T0, r)
+	var life: float = float(p["life_days"]) * 86400.0
+	var t: float = T0 + life + 10.0
+	var gone: Array = []
+	var steps: int = 0
+	while gone.is_empty() and steps < 24 * 40:
+		gone = LifeEnd.tick_pets(c, 3600.0, t, r)
+		t += 3600.0
+		steps += 1
+	_check(not gone.is_empty() and c.pets.is_empty(), "ömrünü tamamlayan balık veda etti")
+	_check(c.pet_memorial.size() == 1 and str(c.pet_memorial[0]["name"]) == "Blup", "anısı korunuyor")
+	_check(steps * 3600.0 >= float(LifeEnd.cfg()["pets"]["final_min_hours"]) * 3600.0, "hayvanın vedası da ani değil")
+	var c2 := _make(101)
+	PetSim.adopt(c2, "cat", "Pamuk", T0, r)
+	_check(LifeEnd.tick_pets(c2, 3600.0 * 24.0, T0 + 86400.0, r).is_empty(), "genç hayvan ayrılmaz")
+
+
+func t_life_archive() -> void:
+	LifeArchive.archive_dir = "user://test_archive"
+	var c := _make(102)
+	var r := _rng(102)
+	PetSim.adopt(c, "dog", "Karamel", T0, r)
+	c.habits["read_book"] = 30.0
+	c.habits["garden_play"] = 12.0
+	c.life_end = {"phase": "ended", "ended_at": T0 + 1000.0}
+	var e: Dictionary = LifeArchive.build_entry(c, T0 + 1000.0, "museum")
+	var bio: String = " ".join(e["biography"])
+	_check(bio.find("Test") >= 0 and bio.find("kitap okumak") >= 0, "biyografi verilerden yazıldı")
+	_check(bio.find("Karamel") >= 0, "can dostu biyografide")
+	_check(str(e["choice"]) == "museum" and bio.find("Müze") >= 0, "anma seçimi kaydedildi")
+	_check(LifeArchive.save(e), "arşive yazıldı")
+	_check(LifeArchive.save(e), "aynı hayat ikinci kez yazılınca eskisi korunur")
+	var listed: Array = LifeArchive.list()
+	_check(listed.size() >= 2, "arşiv listeleniyor")
+	SaveManager.save(3, c, T0)
+	LifeArchive.retire_slot(3, T0 + 5.0)
+	_check(not SaveManager.slot_exists(3), "yuva yeni hayat için boşaldı")
+	_check(FileAccess.file_exists(SaveManager.slot_path(3, ".retired_%d" % int(T0 + 5.0))), "eski kayıt silinmedi, kenara alındı")

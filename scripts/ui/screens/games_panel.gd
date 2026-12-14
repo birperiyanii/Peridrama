@@ -79,4 +79,4 @@ func _skills_text(c: CharacterData) -> String:
 	var parts: Array = []
 	for s in names.keys():
 		parts.append("%s %d%%" % [str(names[s].get("label", s)), int(round(100.0 * float(c.skills.get(s, 0.0))))])
-	return "%s'in becerileri: %s" % [c.display_name, ", ".join(parts)]
+	return "%s becerileri: %s" % [UiStyle.genitive(c.display_name), ", ".join(parts)]

@@ -39,6 +39,8 @@ var _pet_bubble: SpeechBubble
 var _pet_bubble_id: String = ""
 var _stray_shown: bool = false
 var _game: MiniGameScreen = null
+var _health_btn: Button
+var _go_btn: Button
 
 
 func _ready() -> void:
@@ -54,8 +56,22 @@ func _ready() -> void:
 	GameState.stage_changed.connect(_on_stage_changed)
 	GameState.achievement_unlocked.connect(_on_achievement)
 	GameState.pets_changed.connect(func() -> void: _rebuild_actions())
+	GameState.health_changed.connect(_on_health_changed)
+	GameState.dream_added.connect(_on_dream)
+	GameState.life_phase.connect(_on_life_phase)
+	GameState.pet_passed.connect(func(p: Dictionary) -> void:
+		_show_toast("%s huzur içinde aramızdan ayrıldı." % str(p.get("name", ""))))
 	var r: String = RoomActivity.room_for(GameState.character.current_activity)
 	set_room(r if r != "" else "living", false)
+	var c0: CharacterData = GameState.character
+	if LifeEnd.has_ended(c0):
+		_show_farewell.call_deferred()
+		GameState.offline_summary = {}
+		return
+	if LifeEnd.is_final(c0) and not bool(c0.life_end.get("notice_shown", false)):
+		_open_overlay.call_deferred(FinalDaysPanel.new())
+		GameState.offline_summary = {}
+		return
 	if not GameState.offline_summary.is_empty():
 		var away := AwayPanel.new()
 		away.summary = GameState.offline_summary
@@ -132,6 +148,14 @@ func _build() -> void:
 		var qb := UiStyle.round_button(UiStyle.tex(str(q[1])), 72)
 		qb.pressed.connect(func() -> void: open_panel(kind))
 		quick.add_child(qb)
+
+	# --- sağlık düğmesi (sol kenar; yalnızca hastayken görünür)
+	_health_btn = UiStyle.round_button(UiStyle.tex("res://assets/ui/sick_flu.svg"), 76, Color("ffe1e1"))
+	_health_btn.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	_health_btn.position = Vector2(14, 262)
+	_health_btn.visible = false
+	_health_btn.pressed.connect(func() -> void: open_panel("doctor"))
+	add_child(_health_btn)
 
 	# --- ödül bildirimi
 	_toast = UiStyle.label("", 28, UiStyle.WHITE)
@@ -291,6 +315,54 @@ func _on_reward(amounts: Dictionary, reason: String) -> void:
 	_show_toast("+" + Wallet.price_text(amounts))
 
 
+func _on_health_changed(ev: Dictionary) -> void:
+	var c: CharacterData = GameState.character
+	var id: String = str(ev.get("id", ""))
+	match str(ev.get("event", "")):
+		"start":
+			_show_toast("%s: %s" % [c.display_name, HealthSystem.label(id).to_lower()])
+			var d: Dictionary = HealthSystem.def(id)
+			_say(UiStyle.pick(d.get("lines", [])), UiStyle.tex(str(d.get("icon", ""))), 3.0)
+		"recovered":
+			_show_toast("%s iyileşti!" % c.display_name)
+			_react("happy")
+			_say(UiStyle.pick(["Kendimi çok daha iyi hissediyorum!", "Geçti, oh be!", "İyileştim!"]))
+		"treated":
+			_react("accepted")
+
+
+func _on_dream(dream: Dictionary) -> void:
+	# Uyanınca rüyasını kısaca anlatır (karakter odadaysa).
+	var t := get_tree().create_timer(1.5)
+	t.timeout.connect(func() -> void:
+		if is_inside_tree() and GameState.character != null and _char_present:
+			_say(DreamWriter.short_text(dream), UiStyle.tex("res://assets/ui/need_energy.svg"), 4.0))
+
+
+func _on_life_phase(kind: String) -> void:
+	match kind:
+		"final_started":
+			close_overlay()
+			_open_overlay.call_deferred(FinalDaysPanel.new())
+		"ended":
+			_show_farewell()
+
+
+func _show_farewell() -> void:
+	if get_node_or_null("Farewell") != null:
+		return
+	close_overlay()
+	if _game != null:
+		_game.queue_free()
+		_game = null
+	var f := FarewellScreen.new()
+	f.name = "Farewell"
+	f.done.connect(func() -> void:
+		GameState.stop()
+		get_tree().change_scene_to_file(MAIN_MENU))
+	add_child(f)
+
+
 func _on_achievement(a: Dictionary) -> void:
 	_show_toast("Yeni rozet: %s!  +%s" % [str(a.get("title", "")), Wallet.price_text(a.get("reward", {}))])
 	var ch := _character()
@@ -378,6 +450,7 @@ func _build_away_banner() -> PanelContainer:
 	_away_detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(_away_detail)
 	var go := UiStyle.pill_button("Yanına git", UiStyle.GREEN, "", 30, 84)
+	_go_btn = go
 	go.pressed.connect(func() -> void:
 		var r: String = RoomActivity.room_for(GameState.character.current_activity)
 		if r != "":
@@ -504,12 +577,20 @@ func _process(delta: float) -> void:
 		cv.set_stage(stage)
 		cv.set_weather(str(GameState.weather.get("kind", "sunny")))
 		cv.set_rainbow(GameState.rainbow_active())
+		cv.character.set_sick(HealthSystem.look(c))
 		cv.set_decor(c.decor.get(_room, {}))
 		_sync_pets()
 		if _overlay == null:
 			cv.character.setup(c.appearance)
 	if stage != _actions_age:
 		_rebuild_actions()
+	var sick: bool = HealthSystem.is_sick(c)
+	if sick != _health_btn.visible:
+		_health_btn.visible = sick
+		if sick:
+			UiStyle.pop(_health_btn, 0.2)
+	if sick:
+		_health_btn.scale = Vector2.ONE * (1.0 + 0.05 * sin(Time.get_ticks_msec() / 250.0))
 	var w: Dictionary = GameState.weather
 	_weather_icon.texture = UiStyle.tex(Weather.icon(str(w.get("kind", "sunny"))))
 	var h: float = GameState.display_hour()
@@ -576,9 +657,17 @@ func _update_banner() -> void:
 		return
 	var r: String = RoomActivity.room_for(c.current_activity)
 	var room: Dictionary = RoomActivity.room(r)
-	_away_icon.texture = UiStyle.tex(str(room.get("icon", "")))
-	_away_title.text = "%s %s" % [c.display_name, str(room.get("label_loc", "")).to_lower()]
-	_away_detail.text = ActivityDB.label(c.current_activity)
+	if RoomActivity.is_outside(c.current_activity):
+		# Evin dışında (doktor; ileride okul ve iş): yanına gidilemez, dönmesi beklenir.
+		_away_icon.texture = UiStyle.tex(RoomActivity.place_icon(c.current_activity))
+		_away_title.text = "%s %s" % [c.display_name, RoomActivity.place_label(c.current_activity).to_lower()]
+		_away_detail.text = "Birazdan eve döner."
+		_go_btn.visible = false
+	else:
+		_away_icon.texture = UiStyle.tex(str(room.get("icon", "")))
+		_away_title.text = "%s %s" % [c.display_name, str(room.get("label_loc", "")).to_lower()]
+		_away_detail.text = ActivityDB.label(c.current_activity)
+		_go_btn.visible = true
 	_away_banner.reset_size()
 	_away_banner.set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_MINSIZE)
 	UiStyle.pop(_away_banner, 0.06)
@@ -596,6 +685,11 @@ func _say(text: String, icon: Texture2D = null, seconds: float = 2.6) -> void:
 func _show_strongest_desire() -> void:
 	var c: CharacterData = GameState.character
 	if not _char_present or _overlay != null or RoomActivity.is_sleeping(c.current_activity):
+		return
+	if HealthSystem.is_sick(c) and randf() < 0.5:
+		var info: Array = HealthSystem.summary(c)
+		var cond: Dictionary = info[randi() % info.size()]
+		_say(UiStyle.pick(cond.get("lines", [])), UiStyle.tex(str(cond.get("icon", ""))), 3.0)
 		return
 	var best: Dictionary = {}
 	for d in DesireSystem.active(c, GameState.now()):
@@ -739,7 +833,7 @@ func _pet_say(pet_id: String, text: String, icon: Texture2D = null) -> void:
 	if text == "":
 		return
 	_pet_bubble_id = pet_id
-	_pet_bubble.show_text(text, icon, 2.4, 300.0)
+	_pet_bubble.show_text(text, icon, 2.6, 380.0)
 	_place_bubbles()
 
 
@@ -759,7 +853,7 @@ func _on_pet_tapped(pet_id: String) -> void:
 			var pv0 := _pet_view(pet_id)
 			if pv0 != null:
 				pv0.react("shy")
-			_pet_say(pet_id, "Ürkek bakıyor... Her gün biraz mama bırakırsan sana güvenebilir.")
+			_pet_say(pet_id, "Ürkek bakıyor. Her gün mama bırak, sana güvensin.")
 		return
 	var pet: Dictionary = PetSim.find(c, pet_id)
 	if pet.is_empty():
@@ -889,6 +983,12 @@ func open_panel(kind: String) -> void:
 			var gp := GamesPanel.new()
 			gp.play.connect(func(gid: String) -> void: start_minigame.call_deferred(gid))
 			_open_overlay(gp)
+		"doctor":
+			var dp := DoctorPanel.new()
+			dp.open_app.connect(func(app: String) -> void: _open_app.call_deferred(app))
+			_open_overlay(dp)
+		"shop_pharmacy":
+			_open_overlay(ShopPanel.new("pharmacy"))
 		"achievements":
 			_open_overlay(AchievementsPanel.new("badges"))
 		"collection":
@@ -897,7 +997,7 @@ func open_panel(kind: String) -> void:
 
 func _open_app(app: String) -> void:
 	match app:
-		"market", "furniture", "clothes":
+		"market", "furniture", "clothes", "pharmacy":
 			open_panel("shop_" + app)
 		_:
 			open_panel(app)

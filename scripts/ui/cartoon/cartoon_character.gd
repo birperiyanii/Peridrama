@@ -25,6 +25,12 @@ var activity: String = ""
 var emotion: String = "calm"
 var stage: String = "adult"
 var prop_override: String = ""
+var sick_look: String = ""            # HealthSystem.look(): "cold", "fever", "tooth", "plaster"...
+const SICK_LAYERS: Dictionary = {
+	"cold": "sick_cold.svg", "fever": "sick_fever.svg", "tooth": "sick_tooth.svg",
+	"plaster": "sick_plaster.svg", "back": "sick_back.svg", "cough": "sick_cough.svg",
+	"blue": "sick_blue.svg",
+}
 var interactive: bool = true
 
 var _rig: Control
@@ -37,6 +43,7 @@ var _pattern: TextureRect
 var _cardigan: TextureRect
 var _wrinkles: TextureRect
 var _accessory: TextureRect
+var _sick: TextureRect
 var _eyes: TextureRect
 var _mouth: TextureRect
 var _prop: TextureRect
@@ -74,6 +81,8 @@ func _ready() -> void:
 	_layer("blush.svg")
 	_eyes = _layer("eyes_open.svg")
 	_mouth = _layer("mouth_smile.svg")
+	_sick = _layer("sick_cold.svg")
+	_sick.visible = false
 	_accessory = _layer("acc_glasses.svg")
 	_prop = TextureRect.new()
 	_prop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -147,6 +156,12 @@ func apply_colors() -> void:
 		_accessory.texture = UiStyle.tex(accessory_path)
 
 
+func set_sick(look: String) -> void:
+	if look != sick_look:
+		sick_look = look
+		_refresh()
+
+
 func stage_scale() -> float:
 	return float(STAGE_SCALE.get(stage, 1.0))
 
@@ -175,6 +190,8 @@ func _face() -> Array:
 		return ["eyes_closed", "mouth_flat"]
 	if RoomActivity.is_eating(activity):
 		return ["eyes_happy", "mouth_o" if int(_t * 4.0) % 2 == 0 else "mouth_flat"]
+	if sick_look != "":
+		return ["eyes_sad", "mouth_frown" if sick_look == "blue" or sick_look == "tooth" else "mouth_flat"]
 	match emotion:
 		"excitement":
 			return ["eyes_happy", "mouth_laugh"]
@@ -212,6 +229,9 @@ func _refresh() -> void:
 		_prop.position = Vector2(200 - 75, 360)
 		_prop.size = Vector2(150, 150)
 	_zzz.visible = RoomActivity.is_sleeping(activity)
+	_sick.visible = SICK_LAYERS.has(sick_look)
+	if _sick.visible:
+		_sick.texture = UiStyle.tex(PART_DIR + str(SICK_LAYERS[sick_look]))
 
 
 func react(kind: String, seconds: float = 1.3) -> void:

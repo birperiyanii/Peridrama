@@ -142,9 +142,17 @@ func show_title() -> void:
 		var new_btn := UiStyle.pill_button("Yeni yaşam", UiStyle.ORANGE, "res://assets/ui/mode_dream_child.svg", 40, 116)
 		new_btn.pressed.connect(show_modes)
 		col.add_child(new_btn)
+	if not LifeArchive.list().is_empty():
+		var arch := UiStyle.pill_button("Yaşam Arşivi", Color("e9ddff"), "res://assets/ui/app_archive.svg", 28, 80)
+		arch.pressed.connect(open_archive)
+		col.add_child(arch)
 	_info = UiStyle.label("", 24, UiStyle.RED)
 	_info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(_info)
+
+
+func open_archive() -> void:
+	add_child(ArchivePanel.new())
 
 
 func _slot_card(i: int) -> Control:

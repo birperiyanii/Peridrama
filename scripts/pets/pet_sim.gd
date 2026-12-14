@@ -242,7 +242,8 @@ static func _tick_pet(c: CharacterData, p: Dictionary, dt: float, now_unix: floa
 
 static func character_room(c: CharacterData) -> String:
 	var r: String = RoomActivity.room_for(c.current_activity)
-	return r if r != "" else "living"
+	# Karakter evin dışındaysa (doktor, okul) hayvan evde, oturma odasında bekler.
+	return r if r != "" and RoomActivity.room_ids().has(r) else "living"
 
 
 static func _same_room_as_character(c: CharacterData, p: Dictionary) -> bool:
@@ -266,7 +267,7 @@ static func _choose(c: CharacterData, p: Dictionary, now_unix: float, rng: Rando
 			"idle":
 				s = 0.25
 			"sleep":
-				s = _urg(n, "energy") * 1.5 + (0.55 if sleepy_time else -0.2)
+				s = _urg(n, "energy") * 1.5 + (0.55 if sleepy_time else -0.2) + (0.8 if p.has("final_since") else 0.0)
 			"eat":
 				s = _urg(n, "hunger") * 1.7 if int(p.get("bowl", 0)) > 0 else -INF
 			"play":

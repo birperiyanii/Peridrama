@@ -17,8 +17,15 @@
 | 3 | `mode_options`, `aging_paused`, `paused_since`, `paused_total` (modlar) | Eksik alanlar varsayılanla dolar |
 | 4 | `player_wallet`, `money`, `inventory`, `wardrobe`, `decor`, `last_gift_day`, `last_stage`; görünüşte `hair_style`, `shirt`, `pattern`, `accessory` | Başlangıç parası, eşyaları ve tişörtü eklenir (test: `t_v3_migration_economy`) |
 | 5 | `pets`, `stray`, `stats`, `achievements`, `collection`, `minigames`, `skills` | Boş başlar, mevcut veri korunur (test: `t_v4_migration_progress`) |
+| 6 | `health_state`, `dreams`, `personality_log`, `life_end`, `pet_memorial` | Boş başlar; doğuştan yatkınlık kimlikten atanır (test: `t_medicine_flow`) |
 
 Daha yeni sürümlü bir kayıt eski oyunla yüklenmez; dosya korunur. Eksik alanlar yüklemede
 varsayılanla tamamlanır.
 
 Planlanan: SQLite adaptörü (doğrulanmış eklenti bulunursa), isteğe bağlı bulut yedek.
+
+
+## Yaşam Arşivi
+- Sona eren her hayat `user://archive/<karakter kimliği>.json` dosyasına yazılır (geçici dosya + yer değiştirme).
+- Aynı kimlik ikinci kez yazılırsa eski dosya korunur, yenisi zaman damgalı adla saklanır.
+- Kayıt yuvası boşaltılırken dosyalar silinmez: `slot_N.json.retired_<zaman>` adıyla kenara alınır.

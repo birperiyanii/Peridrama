@@ -30,7 +30,7 @@ func _build() -> void:
 	clock.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(clock)
 	var grid := GridContainer.new()
-	grid.columns = 3
+	grid.columns = 4
 	grid.add_theme_constant_override("h_separation", 18)
 	grid.add_theme_constant_override("v_separation", 18)
 	col.add_child(grid)
@@ -41,6 +41,8 @@ func _build() -> void:
 		["wallet", "Cüzdan", "res://assets/ui/app_wallet.svg"],
 		["calendar", "Takvim", "res://assets/ui/app_calendar.svg"],
 		["wardrobe", "Gardırop", "res://assets/ui/btn_wardrobe.svg"],
+		["doctor", "Doktor", "res://assets/ui/app_doctor.svg"],
+		["pharmacy", "Eczane", "res://assets/ui/app_pharmacy.svg"],
 		["shelter", "Barınak", "res://assets/ui/app_shelter.svg"],
 		["games", "Oyunlar", "res://assets/ui/app_games.svg"],
 		["achievements", "Rozetler", "res://assets/ui/app_trophy.svg"],
@@ -52,12 +54,12 @@ func _build() -> void:
 func _app(id: String, name: String, icon: String) -> Control:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 4)
-	var b := UiStyle.round_button(UiStyle.tex(icon), 108)
+	var b := UiStyle.round_button(UiStyle.tex(icon), 96)
 	b.pressed.connect(func() -> void:
 		open_app.emit(id)
 		close())
 	col.add_child(b)
-	var l := UiStyle.label(name, 21)
+	var l := UiStyle.label(name, 19)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(l)
 	return col

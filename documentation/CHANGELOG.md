@@ -1,5 +1,32 @@
 # Değişiklik Günlüğü
 
+## 0.6.0 — 2026-12-14 — Sağlık, rüyalar, öz değerlendirme, veda ve Yaşam Arşivi
+- **Sağlık ve hastalıklar** (`illnesses.json`): soğuk algınlığı, grip, mide ağrısı (kısa sürede çok yemek),
+  diş ağrısı (tatlı + fırçalamamak), sıyrık (bahçede düşme), doğuştan astım ve nöbetleri, yaşlılıkta bel
+  ağrısı, hüzünlü dönem (uzun süren üzüntü). Her birinin başlangıcı, belirtisi (ihtiyaç ve duygu etkisi,
+  engellenen etkinlikler), şiddeti, süresi ve tedavisi var. Hiçbiri öldürücü değil; uygulama kapalıyken yeni
+  hastalık başlamaz.
+- **Hasta görünüşü:** kırmızı burun, ateş ve termometre, diş bandajı, yara bandı, hüzün bulutu; belirti cümleleri.
+- **Doktor** (muayene ücretli, sağlık ocağı ücretsiz ve günde bir kez; karakter doktora gider ve "Peri doktorda"
+  görünür), **Eczane** (şurup, ilaç, yara bandı, nefes açıcı, bitki çayı). İlaç bir öneridir: karakter
+  reddedebilir, çocuk acı ilacı istemeyebilir. Aynı ilacın tekrarı daha az etkilidir.
+- **Diş fırçalama** banyoda; diş ağrısı riskini düşürür.
+- **Rüyalar:** her gece bir rüya (gündelik, duygu, anı, hayal, kâbus, fantastik, tekrar eden); günün olaylarından
+  ve ruh hâlinden beslenir, geleceği haber vermez. Günlükte "Rüyalar" sekmesi; karakter uyanınca rüyasını anlatır.
+- **Kişilik zamanla değişir:** her gün, en çok yapılan etkinlikler yönünde küçük bir kayma.
+- **Öz değerlendirme:** iki günde bir "kendime dair" sayfası (kişilik değişimi, en sevdiği uğraş, önerilere
+  verdiği cevaplar, hastalık, geleceğe bakış). 5 yaşından itibaren.
+- **Yaşlılık ve veda:** yaşam süresi bir ölüm tarihi değildir. Yaşlılıkta, yaşa ve bakıma bağlı küçük bir
+  olasılıkla "son günler" başlar; oyuncuya haber verilir ve en az 24 saat sürer; haber görülmeden yaşam sona
+  ermez. Zamansız Yaşam'da yaşlanma durdurulursa risk yoktur.
+- **Veda ekranı:** biyografi, "Bahçeye defnet" ya da "Müzede ölümsüzleştir" seçimi.
+- **Yaşam Arşivi:** biyografi, rozetler, günlükten sayfalar, rüyalar, can dostları. Ayrı dosya, hiç silinmez;
+  ana menüden açılır. Kayıt yuvası silinmeden yeni hayat için boşaltılır.
+- **Evcil hayvanların vedası:** ömrünü tamamlayan hayvan yavaş yavaş daha çok uyur, sonra veda eder; anısı korunur,
+  karakter üzülür ve günlüğüne yazar.
+- Düzeltmeler: mini oyunda karakter artık tam görünüyor; Türkçe iyelik eki (Peri'nin, Can'ın).
+- Kayıt sürümü 6.
+
 ## 0.5.0 — 2026-12-14 — Evcil hayvanlar, mini oyunlar, başarımlar
 - **Evcil hayvanlar (6 tür):** kedi, köpek, tavşan, kuş (kafeste), balık (fanusta), kaplumbağa.
   Her birinin türüne özgü ihtiyaçları (tokluk, enerji, temizlik, oyun, ilgi), kişiliği (oyuncu, utangaç,

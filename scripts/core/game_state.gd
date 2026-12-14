@@ -13,6 +13,10 @@ signal reward_given(amounts: Dictionary, reason: String)
 signal stage_changed(stage: String)
 signal achievement_unlocked(achievement: Dictionary)
 signal pets_changed
+signal health_changed(event: Dictionary)
+signal dream_added(dream: Dictionary)
+signal life_phase(kind: String)          # "final_started" | "ended"
+signal pet_passed(pet: Dictionary)
 
 var character: CharacterData = null
 var sim: SimEngine = null
@@ -66,6 +70,7 @@ func continue_game(p_slot: int) -> bool:
 	_start(p_slot)
 	var now: float = Time.get_unix_time_from_system()
 	var elapsed: float = maxf(0.0, now - character.last_saved_unix)
+	_finish_doctor_visit()
 	offline_summary = sim.catch_up(elapsed, now)
 	var gift: Dictionary = Rewards.daily_gift(character, now)
 	if not gift.is_empty():
@@ -84,6 +89,15 @@ func _start(p_slot: int) -> void:
 	sim.journal_added.connect(func(e: Dictionary) -> void: journal_added.emit(e))
 	sim.desire_created.connect(func(d: Dictionary) -> void: desire_created.emit(d))
 	sim.activity_finished.connect(_on_activity_finished)
+	sim.health_event.connect(_on_health_event)
+	sim.dream_added.connect(func(d: Dictionary) -> void: dream_added.emit(d))
+	sim.life_event.connect(func(kind: String) -> void:
+		life_phase.emit(kind)
+		save_now())
+	sim.pet_passed.connect(func(p: Dictionary) -> void:
+		pet_passed.emit(p)
+		pets_changed.emit()
+		save_now())
 	running = true
 	_autosave_timer = 0.0
 	_last_weather_kind = ""
@@ -124,6 +138,9 @@ func offer_food(item_id: String) -> String:
 		Inventory.take(character, item_id)
 		NeedsSystem.apply_effects(character, ItemDB.get_def(item_id).get("bonus", {}))
 		Progress.collect(character, "foods", item_id)
+		var sick: Dictionary = HealthSystem.on_eat(character, item_id, now(), sim.rng)
+		if not sick.is_empty():
+			health_changed.emit({"event": "start", "id": sick["id"]})
 		wallet_changed.emit()
 	return result
 
@@ -245,6 +262,110 @@ func _check_achievements() -> void:
 func _on_activity_finished(id: String) -> void:
 	if id == "garden_play" and str(weather.get("kind", "")) == "snow":
 		Progress.bump(character, "snow_play")
+	if id == "visit_doctor":
+		_finish_doctor_visit()
+
+
+# ---------------------------------------------------------------- yaşamın sonu
+
+## Oyuncu "son günler" haberini gördü. Bundan önce yaşam sona ermez.
+func mark_final_notice_seen() -> void:
+	if character != null and LifeEnd.is_final(character) and not bool(character.life_end.get("notice_shown", false)):
+		LifeEnd.mark_notice_shown(character)
+		save_now()
+
+
+## Veda: hayat Yaşam Arşivi'ne yazılır, kayıt yuvası (silinmeden) yeni hayat için boşaltılır.
+## choice: "grave" (bahçeye defnet) | "museum" (müzede ölümsüzleştir)
+func finish_life(choice: String) -> Dictionary:
+	if character == null or not LifeEnd.has_ended(character):
+		return {}
+	var entry: Dictionary = LifeArchive.build_entry(character, now(), choice)
+	if not LifeArchive.save(entry):
+		return {}
+	save_now()
+	LifeArchive.retire_slot(slot, now())
+	running = false
+	sim = null
+	character = null
+	return entry
+
+
+func _on_health_event(ev: Dictionary) -> void:
+	health_changed.emit(ev)
+	save_now()
+
+
+# ---------------------------------------------------------------- sağlık
+
+## İlaç vermek bir öneridir: karakter kabul edebilir; çocuk acı ilacı reddedebilir.
+## "accepted" | "refused" | "refused_taste" | "postponed" | "undecided" | "empty" | "not_sick" |
+## "not_for_age" | "no_effect"
+func give_medicine(item_id: String) -> String:
+	if character == null:
+		return ""
+	if Inventory.count(character, item_id) <= 0:
+		return "empty"
+	if not HealthSystem.is_sick(character):
+		return "not_sick"
+	if not ItemDB.age_ok(item_id, character.age_cache):
+		return "not_for_age"
+	if not HealthSystem.helps(character, item_id):
+		return "no_effect"
+	var taste: String = str(ItemDB.get_def(item_id).get("taste", ""))
+	if character.age_cache < 10.0 and taste.begins_with("bitter"):
+		var patience: float = float(character.personality.get("patience", 0.0))
+		if sim.rng.randf() < 0.35 * (1.0 - 0.5 * patience) * (0.6 if taste == "bitter_sweet" else 1.0):
+			return "refused_taste"
+	var r: String = sim.suggest("take_medicine", now())
+	if r == "accepted":
+		Inventory.take(character, item_id)
+		HealthSystem.treat(character, item_id)
+		Progress.bump(character, "medicine")
+		wallet_changed.emit()
+		health_changed.emit({"event": "treated", "id": item_id})
+		save_now()
+	return r
+
+
+## Doktora gitmek: muayene (ücretli) ya da sağlık ocağı (ücretsiz, günde bir kez).
+## Hasta değilse kısa bir kontrol yapılır, ücret alınmaz.
+## "ok" | "healthy" | "busy" | "no_money" | "clinic_used"
+func visit_doctor(paid: bool) -> String:
+	if character == null:
+		return ""
+	if RoomActivity.is_outside(character.current_activity):
+		return "busy"
+	if not HealthSystem.is_sick(character):
+		return "healthy"
+	var st: Dictionary = HealthSystem.state(character)
+	var today: String = LifeClock.local_date_key(now())
+	if paid:
+		var cost: Dictionary = HealthSystem.cfg().get("outside_cost", {}).get("doctor", {"silver": 40})
+		if not Wallet.spend(character, cost):
+			return "no_money"
+		wallet_changed.emit()
+	else:
+		if str(st.get("clinic_day", "")) == today:
+			return "clinic_used"
+		st["clinic_day"] = today
+	st["pending_visit"] = "doctor" if paid else "clinic"
+	sim.start_activity("visit_doctor")
+	save_now()
+	return "ok"
+
+
+func _finish_doctor_visit() -> void:
+	if character == null:
+		return
+	var st: Dictionary = HealthSystem.state(character)
+	if not st.has("pending_visit"):
+		return
+	var kind: String = str(st["pending_visit"])
+	st.erase("pending_visit")
+	HealthSystem.treat(character, kind)
+	Progress.bump(character, "doctor_visits")
+	health_changed.emit({"event": "treated", "id": kind})
 
 
 ## Oyuncu bir odaya baktı (Ev Turu başarımı).

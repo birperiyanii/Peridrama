@@ -9,6 +9,8 @@ const LIFE_EVENTS: Dictionary = {
 	"stage_adult": ["Yetişkin oldu", "res://assets/ui/mode_classic.svg"],
 	"stage_elder": ["Yaşlılığa adım attı", "res://assets/items/decor_teddy.svg"],
 	"pet_adopted": ["Yeni bir dost edindi", "res://assets/ui/btn_pets.svg"],
+	"pet_lost": ["Can dostuna veda etti", "res://assets/ui/grave.svg"],
+	"final_days": ["Son günlerine girdi", "res://assets/ui/need_health.svg"],
 }
 const TYPE_TEXT: Dictionary = {
 	"player_accepted": "Önerini kabul etti",
@@ -19,6 +21,8 @@ const TYPE_TEXT: Dictionary = {
 	"player_annoyed": "Biraz bunaldı",
 	"away": "Sen yokken yaşadı",
 	"minigame": "Birlikte oyun oynadık",
+	"health": "Hastalandı",
+	"health_recovered": "İyileşti",
 }
 
 
@@ -108,6 +112,9 @@ func _describe(m: Dictionary) -> Array:
 		return [str(TYPE_TEXT[type]), "res://assets/ui/fx_heart.svg"]
 	if type == "away":
 		return [str(TYPE_TEXT[type]), "res://assets/ui/icon_clock.svg"]
+	if type == "health" or type == "health_recovered":
+		var hd: Dictionary = HealthSystem.def(act)
+		return ["%s: %s" % [str(TYPE_TEXT[type]), str(hd.get("label", "")).to_lower()], str(hd.get("icon", "res://assets/ui/need_health.svg"))]
 	if type == "minigame":
 		var g: Dictionary = MiniGames.game_def(act)
 		return ["%s: %s" % [str(TYPE_TEXT[type]), str(g.get("label", ""))], str(g.get("icon", "res://assets/ui/app_games.svg"))]

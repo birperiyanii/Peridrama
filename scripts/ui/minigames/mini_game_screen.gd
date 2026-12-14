@@ -83,7 +83,10 @@ func _ready() -> void:
 func _place_character() -> void:
 	if _character == null:
 		return
-	_character.position = Vector2(-40.0, size.y - 520.0 * 0.4 - 10.0) - _character.pivot_offset * (Vector2.ONE - _character.scale)
+	# Ölçek pivot (ayaklar) etrafında uygulanır; görünen sol üst köşe = konum + pivot * (1 - ölçek).
+	var visible_size: Vector2 = CartoonCharacter.BASE_SIZE * _character.scale
+	var top_left := Vector2(14.0, size.y - visible_size.y - 14.0)
+	_character.position = top_left - _character.pivot_offset * (Vector2.ONE - _character.scale)
 
 
 func _build_top_bar() -> void:
@@ -171,7 +174,8 @@ func _say(text: String) -> void:
 	if _character == null:
 		return
 	_bubble.show_text(text, null, 1.2, 260.0)
-	_bubble.position = Vector2(_character.position.x + 400.0 * 0.4 * 0.75 + 40.0, _character.position.y + 20.0)
+	var visible_size: Vector2 = CartoonCharacter.BASE_SIZE * _character.scale
+	_bubble.position = Vector2(14.0 + visible_size.x * 0.8, size.y - visible_size.y - _bubble.size.y + 10.0)
 
 
 func _on_finished(score: int) -> void:

@@ -497,5 +497,10 @@
     "teen": "Büyüyorum. Bazen kendimi kimsenin anlamadığını düşünüyorum ama bu da geçer belki.",
     "adult": "Artık bir yetişkinim. Kendi kararlarımı vermek hem güzel hem biraz ürkütücü.",
     "elder": "Yıllar ne çabuk geçti. Geriye bakınca yaşadıklarımın hepsine minnettarım."
-  }
+  },
+  "final_days": "Son günlerde çok yoruluyorum. Geriye bakınca ne güzel bir hayat yaşadığımı düşünüyorum. Yanımda olman bana iyi geliyor.",
+  "pet_lost": [
+    "{pet} artık aramızda değil. Onu çok özleyeceğim; birlikte geçirdiğimiz her gün aklımda.",
+    "Bugün {pet} ile vedalaştık. Evin içi çok sessiz."
+  ]
 }

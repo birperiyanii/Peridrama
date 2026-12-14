@@ -32,7 +32,7 @@ func _build() -> void:
 	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	row.add_child(ic)
 	row.add_child(UiStyle.label("%s · %s · %d°" % [str(w.get("season", "")), str(w.get("label", "")), int(w.get("temp", 0))], 28))
-	content.add_child(UiStyle.label("%s'in yaşam yolculuğu" % c.display_name, 28))
+	content.add_child(UiStyle.label("%s yaşam yolculuğu" % UiStyle.genitive(c.display_name), 28))
 	var stage: String = c.stage(now)
 	var cfg: Dictionary = PConfig.simulation()["life"]
 	var scale_factor: float = c.life_total_days / float(cfg["standard_total_days"])

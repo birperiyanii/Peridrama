@@ -1,0 +1,167 @@
+{
+ "schema_version": 1,
+ "keep": 40,
+ "openers": [
+  "Bu gece rüyamda",
+  "Rüyamda",
+  "Dün gece rüyamda"
+ ],
+ "activity": {
+  "eat_meal": "kocaman bir sofrada hiç bitmeyen yemekler yiyordum",
+  "eat_snack": "kurabiyeden yapılmış bir evde yaşıyordum",
+  "sleep": "bulutların üstünde uyuyordum",
+  "nap": "bulutların üstünde kestiriyordum",
+  "freshen_up": "köpükten bir denizde yüzüyordum",
+  "watch_tv": "televizyonun içine girip dizideki herkesle sohbet ediyordum",
+  "read_book": "okuduğum kitabın sayfaları arasında dolaşıyordum",
+  "play_game": "oyundaki kahraman bendim ve bölüm bir türlü bitmiyordu",
+  "chat_phone": "telefonum durmadan çalıyordu ama hep aynı şarkı çıkıyordu",
+  "relax_sofa": "koltuğum bir gemiye dönüşmüş, denizde süzülüyordu",
+  "garden_play": "topum gökyüzüne kadar zıplıyordu",
+  "water_plants": "suladığım çiçekler ağaç kadar büyümüştü",
+  "play_toys": "oyuncak küplerden bir şato yapmış, içinde yaşıyordum",
+  "pet_play": "{pet} benimle konuşabiliyordu ve birlikte koşuyorduk",
+  "pet_cuddle": "{pet} kocaman olmuştu, sırtında uyuyordum",
+  "pet_feed": "{pet} için dağ gibi bir mama yığını vardı",
+  "pet_watch": "{pet} ile aynı fanusta yüzüyordum",
+  "play_together": "seninle bir lunaparkta dönme dolaba biniyorduk",
+  "brush_teeth": "dişlerim yıldız gibi parlıyordu",
+  "visit_doctor": "doktorun önlüğü uçan bir pelerine dönüşmüştü",
+  "take_medicine": "şurup şişesi konuşuyor ve bana şarkı söylüyordu"
+ },
+ "emotion": {
+  "happiness": "güneşin içinde yüzüyordum ama hiç sıcak değildi",
+  "calm": "sakin bir gölün kıyısında oturmuş, suya bakıyordum",
+  "excitement": "rengarenk bir lunaparkta koşturuyordum",
+  "sadness": "yağmurda bir şemsiye arıyordum ama bulamıyordum",
+  "anger": "fırtına bulutları peşimden geliyordu",
+  "anxiety": "bir merdiveni çıkıyordum ama basamaklar hiç bitmiyordu",
+  "loneliness": "kocaman, boş bir evde seni arıyordum",
+  "boredom": "saatlerin hiç ilerlemediği bir odadaydım"
+ },
+ "nightmare": [
+  "karanlık bir koridorda kaybolmuştum",
+  "yatağımın altından bir şey bakıyordu ama sonra kocaman bir yastık olduğu anlaşıldı",
+  "her yer birden sessizleşmişti ve kimseyi bulamıyordum",
+  "çok önemli bir şeyi unutmuştum ama ne olduğunu hatırlayamıyordum"
+ ],
+ "fantasy": [
+  "uçan bir balinanın sırtında şehrin üstünden geçiyordum",
+  "bulutlardan yapılmış bir evde yaşıyordum",
+  "ay bana gülümseyip beni çaya davet etti",
+  "konuşan bir kedi bana yol gösteriyordu",
+  "denizin altında kocaman bir kütüphane bulmuştum",
+  "yağmur damlaları yere düşmeden şeker oluyordu"
+ ],
+ "endings": {
+  "daily": [
+   "Uyandığımda gülümsüyordum.",
+   "Gün içinde yaşadıklarım rüyama girmiş.",
+   "Garip ama güzeldi."
+  ],
+  "emotion": [
+   "Uyanınca bir süre öylece düşündüm.",
+   "Rüyalar insanın içini gösteriyor galiba.",
+   "Hâlâ aklımda."
+  ],
+  "memory": [
+   "Ne çok zaman geçmiş...",
+   "O günü özlemişim.",
+   "Bazı anılar hiç unutulmuyor."
+  ],
+  "wish": [
+   "Uyanınca hâlâ istiyordum.",
+   "Belki de bunu gerçekten çok istiyorum.",
+   "Rüyada bile aklımdan çıkmıyor."
+  ],
+  "nightmare": [
+   "Uyanınca rahatladım; sadece bir rüyaymış.",
+   "Biraz korktum ama geçti.",
+   "Sabah olunca her şey yerli yerindeydi."
+  ],
+  "fantasy": [
+   "Ne tuhaf bir rüyaydı!",
+   "Keşke biraz daha uyusaydım.",
+   "Bunu sana anlatmalıyım."
+  ],
+  "recurring": [
+   "Neden hep bunu görüyorum acaba?",
+   "Bu rüya beni bırakmıyor.",
+   "Sanki bir şey anlatmaya çalışıyor."
+  ]
+ },
+ "memory_lead": "Çok önceden bir gün rüyama girdi:",
+ "wish_lead": "Rüyamda istediğim oldu:",
+ "recurring_lead": "Yine o rüyayı gördüm:",
+ "kind_labels": {
+  "daily": "gündelik",
+  "emotion": "duygu",
+  "memory": "anı",
+  "wish": "hayal",
+  "nightmare": "kâbus",
+  "fantasy": "fantastik",
+  "recurring": "tekrar eden"
+ },
+ "reflection": {
+  "every_sec": 172800,
+  "axis_up": {
+   "extraversion": "Son zamanlarda başkalarıyla daha çok vakit geçirmek istiyorum.",
+   "sensitivity": "Eskisinden daha çabuk duygulanıyorum sanki.",
+   "patience": "Eskisinden daha sabırlı oldum.",
+   "spontaneity": "Plansız şeyler yapmak hoşuma gitmeye başladı.",
+   "warmth": "İçimde daha çok sevgi var gibi.",
+   "curiosity": "Her şeyi daha çok merak ediyorum.",
+   "decisiveness": "Karar vermek artık daha kolay geliyor.",
+   "courage": "Daha cesur oldum sanki.",
+   "orderliness": "Düzenli olmak hoşuma gitmeye başladı.",
+   "thrift": "Bir şeyleri daha dikkatli kullanıyorum.",
+   "talkativeness": "Daha çok konuşmak istiyorum bu aralar.",
+   "independence": "Kendi kararlarımı kendim vermek istiyorum."
+  },
+  "axis_down": {
+   "extraversion": "Bu aralar biraz kendi başıma kalmak iyi geliyor.",
+   "patience": "Son günlerde biraz sabırsızım, farkındayım.",
+   "curiosity": "Pek bir şeyi merak etmiyorum bu ara.",
+   "warmth": "Biraz içime kapandım galiba.",
+   "courage": "Bazı şeylerden eskisinden çok çekiniyorum.",
+   "independence": "Yanımda birinin olması bana iyi geliyor.",
+   "orderliness": "Biraz dağınık oldum ama olsun."
+  },
+  "refused_many": "Önerilerine çok “hayır” dedim. Belki biraz inatçıydım.",
+  "accepted_many": "Önerilerinin çoğunu kabul ettim; sana güveniyorum galiba.",
+  "favorite": "Son günlerde en çok {noun} hoşuma gitti.",
+  "was_sick": "Hasta olduğum günler zordu ama geçti.",
+  "future": {
+   "infancy": "Dünya kocaman ve her şey yeni.",
+   "childhood": "Büyüyünce neler yapacağımı merak ediyorum.",
+   "teen": "Kim olmak istediğimi çok düşünüyorum.",
+   "adult": "Hayatımda neyin önemli olduğunu daha iyi biliyorum artık.",
+   "elder": "Geriye bakınca güzel bir hayat yaşamışım."
+  },
+  "nouns": {
+   "eat_meal": "güzel yemekler",
+   "eat_snack": "atıştırmalıklar",
+   "sleep": "uyumak",
+   "nap": "kestirmek",
+   "freshen_up": "banyo yapmak",
+   "watch_tv": "televizyon izlemek",
+   "read_book": "kitap okumak",
+   "play_game": "oyun oynamak",
+   "chat_phone": "telefonda konuşmak",
+   "relax_sofa": "koltukta dinlenmek",
+   "garden_play": "bahçede top oynamak",
+   "water_plants": "çiçek sulamak",
+   "play_toys": "oyuncaklarla oynamak",
+   "pet_play": "hayvanımla oynamak",
+   "pet_cuddle": "hayvanıma sarılmak",
+   "pet_watch": "hayvanımı izlemek",
+   "pet_feed": "hayvanımı beslemek",
+   "brush_teeth": "dişlerimi fırçalamak",
+   "play_together": "seninle oynamak"
+  }
+ },
+ "drift": {
+  "per_activity": 0.003,
+  "max_per_day": 0.03
+ }
+}

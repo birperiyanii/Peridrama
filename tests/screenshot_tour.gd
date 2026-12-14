@@ -166,6 +166,49 @@ func _run() -> void:
 	await _shot("bahce-gokkusagi", 0.8)
 	GameState.rainbow_until = 0.0
 
+	# Sağlık
+	GameState.sim.start_activity("idle")
+	HealthSystem.start(c, "cold", GameState.now(), GameState.sim.rng)
+	home.call("set_room", "living", false)
+	await _wait(0.4)
+	home.call("_show_strongest_desire")
+	await _shot("hasta-soguk-alginligi", 0.4)
+	Inventory.add(c, "item_syrup", 2)
+	Inventory.add(c, "item_tea", 1)
+	home.call("open_panel", "doctor")
+	await _shot("doktor", 0.6)
+	home.call("close_overlay")
+	home.call("open_panel", "shop_pharmacy")
+	await _shot("eczane", 0.6)
+	home.call("close_overlay")
+	GameState.visit_doctor(false)
+	home.call("set_room", "living", false)
+	await _shot("doktorda", 0.6)
+	HealthSystem.state(c)["conditions"] = []
+	HealthSystem.state(c).erase("pending_visit")
+	GameState.sim.start_activity("idle")
+
+	# Rüyalar ve öz değerlendirme
+	MemorySystem.add(c, "activity", "garden_play", 0.6, 0.7, GameState.now() - 3600.0)
+	for i in 3:
+		DreamWriter.generate(c, GameState.sim.rng, GameState.now() - (3 - i) * 86400.0)
+	home.call("open_panel", "journal")
+	await _wait(0.3)
+	var jp: Variant = home.get("_overlay")
+	if jp != null:
+		jp.call("show_mode", "dreams")
+	await _shot("ruya-gunlugu", 0.5)
+	home.call("close_overlay")
+	c.personality_log = {"snapshot": c.personality.duplicate(), "last_reflect": GameState.now() - 3.0 * 86400.0, "habits_snap": {}}
+	c.personality["curiosity"] = float(c.personality["curiosity"]) + 0.08
+	c.habits["play_toys"] = float(c.habits.get("play_toys", 0.0)) + 5.0
+	var page: Dictionary = Reflection.maybe_reflect(c, GameState.now(), GameState.sim.rng)
+	if not page.is_empty():
+		GameState.sim.call("_push_journal", page, GameState.now())
+	home.call("open_panel", "journal")
+	await _shot("kendime-dair", 0.6)
+	home.call("close_overlay")
+
 	GameState.sim.start_activity("eat_snack")
 	home.call("set_room", "kitchen", false)
 	await _shot("mutfak-yemek", 0.6)
@@ -233,7 +276,37 @@ func _run() -> void:
 	home_e.call("set_room", "bedroom", false)
 	await _shot("yasli", 1.0)
 	home_e.queue_free()
+	await _wait(0.1)
+	# Son günler, veda ve Yaşam Arşivi (yuva 3)
+	LifeArchive.archive_dir = "user://shot_archive"
+	var nine: CharacterData = GameState.character
+	nine.set_aging_paused(false, GameState.now())
+	nine.start_at_age(79.6, GameState.now())
+	LifeEnd.start_final(nine, GameState.now())
+	var home_f: Node = load("res://scenes/main/home.tscn").instantiate()
+	add_child(home_f)
+	await _shot("son-gunler", 1.0)
+	home_f.call("close_overlay")
+	nine.life_end["phase"] = "ended"
+	nine.life_end["ended_at"] = GameState.now()
+	home_f.call("_on_life_phase", "ended")
+	await _shot("veda", 0.8)
+	var fw: Node = home_f.get_node_or_null("Farewell")
+	if fw != null:
+		fw.call("choose", "museum")
+	await _shot("veda-muze", 0.5)
+	home_f.queue_free()
 	GameState.stop()
+	var menu3: Node = load("res://scenes/menus/main_menu.tscn").instantiate()
+	add_child(menu3)
+	await _wait(0.4)
+	menu3.call("open_archive")
+	await _shot("yasam-arsivi", 0.6)
+	var ap: Node = menu3.get_child(menu3.get_child_count() - 1)
+	if ap is ArchivePanel:
+		(ap as ArchivePanel).show_entry(0)
+	await _shot("yasam-arsivi-hayat", 0.6)
+	menu3.queue_free()
 
 	# 4) Sen yokken
 	var saved: CharacterData = SaveManager.load_slot(1)

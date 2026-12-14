@@ -222,6 +222,23 @@ static func pop(node: Control, strength: float = 0.12) -> void:
 	tw.tween_property(node, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
+## Türkçe ilgi eki: "Peri" → "Peri'nin", "Can" → "Can'ın", "Ece" → "Ece'nin", "Umut" → "Umut'un".
+static func genitive(name: String) -> String:
+	var n: String = name.strip_edges()
+	if n == "":
+		return ""
+	var lower: String = n.to_lower()
+	var vowels: String = "aeıioöuü"
+	var last_vowel: String = "e"
+	for i in range(lower.length() - 1, -1, -1):
+		if vowels.find(lower[i]) >= 0:
+			last_vowel = lower[i]
+			break
+	var v: String = {"a": "ı", "ı": "ı", "e": "i", "i": "i", "o": "u", "u": "u", "ö": "ü", "ü": "ü"}.get(last_vowel, "i")
+	var ends_vowel: bool = vowels.find(lower[lower.length() - 1]) >= 0
+	return "%s'%s%sn" % [n, "n" if ends_vowel else "", v]
+
+
 static func pick(lines: Array) -> String:
 	if lines.is_empty():
 		return ""

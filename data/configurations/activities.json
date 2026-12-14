@@ -725,6 +725,95 @@
       "min_age": 1,
       "player_only": true,
       "suggestable": false
+    },
+    "brush_teeth": {
+      "label": "Dişlerini fırçalıyor",
+      "suggest_label": "Dişlerini fırçalasın",
+      "duration_sec": 120,
+      "drivers": {
+        "hygiene": 0.3
+      },
+      "effects": {
+        "hygiene": 8
+      },
+      "emotion_impulses": {
+        "calm": 0.05
+      },
+      "hour_pref": [
+        [
+          6,
+          10,
+          0.45
+        ],
+        [
+          20,
+          24,
+          0.45
+        ]
+      ],
+      "affinity": {
+        "orderliness": 0.5,
+        "patience": 0.2
+      },
+      "emotion_pull": {},
+      "base": 0.05,
+      "desire_weight": 0.2,
+      "memory_valence": 0.05,
+      "room": "bathroom",
+      "prop": "item_toothbrush",
+      "want": "Dişlerimi fırçalamalıyım",
+      "min_age": 2
+    },
+    "take_medicine": {
+      "label": "İlacını içiyor",
+      "suggest_label": "İlacını içsin",
+      "duration_sec": 60,
+      "drivers": {
+        "health": 1.2
+      },
+      "effects": {},
+      "emotion_impulses": {},
+      "affinity": {
+        "patience": 0.4,
+        "orderliness": 0.3
+      },
+      "emotion_pull": {
+        "anxiety": 0.3
+      },
+      "base": 0.9,
+      "desire_weight": 0.0,
+      "memory_valence": 0.0,
+      "prop": "item_syrup",
+      "want": "",
+      "min_age": 0,
+      "player_only": true,
+      "suggestable": false,
+      "only_if_sick": true
+    },
+    "visit_doctor": {
+      "label": "Doktorda",
+      "suggest_label": "Doktora gitsin",
+      "duration_sec": 1200,
+      "drivers": {
+        "health": 1.0
+      },
+      "effects": {},
+      "emotion_impulses": {
+        "anxiety": 0.05
+      },
+      "affinity": {},
+      "emotion_pull": {},
+      "base": 0.0,
+      "desire_weight": 0.0,
+      "memory_valence": 0.2,
+      "room": "outside",
+      "place_label": "Doktorda",
+      "place_icon": "res://assets/ui/app_doctor.svg",
+      "prop": "item_stethoscope",
+      "want": "",
+      "min_age": 0,
+      "player_only": true,
+      "suggestable": false
     }
   }
 }

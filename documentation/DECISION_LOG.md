@@ -86,6 +86,18 @@ Biçim: tarih — karar — gerekçe — durum.
   kıyafetler, dekor, lezzetler, gökyüzü (gökkuşağı dahil), dostlar.
 - 2026-12-14 — **Gökkuşağı:** yağmur/fırtına dinip hava açınca 30 dakika görünür (nadir olay).
 
+### Paket 3 (0.6.0) — öneri olarak uygulandı, kullanıcı değiştirebilir
+- 2026-12-14 — **Hastalıklar öldürücü değil;** sağlık hastalıktan %15'in altına inmez. Uygulama kapalıyken yeni
+  hastalık başlamaz, var olanlar iyileşmeye devam eder.
+- 2026-12-14 — **Doktor:** muayene 40 Gümüş; sağlık ocağı ücretsiz (günde bir kez, daha az etkili). Para yetmese
+  de bakım kilitlenmez.
+- 2026-12-14 — **Doğuştan astım** karakterlerin yaklaşık %6'sında (kimlikten belirlenir, kayıtla tutarlı).
+- 2026-12-14 — **Son günler:** yaşa göre artan günlük olasılık (68 yaş ~%0,4 → 80 yaş ~%22), iyi bakım ×0,6,
+  kötü bakım ×1,8, kronik ×1,3. Son dönem en az 24 saat; haber görülmeden yaşam sona ermez.
+  Standart 30 günlük hayatta veda genellikle 30.–35. günler arasında olur; kesin bir tarih yoktur.
+- 2026-12-14 — **Anma:** "Bahçeye defnet" ya da "Müzede ölümsüzleştir"; ikisi de Yaşam Arşivi'ne yazılır.
+- 2026-12-14 — **Öz değerlendirme** iki günde bir, 5 yaşından itibaren. **Kişilik kayması** günde en fazla 0,03.
+
 ## Açık kararlar (kullanıcı onayı bekliyor)
 - Prototipteki 6 ihtiyaçtan "Sohbet" ve "Eğlence" ihtiyaç panelinde gösteriliyor
   (belgede panel: açlık, uyku, temizlik, sağlık + yaşa özel). Kalsın mı?

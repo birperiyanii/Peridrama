@@ -55,7 +55,7 @@ func _refresh() -> void:
 		row.add_child(n)
 		row.add_child(UiStyle.label(str(Wallet.balance(c, cur)), 32))
 		_rows.add_child(p)
-	var own := UiStyle.label("%s'in kendi birikimi: %d Gümüş (iş ve harçlıkla artar)" % [c.display_name, c.money], 20, UiStyle.MUTED)
+	var own := UiStyle.label("%s kendi birikimi: %d Gümüş (iş ve harçlıkla artar)" % [UiStyle.genitive(c.display_name), c.money], 20, UiStyle.MUTED)
 	own.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_rows.add_child(own)
 

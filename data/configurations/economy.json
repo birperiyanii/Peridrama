@@ -45,6 +45,9 @@
     },
     "pet_adopt": {
       "silver": 20
+    },
+    "checkup": {
+      "silver": 0
     }
   },
   "shops": [
@@ -65,6 +68,12 @@
       "title": "Giyim",
       "icon": "res://assets/ui/app_clothes.svg",
       "color": "#c4a7ff"
+    },
+    {
+      "id": "pharmacy",
+      "title": "Eczane",
+      "icon": "res://assets/ui/app_pharmacy.svg",
+      "color": "#ffc9c9"
     }
   ]
 }

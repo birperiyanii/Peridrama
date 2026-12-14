@@ -37,6 +37,9 @@ Durum: ✅ tamamlandı (kod yazıldı) · 🧪 Godot'ta doğrulanmayı bekliyor 
 | Evcil hayvanlar: 6 tür, bakım, bağ, barınak, sokak hayvanı (0.5.0) | ✅ |
 | Mini oyunlar: 4 oyun, 3 kategori, beceriler (0.5.0) | ✅ |
 | Başarımlar (28) ve koleksiyon defteri, nadir olaylar (0.5.0) | ✅ |
+| Sağlık: 8 durum, doktor, eczane, diş fırçalama, hasta görünüşü (0.6.0) | ✅ |
+| Rüyalar (7 tür), öz değerlendirme, kişilik değişimi (0.6.0) | ✅ |
+| Yaşlılık, son günler, veda, Yaşam Arşivi; hayvanların vedası (0.6.0) | ✅ |
 | Mod 4 Ortak Ebeveynlik | 🔒 çok oyunculu altyapı gerekiyor (Aşama 16) |
 | Mod 5 Birlikte Yaşam | 🔒 NPC sistemi gerekiyor (sıradaki: Aşama 9) |
 | Mod 6 Keşif ve Yaşam Dünyası | 🔒 şehir, aile, ev sistemleri gerekiyor |
@@ -46,7 +49,7 @@ Durum: ✅ tamamlandı (kod yazıldı) · 🧪 Godot'ta doğrulanmayı bekliyor 
 - Rüyalar, öz değerlendirme ayrı sistem olarak yok (günlükte basit yansıma cümleleri var).
 - Yüz ifadesi yalnızca ağız ve baş eğimi; iskelet animasyonu yok.
 - NPC yok; ilişki altyapısı hazır ama NPC'ler Aşama 9'da gelecek.
-- Okul/iş, NPC, sağlık-hastalık-ölüm, Yaşam Arşivi, rüyalar henüz yok (Paket 3–4). Hayvanlar şimdilik ölmez.
+- Okul/iş, NPC ve sosyal hayat, ses, öğretici henüz yok (Paket 4–5).
 - Yaşa göre karakter görünüşü yalnızca boy ve saç rengi (yaşlılık) ile değişiyor.
 
 ## Sonraki aşamalar

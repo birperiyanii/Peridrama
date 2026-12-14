@@ -37,6 +37,19 @@ static func want_text(activity: String) -> String:
 	return str(ActivityDB.get_def(activity).get("want", ""))
 
 
+## Ev dışındaki yerler (doktor; ileride okul ve iş): ekranda gösterilecek ad ve simge.
+static func is_outside(activity: String) -> bool:
+	return room_for(activity) == "outside"
+
+
+static func place_label(activity: String) -> String:
+	return str(ActivityDB.get_def(activity).get("place_label", "Dışarıda"))
+
+
+static func place_icon(activity: String) -> String:
+	return str(ActivityDB.get_def(activity).get("place_icon", "res://assets/ui/room_garden.svg"))
+
+
 static func is_sleeping(activity: String) -> bool:
 	return activity == "sleep" or activity == "nap"
 
