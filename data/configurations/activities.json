@@ -89,7 +89,8 @@
       "memory_valence": 0.2,
       "room": "kitchen",
       "prop": "item_cookie",
-      "want": "Bir şeyler atıştırmak istiyorum"
+      "want": "Bir şeyler atıştırmak istiyorum",
+      "min_age": 1
     },
     "sleep": {
       "label": "Uyuyor",
@@ -237,7 +238,13 @@
       "memory_valence": 0.15,
       "room": "living",
       "prop": "item_tv",
-      "want": "Televizyon izlemek istiyorum"
+      "want": "Televizyon izlemek istiyorum",
+      "min_age": 3,
+      "weather_pref": {
+        "rain": 0.25,
+        "storm": 0.4,
+        "snow": 0.15
+      }
     },
     "read_book": {
       "label": "Kitap okuyor",
@@ -267,7 +274,12 @@
       "memory_valence": 0.2,
       "room": "bedroom",
       "prop": "item_book",
-      "want": "Kitap okumak istiyorum"
+      "want": "Kitap okumak istiyorum",
+      "min_age": 3,
+      "weather_pref": {
+        "rain": 0.25,
+        "storm": 0.3
+      }
     },
     "play_game": {
       "label": "Oyun oynuyor",
@@ -297,7 +309,8 @@
       "memory_valence": 0.3,
       "room": "living",
       "prop": "item_gamepad",
-      "want": "Oyun oynamak istiyorum"
+      "want": "Oyun oynamak istiyorum",
+      "min_age": 5
     },
     "chat_phone": {
       "label": "Telefonla konuşuyor",
@@ -326,7 +339,8 @@
       "memory_valence": 0.3,
       "room": "living",
       "prop": "item_phone",
-      "want": "Biriyle konuşmak istiyorum"
+      "want": "Biriyle konuşmak istiyorum",
+      "min_age": 7
     },
     "relax_sofa": {
       "label": "Koltukta dinleniyor",
@@ -404,7 +418,15 @@
       "memory_valence": 0.35,
       "room": "garden",
       "prop": "item_ball",
-      "want": "Bahçede top oynamak istiyorum"
+      "want": "Bahçede top oynamak istiyorum",
+      "min_age": 2,
+      "weather_pref": {
+        "sunny": 0.3,
+        "cloudy": 0.0,
+        "rain": -1.2,
+        "snow": 0.4,
+        "storm": -2.0
+      }
     },
     "water_plants": {
       "label": "Çiçekleri suluyor",
@@ -455,7 +477,44 @@
       "memory_valence": 0.25,
       "room": "garden",
       "prop": "item_watering",
-      "want": "Çiçekleri sulamak istiyorum"
+      "want": "Çiçekleri sulamak istiyorum",
+      "min_age": 4,
+      "weather_pref": {
+        "sunny": 0.3,
+        "rain": -1.0,
+        "snow": -1.5,
+        "storm": -2.0
+      }
+    },
+    "play_toys": {
+      "label": "Oyuncaklarıyla oynuyor",
+      "suggest_label": "Oyuncaklarla oynasın",
+      "duration_sec": 600,
+      "drivers": {
+        "fun": 1.0
+      },
+      "effects": {
+        "fun": 45,
+        "energy": -4
+      },
+      "emotion_impulses": {
+        "happiness": 0.12,
+        "excitement": 0.08,
+        "boredom": -0.2
+      },
+      "affinity": {
+        "curiosity": 0.3,
+        "spontaneity": 0.2
+      },
+      "emotion_pull": {
+        "boredom": 0.6
+      },
+      "desire_weight": 0.9,
+      "memory_valence": 0.3,
+      "max_age": 9,
+      "room": "living",
+      "prop": "item_blocks",
+      "want": "Oyuncaklarımla oynamak istiyorum"
     }
   }
 }

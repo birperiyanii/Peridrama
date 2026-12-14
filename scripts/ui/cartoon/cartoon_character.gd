@@ -17,6 +17,10 @@ const STAGE_SCALE: Dictionary = {
 
 var skin_color: Color = Color("f6d5b8")
 var hair_color: Color = Color("4a3123")
+var hair_style: String = "short"
+var shirt_color: Color = Color("ff8a65")
+var pattern_path: String = ""
+var accessory_path: String = ""
 var activity: String = ""
 var emotion: String = "calm"
 var stage: String = "adult"
@@ -26,6 +30,13 @@ var interactive: bool = true
 var _rig: Control
 var _skin: TextureRect
 var _hair: TextureRect
+var _hair_back: TextureRect
+var _legs: TextureRect
+var _shirt: TextureRect
+var _pattern: TextureRect
+var _cardigan: TextureRect
+var _wrinkles: TextureRect
+var _accessory: TextureRect
 var _eyes: TextureRect
 var _mouth: TextureRect
 var _prop: TextureRect
@@ -52,12 +63,18 @@ func _ready() -> void:
 	_rig.pivot_offset = Vector2(BASE_SIZE.x / 2.0, BASE_SIZE.y)
 	_rig.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_rig)
-	_layer("char_body.svg")
+	_hair_back = _layer("hair_long_back.svg")
+	_legs = _layer("char_legs.svg")
+	_shirt = _layer("char_shirt.svg")
+	_pattern = _layer("pattern_heart.svg")
+	_cardigan = _layer("char_cardigan.svg")
 	_skin = _layer("char_skin.svg")
-	_hair = _layer("char_hair.svg")
+	_wrinkles = _layer("wrinkles.svg")
+	_hair = _layer("hair_short.svg")
 	_layer("blush.svg")
 	_eyes = _layer("eyes_open.svg")
 	_mouth = _layer("mouth_smile.svg")
+	_accessory = _layer("acc_glasses.svg")
 	_prop = TextureRect.new()
 	_prop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_prop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -90,20 +107,44 @@ func _layer(file: String) -> TextureRect:
 	return tr
 
 
+## Görünüş: ten/saç rengi, saç modeli, tişört, desen, aksesuar (gardırop).
 func setup(appearance: Dictionary) -> void:
 	skin_color = Color(str(appearance.get("skin_color", "#f6d5b8")))
 	hair_color = Color(str(appearance.get("hair_color", "#4a3123")))
+	hair_style = str(appearance.get("hair_style", "short"))
+	var shirt_id: String = str(appearance.get("shirt", "shirt_coral"))
+	shirt_color = Color(str(ItemDB.get_def(shirt_id).get("color", "#ff8a65")))
+	pattern_path = str(ItemDB.get_def(str(appearance.get("pattern", ""))).get("overlay", ""))
+	accessory_path = str(ItemDB.get_def(str(appearance.get("accessory", ""))).get("overlay", ""))
 	apply_colors()
 
 
+## Yaşa göre görünüş de değişir: bebekte tulum ve perçem, yaşlılıkta hırka, kırışıklık, beyaz saç.
 func apply_colors() -> void:
 	if _skin == null:
 		return
+	var baby: bool = stage == "infancy"
+	var elder: bool = stage == "elder"
 	_skin.modulate = skin_color
 	var hair: Color = hair_color
-	if stage == "elder":
+	if elder:
 		hair = hair_color.lerp(Color("d9d4cf"), 0.75)
+	var style: String = "baby" if baby else hair_style
+	_hair.texture = UiStyle.tex(PART_DIR + "hair_%s.svg" % style)
 	_hair.modulate = hair
+	_hair_back.visible = style == "long"
+	_hair_back.modulate = hair
+	_legs.visible = not baby
+	_shirt.texture = UiStyle.tex(PART_DIR + ("char_onesie.svg" if baby else "char_shirt.svg"))
+	_shirt.modulate = shirt_color
+	_pattern.visible = pattern_path != "" and not baby
+	if _pattern.visible:
+		_pattern.texture = UiStyle.tex(pattern_path)
+	_cardigan.visible = elder
+	_wrinkles.visible = elder
+	_accessory.visible = accessory_path != ""
+	if _accessory.visible:
+		_accessory.texture = UiStyle.tex(accessory_path)
 
 
 func stage_scale() -> float:

@@ -65,6 +65,27 @@ func _run() -> void:
 			await _wait(0.15)
 	home.call("_on_character_tapped")
 	home.call("_on_item_hover", "item_soap")
+	print("smoke: ekonomi")
+	GameState.give_reward({"gold": 20, "silver": 500}, "test")
+	for item in ["item_cake", "decor_clock", "acc_glasses", "shirt_mint", "pattern_star"]:
+		print("smoke:   al ", item, " -> ", GameState.buy(item))
+	print("smoke:   giy -> ", GameState.wear("acc_glasses"), " ", GameState.wear("shirt_mint"))
+	print("smoke:   dekor -> ", Inventory.place_decor(GameState.character, "decor_clock", "living"))
+	home.call("set_room", "kitchen", false)
+	await _wait(0.3)
+	print("smoke:   yemek -> ", home.call("offer_food", "item_apple"))
+	for p2 in ["phone", "wardrobe", "inventory", "wallet", "calendar", "shop_market", "shop_furniture", "shop_clothes"]:
+		home.call("open_panel", p2)
+		print("smoke: pencere ", p2)
+		await _wait(0.35)
+		home.call("close_overlay")
+		await _wait(0.15)
+	for wk in ["rain", "snow", "storm", "sunny"]:
+		GameState.debug_weather_override = wk
+		GameState.refresh_world()
+		home.call("set_room", "garden", false)
+		await _wait(0.3)
+	GameState.debug_weather_override = ""
 	for mode in VIEW_MODES:
 		PSettings.set_view_mode_setting(mode)
 		home.call("set_room", "living", false)

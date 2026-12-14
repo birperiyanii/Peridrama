@@ -8,9 +8,13 @@ const DESIGN := Vector2(720, 1280)
 const FEET := Vector2(360, 1012)
 
 var appearance: Dictionary = {}
+var decor: Dictionary = {}          # yuva → eşya (bu oda)
+var weather: String = "sunny"
 var character: CartoonCharacter
 var sky: SkyView
 var _bg: TextureRect
+var _decor_layer: Control
+var _outdoor_fx: WeatherFx
 var _night: ColorRect
 var _present: bool = true
 var _s: float = 1.0
@@ -33,6 +37,10 @@ func _ready() -> void:
 	_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_bg)
+	_decor_layer = Control.new()
+	_decor_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_decor_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_decor_layer)
 	_night = ColorRect.new()
 	_night.color = Color(0.04, 0.06, 0.2, 0.0)
 	_night.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -44,6 +52,10 @@ func _ready() -> void:
 	add_child(character)
 	if not appearance.is_empty():
 		character.setup(appearance)
+	_outdoor_fx = WeatherFx.new()
+	_outdoor_fx.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(_outdoor_fx)
+	set_weather(weather)
 	resized.connect(relayout)
 	_apply_room()
 	relayout.call_deferred()
@@ -57,6 +69,58 @@ func set_room(p_room: String) -> void:
 
 func _apply_room() -> void:
 	_bg.texture = UiStyle.tex(str(RoomActivity.room(room_id).get("bg", "")))
+	_build_decor()
+
+
+func set_weather(kind: String) -> void:
+	weather = kind
+	if sky != null:
+		sky.weather = kind
+	if _outdoor_fx != null:
+		_outdoor_fx.kind = kind if room_id == "garden" else "sunny"
+
+
+## Odaya yerleştirilmiş dekor eşyaları (oyuncunun satın aldıkları).
+func set_decor(p_decor: Dictionary) -> void:
+	if p_decor.hash() == decor.hash():
+		return
+	decor = p_decor.duplicate()
+	_build_decor()
+
+
+func _build_decor() -> void:
+	if _decor_layer == null:
+		return
+	for ch in _decor_layer.get_children():
+		ch.queue_free()
+	var slots: Dictionary = RoomActivity.room(room_id).get("decor_slots", {})
+	for slot in decor.keys():
+		if not slots.has(slot):
+			continue
+		var tr := TextureRect.new()
+		tr.texture = UiStyle.tex(ItemDB.icon_of(str(decor[slot])))
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tr.set_meta("slot", str(slot))
+		tr.set_meta("pos", slots[slot])
+		_decor_layer.add_child(tr)
+	_layout_decor()
+
+
+func _layout_decor() -> void:
+	if _decor_layer == null:
+		return
+	var origin := Vector2((size.x - DESIGN.x * _s) / 2.0, (size.y - DESIGN.y * _s) / 2.0)
+	for tr in _decor_layer.get_children():
+		var p: Array = tr.get_meta("pos")
+		var d: float = 140.0 * _s
+		var anchor: Vector2 = origin + Vector2(float(p[0]), float(p[1])) * _s
+		tr.size = Vector2(d, d)
+		if str(tr.get_meta("slot")) == "wall":
+			tr.position = anchor - Vector2(d, d) / 2.0
+		else:
+			tr.position = anchor - Vector2(d / 2.0, d)
 
 
 func set_stage(p_stage: String) -> void:
@@ -85,6 +149,7 @@ func relayout() -> void:
 	_home_pos = feet - character.pivot_offset
 	if _present:
 		character.position = _home_pos
+	_layout_decor()
 
 
 func set_character_present(present: bool, animate: bool = true) -> void:

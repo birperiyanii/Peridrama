@@ -8,6 +8,7 @@ signal item_tapped(item: String, activity: String, mode: String)
 var item: String = ""
 var activity: String = ""
 var mode: String = "tap"
+var _badge: Label
 
 
 func _init(p_item: String = "", p_activity: String = "", p_mode: String = "tap", p_size: int = 108) -> void:
@@ -28,6 +29,20 @@ func _init(p_item: String = "", p_activity: String = "", p_mode: String = "tap",
 		sb.content_margin_top = p_size * 0.15 + (4.0 if side == "pressed" else 0.0)
 		sb.content_margin_bottom = p_size * 0.15
 	pressed.connect(func() -> void: item_tapped.emit(item, activity, mode))
+
+
+## Sağ üst köşede adet rozeti (ör. buzdolabındaki yiyecek sayısı). -1 gizler.
+func set_badge(n: int) -> void:
+	if _badge == null:
+		_badge = UiStyle.label("", 22, UiStyle.WHITE)
+		_badge.add_theme_color_override("font_outline_color", UiStyle.INK)
+		_badge.add_theme_constant_override("outline_size", 8)
+		_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_badge.size = Vector2(44, 34)
+		_badge.position = Vector2(custom_minimum_size.x - 40, -6)
+		add_child(_badge)
+	_badge.visible = n >= 0
+	_badge.text = str(n)
 
 
 func _get_drag_data(_at_position: Vector2) -> Variant:

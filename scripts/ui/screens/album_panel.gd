@@ -4,6 +4,10 @@ extends OverlayPanel
 
 const LIFE_EVENTS: Dictionary = {
 	"adopted": ["Yeni evine geldi", "res://assets/ui/mode_dream_child.svg"],
+	"stage_childhood": ["Çocukluğa adım attı", "res://assets/items/item_blocks.svg"],
+	"stage_teen": ["Gençliğe adım attı", "res://assets/items/item_gamepad.svg"],
+	"stage_adult": ["Yetişkin oldu", "res://assets/ui/mode_classic.svg"],
+	"stage_elder": ["Yaşlılığa adım attı", "res://assets/items/decor_teddy.svg"],
 }
 const TYPE_TEXT: Dictionary = {
 	"player_accepted": "Önerini kabul etti",

@@ -8,9 +8,11 @@ extends RefCounted
 ## İlişkiler: other_id -> Relationship sözlüğü. Oyuncuyla bağ da bir ilişkidir (PLAYER_ID).
 ##
 ## Sürüm geçmişi: v1 = tek "player_bond" sözlüğü; v2 = "relationships" koleksiyonu;
-## v3 = mod seçenekleri ve yaşlanmayı durdurma alanları (eksikse varsayılanla dolar).
+## v3 = mod seçenekleri ve yaşlanmayı durdurma alanları (eksikse varsayılanla dolar);
+## v4 = oyuncu cüzdanı, envanter, gardırop, dekor, günlük hediye, yaşam evresi takibi
+##      (eski kayıtlar başlangıç cüzdanı ve eşyalarıyla tamamlanır).
 
-const DATA_VERSION := 3
+const DATA_VERSION := 4
 const PLAYER_ID := "player:local"
 
 const PERSONALITY_AXES: Array[String] = [
@@ -49,6 +51,16 @@ var activity_remaining: float = 0.0
 var activity_total: float = 0.0
 var last_activity: String = ""
 var last_saved_unix: float = 0.0
+var age_cache: float = 0.0            # son hesaplanan yaş (uygunluk kontrolleri için)
+
+# --- ekonomi ve eşyalar ---
+var player_wallet: Dictionary = {}    # OYUNCUNUN parası: silver/gold/diamond
+var money: int = 0                    # karakterin kendi birikimi (iş/harçlık; ayrı ekonomi)
+var inventory: Dictionary = {}        # eşya → adet
+var wardrobe: Array = []              # sahip olunan kıyafet/aksesuarlar
+var decor: Dictionary = {}            # oda → {yuva: eşya}
+var last_gift_day: String = ""
+var last_stage: String = ""
 
 
 static func create_new(
@@ -80,6 +92,10 @@ static func create_new(
 		{"trust": 0.3, "affection": 0.3, "attachment": 0.1})
 	c.last_saved_unix = now_unix
 	c.last_journal_unix = now_unix
+	c.apply_economy_defaults()
+	for key in ["hair_style", "shirt", "pattern", "accessory"]:
+		if not c.appearance.has(key):
+			c.appearance[key] = {"hair_style": "short", "shirt": "shirt_coral", "pattern": "", "accessory": ""}[key]
 	c.last_day_key = LifeClock.local_date_key(now_unix)
 	return c
 
@@ -91,7 +107,21 @@ func age_clock(now_unix: float) -> float:
 
 
 func age_years(now_unix: float) -> float:
-	return LifeClock.age_years(birth_unix, age_clock(now_unix), life_total_days)
+	age_cache = LifeClock.age_years(birth_unix, age_clock(now_unix), life_total_days)
+	return age_cache
+
+
+## Başlangıç cüzdanı, eşyalar ve gardırop (yeni karakter ya da eski kayıt geçişi).
+func apply_economy_defaults() -> void:
+	var econ: Dictionary = PConfig.load_json("res://data/configurations/economy.json")
+	if player_wallet.is_empty():
+		player_wallet = econ.get("start_wallet", {"silver": 0, "gold": 0, "diamond": 0}).duplicate()
+		var items: Dictionary = econ.get("start_items", {})
+		for item_id in items.keys():
+			inventory[item_id] = int(inventory.get(item_id, 0)) + int(items[item_id])
+	for item_id in econ.get("start_wardrobe", []):
+		if not wardrobe.has(item_id):
+			wardrobe.append(item_id)
 
 
 ## Modun başlangıç koşullarını uygular. Bütün modlar aynı karakter verisini kullanır;
@@ -113,6 +143,7 @@ func setup_mode(p_mode: String, options: Dictionary, now_unix: float) -> void:
 	elif mode == "timeless":
 		start_age = clampf(float(options.get("start_age", 0.0)), 0.0, 79.0)
 	start_at_age(start_age, now_unix)
+	last_stage = stage(now_unix)
 
 
 ## Doğum zamanını, karakter şu anda verilen yaşta olacak şekilde ayarlar.
@@ -192,6 +223,13 @@ func to_dict() -> Dictionary:
 		"personality": personality,
 		"habits": habits,
 		"relationships": relationships,
+		"player_wallet": player_wallet,
+		"money": money,
+		"inventory": inventory,
+		"wardrobe": wardrobe,
+		"decor": decor,
+		"last_gift_day": last_gift_day,
+		"last_stage": last_stage,
 		"memories": memories,
 		"journal": journal,
 		"next_memory_id": next_memory_id,
@@ -254,4 +292,22 @@ static func from_dict(d: Dictionary) -> CharacterData:
 	c.activity_total = float(d.get("activity_total", 0.0))
 	c.last_activity = str(d.get("last_activity", ""))
 	c.last_saved_unix = float(d.get("last_saved_unix", 0.0))
+	var w: Variant = d.get("player_wallet", {})
+	c.player_wallet = w if w is Dictionary else {}
+	c.money = int(d.get("money", 0))
+	var inv: Variant = d.get("inventory", {})
+	c.inventory = inv if inv is Dictionary else {}
+	for item_id in c.inventory.keys():
+		c.inventory[item_id] = int(c.inventory[item_id])
+	var wr: Variant = d.get("wardrobe", [])
+	c.wardrobe = wr if wr is Array else []
+	var dc: Variant = d.get("decor", {})
+	c.decor = dc if dc is Dictionary else {}
+	c.last_gift_day = str(d.get("last_gift_day", ""))
+	c.last_stage = str(d.get("last_stage", ""))
+	c.apply_economy_defaults()
+	for key in ["hair_style", "shirt", "pattern", "accessory"]:
+		if not c.appearance.has(key):
+			c.appearance[key] = {"hair_style": "short", "shirt": "shirt_coral", "pattern": "", "accessory": ""}[key]
+	c.age_years(c.last_saved_unix if c.last_saved_unix > 0.0 else c.birth_unix)
 	return c

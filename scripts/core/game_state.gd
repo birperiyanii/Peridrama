@@ -8,6 +8,9 @@ signal memory_added(memory: Dictionary)
 signal journal_added(entry: Dictionary)
 signal desire_created(desire: Dictionary)
 signal game_saved(slot: int)
+signal wallet_changed
+signal reward_given(amounts: Dictionary, reason: String)
+signal stage_changed(stage: String)
 
 var character: CharacterData = null
 var sim: SimEngine = null
@@ -17,8 +20,13 @@ var offline_summary: Dictionary = {}
 var time_scale: float = 1.0
 ## Yalnızca ekran görüntüsü testleri için: >= 0 ise ekranda gösterilen saat budur.
 var debug_hour_override: float = -1.0
+## Yalnızca ekran görüntüsü testleri için: boş değilse hava durumu bu olur (ör. "rain").
+var debug_weather_override: String = ""
 
 var _autosave_timer: float = 0.0
+var _world_timer: float = 0.0
+var _last_touch_reward: float = -INF
+var weather: Dictionary = {}
 
 
 ## Yeni yaşam. mode: modes.json'daki kimlik; options: life_days, origin, start_age.
@@ -36,8 +44,13 @@ func new_game(
 	var now: float = Time.get_unix_time_from_system()
 	character = CharacterData.create_new(p_name, appearance, tendencies, now, int(now) ^ hash(p_name))
 	character.setup_mode(mode, options, now)
+	var shirt: String = str(character.appearance.get("shirt", ""))
+	if shirt != "" and not character.wardrobe.has(shirt):
+		character.wardrobe.append(shirt)
 	_start(p_slot)
 	offline_summary = {}
+	sim.write_first_entry(now)
+	Rewards.daily_gift(character, now)
 	return save_now()
 
 
@@ -50,6 +63,9 @@ func continue_game(p_slot: int) -> bool:
 	var now: float = Time.get_unix_time_from_system()
 	var elapsed: float = maxf(0.0, now - character.last_saved_unix)
 	offline_summary = sim.catch_up(elapsed, now)
+	var gift: Dictionary = Rewards.daily_gift(character, now)
+	if not gift.is_empty():
+		offline_summary["gift"] = gift
 	save_now()
 	return true
 
@@ -65,6 +81,7 @@ func _start(p_slot: int) -> void:
 	sim.desire_created.connect(func(d: Dictionary) -> void: desire_created.emit(d))
 	running = true
 	_autosave_timer = 0.0
+	_update_world(true)
 
 
 func now() -> float:
@@ -81,13 +98,114 @@ func display_hour() -> float:
 func suggest(activity_id: String) -> String:
 	if sim == null:
 		return ""
-	return sim.suggest(activity_id, now())
+	var result: String = sim.suggest(activity_id, now())
+	if result == "accepted":
+		give_reward(Rewards.amounts("accepted"), "accepted")
+	return result
+
+
+## Oyuncunun verdiği yiyecek: kabul edilirse envanterden 1 tane düşer, ek etkileri uygulanır.
+func offer_food(item_id: String) -> String:
+	if sim == null or character == null:
+		return ""
+	if Inventory.count(character, item_id) <= 0:
+		return "empty"
+	var activity: String = str(ItemDB.get_def(item_id).get("activity", "eat_snack"))
+	var result: String = suggest(activity)
+	if result == "accepted":
+		Inventory.take(character, item_id)
+		NeedsSystem.apply_effects(character, ItemDB.get_def(item_id).get("bonus", {}))
+		wallet_changed.emit()
+	return result
 
 
 func touch() -> String:
 	if sim == null:
 		return ""
-	return sim.touch(now())
+	var r: String = sim.touch(now())
+	var cool: float = float(Rewards.cfg().get("touch", {}).get("cooldown_sec", 45))
+	if r == "happy" and now() - _last_touch_reward > cool:
+		_last_touch_reward = now()
+		give_reward(Rewards.amounts("touch"), "touch")
+	return r
+
+
+func give_reward(amounts: Dictionary, reason: String) -> void:
+	if character == null or amounts.is_empty():
+		return
+	Wallet.add(character, amounts)
+	reward_given.emit(amounts, reason)
+	wallet_changed.emit()
+
+
+func buy(item_id: String) -> String:
+	if character == null:
+		return "unknown"
+	var r: String = Shop.buy(character, item_id)
+	if r == "ok":
+		wallet_changed.emit()
+		save_now()
+	return r
+
+
+## Gardırop: karakter kıyafeti kabul edebilir ya da (özellikle bağımsız bir genç) reddedebilir.
+func wear(item_id: String) -> String:
+	if character == null:
+		return ""
+	var def: Dictionary = ItemDB.get_def(item_id)
+	var slot: String = str(def.get("slot", ""))
+	if slot == "" or not character.wardrobe.has(item_id):
+		return "not_owned"
+	var key: String = {"shirt": "shirt", "pattern": "pattern", "accessory": "accessory"}[slot]
+	var current: String = str(character.appearance.get(key, ""))
+	if current == item_id:
+		item_id = "" if slot != "shirt" else item_id
+	var stage: String = character.stage(now())
+	var independence: float = float(character.personality.get("independence", 0.0))
+	if stage == "teen" and independence > 0.3 and randf() < 0.3:
+		return "refused"
+	character.appearance[key] = item_id
+	save_now()
+	return "accepted"
+
+
+func set_hair_style(style: String) -> void:
+	if character != null:
+		character.appearance["hair_style"] = style
+		save_now()
+
+
+func exchange(from: String) -> bool:
+	if character == null:
+		return false
+	var ok: bool = Wallet.exchange(character, from)
+	if ok:
+		wallet_changed.emit()
+		save_now()
+	return ok
+
+
+func _update_world(_force: bool = false) -> void:
+	weather = Weather.at(now())
+	if debug_weather_override != "":
+		weather["kind"] = debug_weather_override
+		weather["label"] = str(PConfig.load_json(Weather.PATH).get("labels", {}).get(debug_weather_override, ""))
+	UtilityAI.weather = str(weather.get("kind", "sunny"))
+	if character == null:
+		return
+	var st: String = character.stage(now())
+	if character.last_stage == "":
+		character.last_stage = st
+	elif st != character.last_stage:
+		character.last_stage = st
+		sim.mark_stage_change(st, now())
+		give_reward(Rewards.amounts("new_stage"), "stage")
+		stage_changed.emit(st)
+		save_now()
+
+
+func refresh_world() -> void:
+	_update_world()
 
 
 func set_time_scale(value: float) -> void:
@@ -135,6 +253,10 @@ func _process(delta: float) -> void:
 	if not running or sim == null:
 		return
 	sim.tick(delta, now())
+	_world_timer += delta
+	if _world_timer >= 5.0:
+		_world_timer = 0.0
+		_update_world()
 	_autosave_timer += delta
 	if _autosave_timer >= float(PConfig.simulation()["autosave_interval_sec"]):
 		_autosave_timer = 0.0

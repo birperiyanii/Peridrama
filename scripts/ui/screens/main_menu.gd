@@ -17,7 +17,9 @@ var _slot: int = 1
 var _mode: String = "classic"
 var _page_root: Control
 var _preview: CartoonCharacter
-var _look: Dictionary = {"skin_color": "#f6d5b8", "hair_color": "#4a3123"}
+var _look: Dictionary = {"skin_color": "#f6d5b8", "hair_color": "#4a3123", "hair_style": "short", "shirt": "shirt_coral", "pattern": "", "accessory": ""}
+const START_SHIRTS := ["shirt_coral", "shirt_mint", "shirt_lavender", "shirt_sun"]
+const HAIR_STYLES := [["short", "Kısa"], ["long", "Uzun"], ["curly", "Kıvırcık"], ["bun", "Topuz"]]
 var _name_edit: LineEdit
 var _sliders: Dictionary = {}
 var _life_days: int = 30
@@ -315,10 +317,19 @@ func show_create() -> void:
 	_name_edit.custom_minimum_size = Vector2(0, 86)
 	form.add_child(_name_edit)
 
+	form.add_child(_section_title("Saç modeli"))
+	form.add_child(_chips(HAIR_STYLES, str(_look["hair_style"]), func(v: String) -> void:
+		_look["hair_style"] = v
+		_refresh_preview()))
 	form.add_child(_section_title("Saç rengi"))
 	form.add_child(_swatches(HAIR, "hair_color"))
 	form.add_child(_section_title("Ten rengi"))
 	form.add_child(_swatches(SKIN, "skin_color"))
+	form.add_child(_section_title("Tişört"))
+	var shirt_hex: Array = []
+	for sid in START_SHIRTS:
+		shirt_hex.append(str(ItemDB.get_def(sid).get("color", "#ffffff")))
+	form.add_child(_swatches(shirt_hex, "shirt_hex"))
 
 	form.add_child(_section_title("Başlangıç mizacı"))
 	for tr in TRAITS:
@@ -409,11 +420,18 @@ func _swatches(colors: Array, key: String) -> Control:
 		var value: String = str(hex)
 		b.pressed.connect(func() -> void:
 			_look[key] = value
+			if key == "shirt_hex":
+				for sid in START_SHIRTS:
+					if str(ItemDB.get_def(sid).get("color", "")) == value:
+						_look["shirt"] = sid
 			for other in buttons:
 				_style_swatch(other, str(other.get_meta("hex")), str(other.get_meta("hex")) == value)
 			_refresh_preview())
 		b.set_meta("hex", value)
-		_style_swatch(b, value, value == str(_look.get(key, "")))
+		var cur: String = str(_look.get(key, ""))
+		if key == "shirt_hex":
+			cur = str(ItemDB.get_def(str(_look.get("shirt", ""))).get("color", ""))
+		_style_swatch(b, value, value == cur)
 	return row
 
 
@@ -504,7 +522,9 @@ func _on_start() -> void:
 		_info.text = "Önce bir ad yaz."
 		UiStyle.pop(_name_edit, 0.06)
 		return
-	if GameState.new_game(_slot, name_text, _look.duplicate(), tendencies, _mode, options):
+	var look: Dictionary = _look.duplicate()
+	look.erase("shirt_hex")
+	if GameState.new_game(_slot, name_text, look, tendencies, _mode, options):
 		get_tree().change_scene_to_file(HOME)
 	else:
 		_info.text = "Yeni yaşam başlatılamadı (yuva dolu ya da kayıt yazılamadı)."

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "start_wallet": {
+    "silver": 300,
+    "gold": 3,
+    "diamond": 0
+  },
+  "start_items": {
+    "item_apple": 3,
+    "item_cookie": 2,
+    "item_sandwich": 2,
+    "item_bottle": 3,
+    "item_milk": 2,
+    "item_soup": 1
+  },
+  "start_wardrobe": [
+    "shirt_coral"
+  ],
+  "exchange": {
+    "silver_per_gold": 100,
+    "gold_per_diamond": 100
+  },
+  "rewards": {
+    "accepted": {
+      "silver": 4
+    },
+    "touch": {
+      "silver": 1,
+      "cooldown_sec": 45
+    },
+    "daily_gift": {
+      "silver": 50,
+      "gold": 1
+    },
+    "new_stage": {
+      "gold": 5,
+      "diamond": 1
+    }
+  },
+  "shops": [
+    {
+      "id": "market",
+      "title": "Market",
+      "icon": "res://assets/ui/app_market.svg",
+      "color": "#9fe3c4"
+    },
+    {
+      "id": "furniture",
+      "title": "Mobilyacı",
+      "icon": "res://assets/ui/app_furniture.svg",
+      "color": "#ffd166"
+    },
+    {
+      "id": "clothes",
+      "title": "Giyim",
+      "icon": "res://assets/ui/app_clothes.svg",
+      "color": "#c4a7ff"
+    }
+  ]
+}

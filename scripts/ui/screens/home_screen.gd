@@ -30,6 +30,11 @@ var _overlay: OverlayPanel = null
 var _char_present: bool = true
 var _thought_timer: float = 4.0
 var _soap_rubs: int = 0
+var _wallet_labels: Dictionary = {}
+var _weather_icon: TextureRect
+var _weather_label: Label
+var _toast: Label
+var _actions_age: String = ""
 
 
 func _ready() -> void:
@@ -40,11 +45,16 @@ func _ready() -> void:
 	_build()
 	GameState.desire_created.connect(_on_desire_created)
 	GameState.journal_added.connect(_on_journal_added)
+	GameState.wallet_changed.connect(_refresh_wallet)
+	GameState.reward_given.connect(_on_reward)
+	GameState.stage_changed.connect(_on_stage_changed)
 	var r: String = RoomActivity.room_for(GameState.character.current_activity)
 	set_room(r if r != "" else "living", false)
 	if not GameState.offline_summary.is_empty():
 		var away := AwayPanel.new()
 		away.summary = GameState.offline_summary
+		if GameState.offline_summary.has("gift"):
+			_show_toast.call_deferred("Günlük hediye: " + Wallet.price_text(GameState.offline_summary["gift"]))
 		GameState.offline_summary = {}
 		_open_overlay.call_deferred(away)
 
@@ -76,17 +86,13 @@ func _build() -> void:
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	top_col.add_child(bar)
 	bar.add_child(_name_pill())
+	bar.add_child(_weather_chip())
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bar.add_child(spacer)
-	var journal_btn := UiStyle.round_button(UiStyle.tex("res://assets/ui/btn_journal.svg"), 84)
-	journal_btn.pressed.connect(func() -> void: _open_overlay(JournalPanel.new()))
-	bar.add_child(journal_btn)
-	var album_btn := UiStyle.round_button(UiStyle.tex("res://assets/ui/btn_album.svg"), 84)
-	album_btn.pressed.connect(func() -> void: _open_overlay(AlbumPanel.new()))
-	bar.add_child(album_btn)
-	var settings_btn := UiStyle.round_button(UiStyle.tex("res://assets/ui/btn_menu.svg"), 84)
+	bar.add_child(_wallet_pill())
+	var settings_btn := UiStyle.round_button(UiStyle.tex("res://assets/ui/btn_menu.svg"), 76)
 	settings_btn.pressed.connect(_open_settings)
 	bar.add_child(settings_btn)
 	var meters := HBoxContainer.new()
@@ -98,6 +104,37 @@ func _build() -> void:
 		var m := NeedMeter.new(str(need_id), 90.0)
 		meters.add_child(m)
 		_meters[need_id] = m
+
+	# --- hızlı erişim (sağ kenar): telefon, gardırop, envanter, günlük, albüm
+	var quick := VBoxContainer.new()
+	quick.add_theme_constant_override("separation", 12)
+	quick.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	quick.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	quick.offset_top = 262
+	quick.offset_right = -12
+	add_child(quick)
+	for q in [
+		["phone", "res://assets/ui/btn_phone.svg"],
+		["wardrobe", "res://assets/ui/btn_wardrobe.svg"],
+		["inventory", "res://assets/ui/btn_inventory.svg"],
+		["journal", "res://assets/ui/btn_journal.svg"],
+		["album", "res://assets/ui/btn_album.svg"],
+	]:
+		var kind: String = str(q[0])
+		var qb := UiStyle.round_button(UiStyle.tex(str(q[1])), 78)
+		qb.pressed.connect(func() -> void: open_panel(kind))
+		quick.add_child(qb)
+
+	# --- ödül bildirimi
+	_toast = UiStyle.label("", 28, UiStyle.WHITE)
+	_toast.add_theme_color_override("font_outline_color", UiStyle.INK)
+	_toast.add_theme_constant_override("outline_size", 10)
+	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_toast.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	_toast.offset_top = 222
+	_toast.offset_bottom = 262
+	_toast.modulate.a = 0.0
+	add_child(_toast)
 
 	# --- balonlar (karakterin yanına yerleştirilir)
 	_thought = SpeechBubble.new("thought")
@@ -163,6 +200,93 @@ func _name_pill() -> Control:
 	_stage_label = UiStyle.label("", 19, UiStyle.MUTED)
 	col.add_child(_stage_label)
 	return p
+
+
+func _weather_chip() -> Control:
+	var p := PanelContainer.new()
+	var sb := UiStyle.box(UiStyle.WHITE, 36, 5, 5)
+	sb.content_margin_left = 10
+	sb.content_margin_right = 14
+	sb.content_margin_top = 4
+	sb.content_margin_bottom = 4
+	p.add_theme_stylebox_override("panel", sb)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	p.add_child(row)
+	_weather_icon = TextureRect.new()
+	_weather_icon.custom_minimum_size = Vector2(46, 46)
+	_weather_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_weather_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	row.add_child(_weather_icon)
+	_weather_label = UiStyle.label("", 20)
+	_weather_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	row.add_child(_weather_label)
+	p.gui_input.connect(func(e: InputEvent) -> void:
+		if e is InputEventMouseButton and e.pressed:
+			open_panel("calendar"))
+	return p
+
+
+func _wallet_pill() -> Control:
+	var p := PanelContainer.new()
+	var sb := UiStyle.box(UiStyle.WHITE, 36, 5, 5)
+	sb.content_margin_left = 10
+	sb.content_margin_right = 14
+	sb.content_margin_top = 6
+	sb.content_margin_bottom = 6
+	p.add_theme_stylebox_override("panel", sb)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 4)
+	p.add_child(row)
+	for cur in Wallet.CURRENCIES:
+		var ic := TextureRect.new()
+		ic.texture = UiStyle.tex(str(Wallet.ICONS[cur]))
+		ic.custom_minimum_size = Vector2(32, 32)
+		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		row.add_child(ic)
+		var l := UiStyle.label("0", 20)
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		l.custom_minimum_size = Vector2(0, 0)
+		row.add_child(l)
+		_wallet_labels[cur] = l
+	p.gui_input.connect(func(e: InputEvent) -> void:
+		if e is InputEventMouseButton and e.pressed:
+			open_panel("wallet"))
+	_refresh_wallet.call_deferred()
+	return p
+
+
+func _refresh_wallet() -> void:
+	var c: CharacterData = GameState.character
+	if c == null:
+		return
+	for cur in _wallet_labels.keys():
+		(_wallet_labels[cur] as Label).text = str(Wallet.balance(c, cur))
+
+
+func _show_toast(text: String) -> void:
+	_toast.text = text
+	_toast.modulate.a = 1.0
+	_toast.position.y = 0.0
+	var tw := create_tween()
+	tw.tween_interval(1.6)
+	tw.tween_property(_toast, "modulate:a", 0.0, 0.5)
+
+
+func _on_reward(amounts: Dictionary, reason: String) -> void:
+	if reason == "stage":
+		return
+	_show_toast("+" + Wallet.price_text(amounts))
+
+
+func _on_stage_changed(stage: String) -> void:
+	_show_toast("Yeni yaşam evresi: %s!  +%s" % [LifeClock.stage_label(stage), Wallet.price_text(Rewards.amounts("new_stage"))])
+	var ch := _character()
+	if ch != null:
+		ch.spawn_fx("res://assets/ui/fx_heart.svg", 8, 180.0)
+		ch.react("happy", 2.0)
+	_rebuild_actions()
 
 
 func _activity_pill() -> Control:
@@ -301,8 +425,26 @@ func _rebuild_view() -> void:
 func _rebuild_actions() -> void:
 	for child in _actions_row.get_children():
 		child.queue_free()
-	for a in RoomActivity.room(_room).get("actions", []):
-		var b := ItemButton.new(str(a["item"]), str(a["activity"]), str(a.get("mode", "tap")), 112)
+	var c: CharacterData = GameState.character
+	_actions_age = c.stage(GameState.now())
+	var room: Dictionary = RoomActivity.room(_room)
+	if bool(room.get("food_from_inventory", false)):
+		var foods: Array = Inventory.foods_for(c)
+		for i in mini(foods.size(), 4):
+			var id: String = str(foods[i])
+			var fb := ItemButton.new(id, str(ItemDB.get_def(id).get("activity", "eat_snack")), "drag", 108)
+			fb.set_badge(Inventory.count(c, id))
+			fb.item_tapped.connect(_on_item_tapped)
+			_actions_row.add_child(fb)
+		var shop_b := UiStyle.round_button(UiStyle.tex("res://assets/ui/app_market.svg"), 96, Color("eafaf1"))
+		shop_b.pressed.connect(func() -> void: open_panel("shop_market"))
+		_actions_row.add_child(shop_b)
+		return
+	for a in room.get("actions", []):
+		var act: String = str(a["activity"])
+		if not ActivityDB.age_ok(act, c.age_cache):
+			continue
+		var b := ItemButton.new(str(a["item"]), act, str(a.get("mode", "tap")), 112)
 		b.item_tapped.connect(_on_item_tapped)
 		_actions_row.add_child(b)
 
@@ -325,7 +467,18 @@ func _process(delta: float) -> void:
 	_stage_label.text = "%s · %d yaş%s" % [LifeClock.stage_label(stage), int(c.age_years(now)),
 		" · yaşlanma durdu" if c.aging_paused else ""]
 	if _view is CartoonRoomView:
-		(_view as CartoonRoomView).set_stage(stage)
+		var cv := _view as CartoonRoomView
+		cv.set_stage(stage)
+		cv.set_weather(str(GameState.weather.get("kind", "sunny")))
+		cv.set_decor(c.decor.get(_room, {}))
+		if _overlay == null:
+			cv.character.setup(c.appearance)
+	if stage != _actions_age:
+		_rebuild_actions()
+	var w: Dictionary = GameState.weather
+	_weather_icon.texture = UiStyle.tex(Weather.icon(str(w.get("kind", "sunny"))))
+	var h: float = GameState.display_hour()
+	_weather_label.text = "%02d:%02d\n%d° %s" % [int(h), int((h - floor(h)) * 60.0), int(w.get("temp", 0)), str(w.get("season", ""))]
 	_sync_view()
 	var here: bool = _is_char_here()
 	if here != _char_present:
@@ -364,10 +517,10 @@ func _place_bubbles() -> void:
 	var head_y: float = rect.position.y + rect.size.y * 0.08
 	if _bubble.visible:
 		var x: float = rect.position.x + rect.size.x * 0.62
-		_bubble.position = Vector2(clampf(x, 12.0, size.x - _bubble.size.x - 12.0), maxf(250.0, head_y - _bubble.size.y + 10.0))
+		_bubble.position = Vector2(clampf(x, 12.0, size.x - _bubble.size.x - 104.0), maxf(250.0, head_y - _bubble.size.y + 10.0))
 	if _thought.visible:
 		var x2: float = rect.position.x + rect.size.x * 0.38 - _thought.size.x
-		_thought.position = Vector2(clampf(x2, 12.0, size.x - _thought.size.x - 12.0), maxf(250.0, head_y - _thought.size.y - 10.0))
+		_thought.position = Vector2(clampf(x2, 12.0, size.x - _thought.size.x - 104.0), maxf(250.0, head_y - _thought.size.y - 10.0))
 
 
 func _update_banner() -> void:
@@ -461,7 +614,31 @@ func _on_item_dropped(item: String, activity: String) -> void:
 	if activity == "":
 		return
 	_soap_rubs = 0
+	if ItemDB.category(item) == "food":
+		offer_food(item)
+		return
 	suggest(activity, item)
+
+
+## Mutfakta yiyecek vermek: karakter kabul ederse envanterden bir tane tükenir.
+func offer_food(item: String) -> String:
+	var c: CharacterData = GameState.character
+	if RoomActivity.is_sleeping(c.current_activity):
+		_react("sleeping")
+		_say(UiStyle.dialogue("touch_sleeping"))
+		return "sleeping"
+	var result: String = GameState.offer_food(item)
+	if result == "empty":
+		_say("Buzdolabında hiç kalmamış.", UiStyle.tex("res://assets/ui/app_market.svg"))
+		return result
+	_sync_view()
+	var ch := _character()
+	if result == "accepted" and ch != null:
+		ch.prop_override = item
+	_react(result)
+	_say(UiStyle.dialogue(result), UiStyle.item_tex(item))
+	_rebuild_actions()
+	return result
 
 
 func _on_item_hover(item: String) -> void:
@@ -503,7 +680,10 @@ func _open_overlay(panel: OverlayPanel) -> void:
 		panel.queue_free()
 		return
 	_overlay = panel
-	panel.closed.connect(func() -> void: _overlay = null)
+	panel.closed.connect(func() -> void:
+		_overlay = null
+		_rebuild_actions()
+		_refresh_wallet())
 	add_child(panel)
 
 
@@ -524,6 +704,34 @@ func open_panel(kind: String) -> void:
 			_open_overlay(AlbumPanel.new())
 		"settings":
 			_open_settings()
+		"phone":
+			var ph := PhonePanel.new()
+			ph.open_app.connect(func(app: String) -> void: _open_app.call_deferred(app))
+			_open_overlay(ph)
+		"wardrobe":
+			_open_overlay(WardrobePanel.new())
+		"inventory":
+			var inv := InventoryPanel.new(_room)
+			inv.open_shop.connect(func(sid: String) -> void: _open_app.call_deferred(sid))
+			_open_overlay(inv)
+		"wallet":
+			_open_overlay(WalletPanel.new())
+		"calendar":
+			_open_overlay(CalendarPanel.new())
+		"shop_market":
+			_open_overlay(ShopPanel.new("market"))
+		"shop_furniture":
+			_open_overlay(ShopPanel.new("furniture"))
+		"shop_clothes":
+			_open_overlay(ShopPanel.new("clothes"))
+
+
+func _open_app(app: String) -> void:
+	match app:
+		"market", "furniture", "clothes":
+			open_panel("shop_" + app)
+		_:
+			open_panel(app)
 
 
 func close_overlay() -> void:

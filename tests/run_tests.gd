@@ -20,6 +20,8 @@ func _init() -> void:
 		t_journal_variety, t_sim_runs_without_player,
 		t_relationships_coexist, t_v1_save_migration, t_view_mode_resolution,
 		t_age_inverse, t_mode_dream_child_adopted, t_mode_timeless, t_touch_reactions, t_rooms_config,
+		t_economy_wallet, t_shop_and_inventory, t_decor_placement, t_age_appropriate, t_weather,
+		t_v3_migration_economy, t_first_journal_and_stage,
 	]
 	for t in tests:
 		print("# ", t.get_method())
@@ -37,8 +39,12 @@ func _check(condition: bool, label: String) -> void:
 		printerr("  FAIL  ", label)
 
 
+## Test karakteri: genel testler için 25 yaşında bir yetişkin (yaş kısıtları etkilemesin).
 func _make(seed_value: int, tendencies: Dictionary = {}) -> CharacterData:
-	return CharacterData.create_new("Test", {}, tendencies, T0, seed_value)
+	var c := CharacterData.create_new("Test", {}, tendencies, T0, seed_value)
+	c.start_at_age(25.0, T0)
+	c.age_years(T0)
+	return c
 
 
 func _rng(seed_value: int) -> RandomNumberGenerator:
@@ -342,3 +348,114 @@ func t_rooms_config() -> void:
 	_check(rooms_ok, "her aktivitenin odası tanımlı")
 	var modes: Array = PConfig.load_json("res://data/configurations/modes.json").get("modes", [])
 	_check(modes.size() == 6, "altı mod tanımlı")
+
+
+func t_economy_wallet() -> void:
+	var c := _make(40)
+	var start: Dictionary = PConfig.load_json("res://data/configurations/economy.json")["start_wallet"]
+	_check(Wallet.balance(c, "silver") == int(start["silver"]), "başlangıç gümüşü")
+	_check(Inventory.count(c, "item_apple") > 0, "başlangıç yiyecekleri")
+	_check(c.wardrobe.has("shirt_coral"), "başlangıç tişörtü")
+	Wallet.add(c, {"silver": 250})
+	var s0: int = Wallet.balance(c, "silver")
+	var g0: int = Wallet.balance(c, "gold")
+	_check(Wallet.exchange(c, "silver"), "100 gümüş → 1 altın")
+	_check(Wallet.balance(c, "silver") == s0 - 100 and Wallet.balance(c, "gold") == g0 + 1, "dönüşüm doğru")
+	_check(not Wallet.spend(c, {"diamond": 5}), "yetmeyen bakiye harcanamaz")
+	_check(Wallet.balance(c, "diamond") == 0, "bakiye eksiye düşmez")
+	_check(c.money == 0, "karakterin kendi parası ayrı")
+
+
+func t_shop_and_inventory() -> void:
+	var c := _make(41)
+	var apples: int = Inventory.count(c, "item_apple")
+	_check(Shop.buy(c, "item_apple") == "ok", "elma alındı")
+	_check(Inventory.count(c, "item_apple") == apples + 1, "envantere eklendi")
+	_check(Shop.buy(c, "shirt_coral") == "owned", "sahip olunan kıyafet yeniden alınmaz")
+	Wallet.add(c, {"gold": 10})
+	_check(Shop.buy(c, "acc_glasses") == "ok" and c.wardrobe.has("acc_glasses"), "gözlük gardıroba eklendi")
+	c.player_wallet = {"silver": 0, "gold": 0, "diamond": 0}
+	_check(Shop.buy(c, "item_cake") == "no_money", "para yoksa alınamaz")
+	_check(Inventory.take(c, "item_apple"), "elma tüketildi")
+	_check(not Inventory.take(c, "item_cake"), "olmayan eşya tüketilemez")
+	c.age_cache = 1.5
+	_check(Inventory.foods_for(c).has("item_bottle"), "bebek biberon alabilir")
+	c.age_cache = 20.0
+	_check(not Inventory.foods_for(c).has("item_bottle"), "yetişkine biberon önerilmez")
+
+
+func t_decor_placement() -> void:
+	var c := _make(42)
+	Wallet.add(c, {"gold": 10})
+	_check(Shop.buy(c, "decor_clock") == "ok", "saat alındı")
+	_check(Inventory.place_decor(c, "decor_clock", "living") == "wall", "saat duvara asıldı")
+	_check(Inventory.decor_room(c, "decor_clock") == "living", "saatin odası kayıtlı")
+	_check(Inventory.place_decor(c, "decor_clock", "kitchen") == "", "mutfakta duvar yuvası yok")
+	_check(Inventory.decor_room(c, "decor_clock") == "", "yer bulunamayınca saat kutuda kalır")
+	_check(Inventory.place_decor(c, "decor_clock", "bedroom") == "wall", "yatak odasına taşındı")
+	Inventory.remove_decor(c, "decor_clock")
+	_check(Inventory.decor_room(c, "decor_clock") == "", "kaldırıldı")
+
+
+func t_age_appropriate() -> void:
+	var c := _make(43)
+	c.age_cache = 1.0
+	_check(not ActivityDB.is_eligible(c, "chat_phone"), "bebek telefonla konuşmaz")
+	_check(not ActivityDB.is_eligible(c, "read_book"), "bebek kitap okumaz")
+	_check(ActivityDB.is_eligible(c, "play_toys"), "bebek oyuncaklarla oynar")
+	c.age_cache = 30.0
+	_check(not ActivityDB.is_eligible(c, "play_toys"), "yetişkin oyuncak küplerle oynamaz")
+	_check(ActivityDB.is_eligible(c, "chat_phone"), "yetişkin telefonla konuşur")
+	var baby := _make(44)
+	baby.setup_mode("classic", {"life_days": 30}, T0)
+	var r := _rng(44)
+	var bad: int = 0
+	for i in 200:
+		var a: String = UtilityAI.choose(baby, r, 15.0, T0)["activity"]
+		if a == "chat_phone" or a == "play_game" or a == "read_book" or a == "watch_tv":
+			bad += 1
+	_check(bad == 0, "bebek yaşa uygun olmayan etkinlik seçmiyor (%d)" % bad)
+
+
+func t_weather() -> void:
+	var w1: Dictionary = Weather.at(T0)
+	var w2: Dictionary = Weather.at(T0 + 60.0)
+	_check(w1["kind"] == w2["kind"], "aynı saat diliminde hava aynı")
+	var kinds: Dictionary = {}
+	for i in 120:
+		kinds[Weather.at(T0 + i * 6.0 * 3600.0)["kind"]] = true
+	_check(kinds.size() >= 3, "hava değişiyor (%d tür)" % kinds.size())
+	UtilityAI.weather = "storm"
+	var c := _make(45)
+	var sc: Dictionary = UtilityAI.score_all(c, 12.0, T0)
+	UtilityAI.weather = "sunny"
+	var sc2: Dictionary = UtilityAI.score_all(c, 12.0, T0)
+	_check(float(sc["garden_play"]["total"]) < float(sc2["garden_play"]["total"]), "fırtınada bahçe oyunu daha az çekici")
+
+
+func t_v3_migration_economy() -> void:
+	var c := _make(46)
+	var old: Dictionary = c.to_dict()
+	for k in ["player_wallet", "inventory", "wardrobe", "decor", "money", "last_gift_day", "last_stage"]:
+		old.erase(k)
+	old["appearance"] = {"skin_color": "#e0aa7e"}
+	var m := CharacterData.from_dict(old)
+	_check(Wallet.balance(m, "silver") > 0, "eski kayda başlangıç cüzdanı verildi")
+	_check(m.wardrobe.has("shirt_coral"), "eski kayda gardırop verildi")
+	_check(str(m.appearance.get("hair_style", "")) == "short", "eski kayda saç modeli varsayılanı")
+	_check(str(m.appearance.get("skin_color", "")) == "#e0aa7e", "eski görünüş korundu")
+
+
+func t_first_journal_and_stage() -> void:
+	var c := _make(47)
+	c.setup_mode("dream_child", {"life_days": 30, "origin": "adopted", "start_age": 5.0}, T0)
+	var sim := SimEngine.new(c, 47)
+	sim.write_first_entry(T0)
+	_check(c.journal.size() == 1 and str(c.journal[0]["text"]).find("Yeni bir evdeyim") >= 0, "evlat edinilen çocuğun ilk günlüğü")
+	sim.mark_stage_change("teen", T0 + 100.0)
+	_check(c.journal.size() == 2, "yaşam dönümü günlüğe yazıldı")
+	var found: bool = false
+	for mm in c.memories:
+		if str(mm["activity"]) == "stage_teen":
+			found = true
+	_check(found, "yaşam dönümü anısı")

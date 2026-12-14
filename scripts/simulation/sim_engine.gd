@@ -49,7 +49,9 @@ func tick(real_dt: float, now_unix: float) -> void:
 	_day_check_timer += real_dt
 	if _day_check_timer >= 10.0:
 		_day_check_timer = 0.0
+		c.age_years(now_unix)
 		_check_day_roll(now_unix)
+		_write_journal_if_due(now_unix, "day", true)
 
 
 # ---------------------------------------------------------------- davranış
@@ -218,6 +220,7 @@ func catch_up(elapsed_sec: float, now_unix: float) -> Dictionary:
 		var dt: float = minf(step, remaining)
 		remaining -= dt
 		t += dt
+		c.age_years(t)
 		NeedsSystem.tick(c, dt, true)
 		EmotionSystem.update(c, dt)
 		DesireSystem.tick(c, rng, dt, t)
@@ -256,15 +259,46 @@ func catch_up(elapsed_sec: float, now_unix: float) -> Dictionary:
 
 # ---------------------------------------------------------------- günlük
 
-func _write_journal_if_due(now_unix: float, kind: String) -> void:
+func _write_journal_if_due(now_unix: float, kind: String, periodic: bool = false) -> void:
 	var jcfg: Dictionary = PConfig.simulation()["journal"]
-	if now_unix - c.last_journal_unix < float(jcfg["min_gap_sec"]):
+	var gap: float = float(jcfg["min_gap_sec"]) * (1.5 if periodic else 1.0)
+	if now_unix - c.last_journal_unix < gap:
 		return
 	var fresh: Array = MemorySystem.in_window(c, c.last_journal_unix, now_unix, "")
 	if fresh.size() < int(jcfg["min_new_memories"]):
 		return
 	var entry: Dictionary = JournalWriter.generate(c, rng, c.last_journal_unix, now_unix, kind)
 	_push_journal(entry, now_unix)
+
+
+## İlk günlük sayfası: doğum, evlat edinilme ya da yeni başlangıç.
+func write_first_entry(now_unix: float) -> void:
+	var kind: String = "birth"
+	if c.mode == "dream_child" and str(c.mode_options.get("origin", "")) == "adopted":
+		kind = "adopted"
+	elif c.age_years(now_unix) >= 3.0:
+		kind = "start"
+	var lines: Array = PConfig.journal().get("firsts", {}).get(kind, [])
+	if lines.is_empty():
+		return
+	var entry: Dictionary = {
+		"id": "j%d" % (c.journal.size() + 1), "t": now_unix,
+		"date": LifeClock.local_date_key(now_unix), "kind": "first",
+		"text": str(lines[rng.randi() % lines.size()]["text"]), "tpl": [],
+	}
+	_push_journal(entry, now_unix)
+
+
+## Yaşam dönümü (yeni evre): anı + günlük satırı. Ödülü GameState verir.
+func mark_stage_change(new_stage: String, now_unix: float) -> void:
+	var m: Dictionary = MemorySystem.add(c, "life_event", "stage_" + new_stage, 0.7, 0.95, now_unix)
+	memory_added.emit(m)
+	var text: String = str(PConfig.journal().get("stages", {}).get(new_stage, ""))
+	if text != "":
+		_push_journal({
+			"id": "j%d" % (c.journal.size() + 1), "t": now_unix,
+			"date": LifeClock.local_date_key(now_unix), "kind": "stage", "text": text, "tpl": [],
+		}, now_unix)
 
 
 func _check_day_roll(now_unix: float) -> void:

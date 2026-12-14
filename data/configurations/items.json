@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "items": {
+    "item_apple": {
+      "name": "Elma",
+      "category": "food",
+      "shop": "market",
+      "price": {
+        "silver": 10
+      },
+      "icon": "res://assets/items/item_apple.svg",
+      "activity": "eat_snack",
+      "bonus": {
+        "health": 1
+      },
+      "min_age": 1
+    },
+    "item_cookie": {
+      "name": "Kurabiye",
+      "category": "food",
+      "shop": "market",
+      "price": {
+        "silver": 15
+      },
+      "icon": "res://assets/items/item_cookie.svg",
+      "activity": "eat_snack",
+      "bonus": {
+        "fun": 3
+      },
+      "min_age": 1
+    },
+    "item_sandwich": {
+      "name": "Sandviç",
+      "category": "food",
+      "shop": "market",
+      "price": {
+        "silver": 25
+      },
+      "icon": "res://assets/items/item_sandwich.svg",
+      "activity": "eat_meal",
+      "bonus": {},
+      "min_age": 2
+    },
+    "item_soup": {
+      "name": "Çorba",
+      "category": "food",
+      "shop": "market",
+      "price": {
+        "silver": 30
+      },
+      "icon": "res://assets/items/item_soup.svg",
+      "activity": "eat_meal",
+      "bonus": {
+        "health": 3
+      },
+      "min_age": 1
+    },
+    "item_milk": {
+      "name": "Süt",
+      "category": "food",
+      "shop": "market",
+      "price": {
+        "silver": 15
+      },
+      "icon": "res://assets/items/item_milk.svg",
+      "activity": "eat_snack",
+      "bonus": {
+        "health": 1
+      },
+      "min_age": 0
+    },
+    "item_bottle": {
+      "name": "Biberon",
+      "category": "food",
+      "shop": "market",
+      "price": {
+        "silver": 12
+      },
+      "icon": "res://assets/items/item_bottle.svg",
+      "activity": "eat_meal",
+      "bonus": {},
+      "min_age": 0,
+      "max_age": 3
+    },
+    "item_cake": {
+      "name": "Pasta",
+      "category": "food",
+      "shop": "market",
+      "price": {
+        "gold": 1
+      },
+      "icon": "res://assets/items/item_cake.svg",
+      "activity": "eat_snack",
+      "bonus": {
+        "fun": 12
+      },
+      "min_age": 1
+    },
+    "shirt_coral": {
+      "name": "Mercan tişört",
+      "category": "clothing",
+      "shop": "clothes",
+      "price": {
+        "silver": 0
+      },
+      "icon": "res://assets/items/item_shirt.svg",
+      "slot": "shirt",
+      "color": "#ff8a65"
+    },
+    "shirt_mint": {
+      "name": "Nane tişört",
+      "category": "clothing",
+      "shop": "clothes",
+      "price": {
+        "silver": 80
+      },
+      "icon": "res://assets/items/item_shirt.svg",
+      "slot": "shirt",
+      "color": "#9fe3c4"
+    },
+    "shirt_lavender": {
+      "name": "Lavanta tişört",
+      "category": "clothing",
+      "shop": "clothes",
+      "price": {
+        "silver": 80
+      },
+      "icon": "res://assets/items/item_shirt.svg",
+      "slot": "shirt",
+      "color": "#c4a7ff"
+    },
+    "shirt_sun": {
+      "name": "Güneş tişört",
+      "category": "clothing",
+      "shop": "clothes",
+      "price": {
+        "silver": 80
+      },
+      "icon": "res://assets/items/item_shirt.svg",
+      "slot": "shirt",
+      "color": "#ffd166"
+    },
+    "shirt_sky": {
+      "name": "Gök tişört",
+      "category": "clothing",
+      "shop": "clothes",
+      "price": {
+        "silver": 120
+      },
+      "icon": "res://assets/items/item_shirt.svg",
+      "slot": "shirt",
+      "color": "#8fd3ff"
+    },
+    "shirt_rose": {
+      "name": "Gül tişört",
+      "category": "clothing",
+      "shop": "clothes",
+      "price": {
+        "silver": 120
+      },
+      "icon": "res://assets/items/item_shirt.svg",
+      "slot": "shirt",
+      "color": "#ff9aa2"
+    },
+    "shirt_cream": {
+      "name": "Krem tişört",
+      "category": "clothing",
+      "shop": "clothes",
+      "price": {
+        "silver": 150
+      },
+      "icon": "res://assets/items/item_shirt.svg",
+      "slot": "shirt",
+      "color": "#fff6ec"
+    },
+    "pattern_heart": {
+      "name": "Kalp desen",
+      "category": "clothing",
+      "shop": "clothes",
+      "price": {
+        "gold": 1
+      },
+      "icon": "res://assets/items/icon_pattern_heart.svg",
+      "slot": "pattern",
+      "overlay": "res://assets/characters/pattern_heart.svg"
+    },
+    "pattern_star": {
+      "name": "Yıldız desen",
+      "category": "clothing",
+      "shop": "clothes",
+      "price": {
+        "gold": 1
+      },
+      "icon": "res://assets/items/icon_pattern_star.svg",
+      "slot": "pattern",
+      "overlay": "res://assets/characters/pattern_star.svg"
+    },
+    "pattern_stripes": {
+      "name": "Çizgili desen",
+      "category": "clothing",
+      "shop": "clothes",
+      "price": {
+        "gold": 1
+      },
+      "icon": "res://assets/items/icon_pattern_stripes.svg",
+      "slot": "pattern",
+      "overlay": "res://assets/characters/pattern_stripes.svg"
+    },
+    "acc_glasses": {
+      "name": "Gözlük",
+      "category": "accessory",
+      "shop": "clothes",
+      "price": {
+        "gold": 2
+      },
+      "icon": "res://assets/items/icon_acc_glasses.svg",
+      "slot": "accessory",
+      "overlay": "res://assets/characters/acc_glasses.svg"
+    },
+    "acc_bow": {
+      "name": "Fiyonk",
+      "category": "accessory",
+      "shop": "clothes",
+      "price": {
+        "gold": 2
+      },
+      "icon": "res://assets/items/icon_acc_bow.svg",
+      "slot": "accessory",
+      "overlay": "res://assets/characters/acc_bow.svg"
+    },
+    "acc_cap": {
+      "name": "Şapka",
+      "category": "accessory",
+      "shop": "clothes",
+      "price": {
+        "gold": 3
+      },
+      "icon": "res://assets/items/icon_acc_cap.svg",
+      "slot": "accessory",
+      "overlay": "res://assets/characters/acc_cap.svg"
+    },
+    "acc_headphones": {
+      "name": "Kulaklık",
+      "category": "accessory",
+      "shop": "clothes",
+      "price": {
+        "gold": 3
+      },
+      "icon": "res://assets/items/icon_acc_headphones.svg",
+      "slot": "accessory",
+      "overlay": "res://assets/characters/acc_headphones.svg"
+    },
+    "acc_flower": {
+      "name": "Çiçek toka",
+      "category": "accessory",
+      "shop": "clothes",
+      "price": {
+        "gold": 2
+      },
+      "icon": "res://assets/items/icon_acc_flower.svg",
+      "slot": "accessory",
+      "overlay": "res://assets/characters/acc_flower.svg"
+    },
+    "decor_plant": {
+      "name": "Saksı bitkisi",
+      "category": "decor",
+      "shop": "furniture",
+      "price": {
+        "silver": 120
+      },
+      "icon": "res://assets/items/decor_plant.svg",
+      "place": "floor"
+    },
+    "decor_teddy": {
+      "name": "Oyuncak ayı",
+      "category": "decor",
+      "shop": "furniture",
+      "price": {
+        "gold": 2
+      },
+      "icon": "res://assets/items/decor_teddy.svg",
+      "place": "floor"
+    },
+    "decor_balloon": {
+      "name": "Balonlar",
+      "category": "decor",
+      "shop": "furniture",
+      "price": {
+        "silver": 60
+      },
+      "icon": "res://assets/items/decor_balloon.svg",
+      "place": "floor"
+    },
+    "decor_clock": {
+      "name": "Duvar saati",
+      "category": "decor",
+      "shop": "furniture",
+      "price": {
+        "silver": 200
+      },
+      "icon": "res://assets/items/decor_clock.svg",
+      "place": "wall"
+    },
+    "decor_poster": {
+      "name": "Yıldız posteri",
+      "category": "decor",
+      "shop": "furniture",
+      "price": {
+        "gold": 1
+      },
+      "icon": "res://assets/items/decor_poster.svg",
+      "place": "wall"
+    }
+  }
+}

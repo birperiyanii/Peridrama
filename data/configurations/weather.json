@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "block_hours": 6,
+  "seasons": {
+    "Kış": {
+      "kinds": {
+        "sunny": 25,
+        "cloudy": 30,
+        "snow": 30,
+        "rain": 10,
+        "storm": 5
+      },
+      "temp": [
+        -3,
+        9
+      ]
+    },
+    "İlkbahar": {
+      "kinds": {
+        "sunny": 45,
+        "cloudy": 25,
+        "rain": 25,
+        "storm": 5
+      },
+      "temp": [
+        10,
+        22
+      ]
+    },
+    "Yaz": {
+      "kinds": {
+        "sunny": 65,
+        "cloudy": 20,
+        "rain": 8,
+        "storm": 7
+      },
+      "temp": [
+        24,
+        35
+      ]
+    },
+    "Sonbahar": {
+      "kinds": {
+        "sunny": 30,
+        "cloudy": 35,
+        "rain": 30,
+        "storm": 5
+      },
+      "temp": [
+        8,
+        19
+      ]
+    }
+  },
+  "labels": {
+    "sunny": "Güneşli",
+    "cloudy": "Bulutlu",
+    "rain": "Yağmurlu",
+    "snow": "Karlı",
+    "storm": "Fırtınalı"
+  }
+}

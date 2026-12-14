@@ -2,8 +2,16 @@ class_name UtilityAI
 extends RefCounted
 ## Utility AI: karakterin hangi davranışı seçeceğini belirler.
 ## Skor bileşenleri: ihtiyaç, istek, kişilik, duygu, hafıza, alışkanlık, günün saati.
+## Hava durumu (GameState ayarlar; testlerde varsayılan "sunny").
 ## Seçim "en yüksek skor" değil, sıcaklık (temperature) kontrollü olasılıksal seçimdir;
 ## böylece karakter her zaman en verimli davranışı seçmek zorunda kalmaz.
+
+
+static var weather: String = "sunny"
+
+
+static func weather_bonus(def: Dictionary) -> float:
+	return float(def.get("weather_pref", {}).get(weather, 0.0))
 
 
 static func hour_bonus(def: Dictionary, hour: float) -> float:
@@ -54,7 +62,7 @@ static func score_all(c: CharacterData, hour: float, now_unix: float) -> Diction
 		var habit_n: float = minf(float(c.habits.get(id, 0.0)), 20.0) / 20.0
 		var habit_part: float = habit_n * (0.5 - 0.5 * spont) * float(w["habit_weight"])
 
-		var time_part: float = hour_bonus(def, hour)
+		var time_part: float = hour_bonus(def, hour) + weather_bonus(def)
 		var repeat_part: float = 0.0
 		if id == c.last_activity:
 			repeat_part = -float(w["repeat_penalty"])

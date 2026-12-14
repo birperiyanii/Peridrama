@@ -421,5 +421,31 @@
       "id": "a_l2",
       "text": "Çok uzun bir süre geçti, ama döndüğüne sevindim."
     }
-  ]
+  ],
+  "firsts": {
+    "birth": [
+      {
+        "id": "f_b1",
+        "text": "Bugün her şey yeni. Gözlerimi açtım ve etrafı merak ettim."
+      }
+    ],
+    "adopted": [
+      {
+        "id": "f_a1",
+        "text": "Yeni bir evdeyim. Her şey biraz yabancı ama merak ediyorum. Belki burası yuvam olur."
+      }
+    ],
+    "start": [
+      {
+        "id": "f_s1",
+        "text": "Bugün yeni bir sayfa açtım. Bakalım bu hayat beni nereye götürecek."
+      }
+    ]
+  },
+  "stages": {
+    "childhood": "Artık bebek değilim! Koşabiliyorum, konuşabiliyorum, her şeyi soruyorum.",
+    "teen": "Büyüyorum. Bazen kendimi kimsenin anlamadığını düşünüyorum ama bu da geçer belki.",
+    "adult": "Artık bir yetişkinim. Kendi kararlarımı vermek hem güzel hem biraz ürkütücü.",
+    "elder": "Yıllar ne çabuk geçti. Geriye bakınca yaşadıklarımın hepsine minnettarım."
+  }
 }

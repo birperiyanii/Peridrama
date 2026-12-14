@@ -9,6 +9,11 @@
       "color": "#ffd166",
       "actions": [
         {
+          "item": "item_blocks",
+          "activity": "play_toys",
+          "mode": "tap"
+        },
+        {
           "item": "item_tv",
           "activity": "watch_tv",
           "mode": "tap"
@@ -29,7 +34,21 @@
           "mode": "tap"
         }
       ],
-      "label_loc": "Oturma odasında"
+      "label_loc": "Oturma odasında",
+      "decor_slots": {
+        "wall": [
+          372,
+          330
+        ],
+        "floor_left": [
+          80,
+          950
+        ],
+        "floor_right": [
+          655,
+          955
+        ]
+      }
     },
     {
       "id": "kitchen",
@@ -37,24 +56,19 @@
       "bg": "res://assets/environments/room_kitchen.svg",
       "icon": "res://assets/ui/room_kitchen.svg",
       "color": "#9fe3c4",
-      "actions": [
-        {
-          "item": "item_sandwich",
-          "activity": "eat_meal",
-          "mode": "drag"
-        },
-        {
-          "item": "item_apple",
-          "activity": "eat_snack",
-          "mode": "drag"
-        },
-        {
-          "item": "item_cookie",
-          "activity": "eat_snack",
-          "mode": "drag"
-        }
-      ],
-      "label_loc": "Mutfakta"
+      "actions": [],
+      "label_loc": "Mutfakta",
+      "decor_slots": {
+        "floor_left": [
+          70,
+          955
+        ],
+        "floor_right": [
+          655,
+          955
+        ]
+      },
+      "food_from_inventory": true
     },
     {
       "id": "bedroom",
@@ -79,7 +93,17 @@
           "mode": "tap"
         }
       ],
-      "label_loc": "Yatak odasında"
+      "label_loc": "Yatak odasında",
+      "decor_slots": {
+        "wall": [
+          250,
+          400
+        ],
+        "floor_right": [
+          655,
+          955
+        ]
+      }
     },
     {
       "id": "bathroom",
@@ -94,7 +118,17 @@
           "mode": "drag"
         }
       ],
-      "label_loc": "Banyoda"
+      "label_loc": "Banyoda",
+      "decor_slots": {
+        "wall": [
+          380,
+          360
+        ],
+        "floor_left": [
+          70,
+          955
+        ]
+      }
     },
     {
       "id": "garden",
@@ -114,7 +148,17 @@
           "mode": "tap"
         }
       ],
-      "label_loc": "Bahçede"
+      "label_loc": "Bahçede",
+      "decor_slots": {
+        "floor_left": [
+          60,
+          965
+        ],
+        "floor_right": [
+          660,
+          965
+        ]
+      }
     }
   ]
 }

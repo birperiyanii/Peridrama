@@ -47,8 +47,20 @@ static func driver_urgency(c: CharacterData, id: String) -> float:
 	return best
 
 
-## Aktivite şu an yapılabilir mi? (örn. yorgun değilken uyumak)
+## Yaş uygun mu? (ör. bebek telefonla konuşmaz, kitap okumaz)
+static func age_ok(id: String, age: float) -> bool:
+	var d: Dictionary = get_def(id)
+	if d.has("min_age") and age < float(d["min_age"]):
+		return false
+	if d.has("max_age") and age >= float(d["max_age"]):
+		return false
+	return true
+
+
+## Aktivite şu an yapılabilir mi? (örn. yorgun değilken uyumak, yaşa uygunluk)
 static func is_eligible(c: CharacterData, id: String) -> bool:
+	if not age_ok(id, c.age_cache):
+		return false
 	var limits: Dictionary = get_def(id).get("only_if_below", {})
 	for need_id in limits.keys():
 		if float(c.needs.get(need_id, 100.0)) > float(limits[need_id]):

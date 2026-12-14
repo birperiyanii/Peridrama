@@ -48,6 +48,33 @@ func _run() -> void:
 	home.call("_on_character_tapped")
 	await _shot("oturma-odasi", 0.4)
 
+	GameState.give_reward({"gold": 30, "silver": 800}, "test")
+	for item in ["decor_clock", "decor_teddy", "decor_plant", "acc_glasses", "shirt_sky", "pattern_star"]:
+		GameState.buy(item)
+	Inventory.place_decor(c, "decor_clock", "living")
+	Inventory.place_decor(c, "decor_teddy", "living")
+	Inventory.place_decor(c, "decor_plant", "living")
+	home.call("open_panel", "phone")
+	await _shot("telefon", 0.5)
+	home.call("close_overlay")
+	home.call("open_panel", "shop_clothes")
+	await _shot("magaza-giyim", 0.5)
+	home.call("close_overlay")
+	home.call("open_panel", "wardrobe")
+	await _shot("gardirop", 0.5)
+	home.call("close_overlay")
+	GameState.wear("shirt_sky")
+	GameState.wear("pattern_star")
+	GameState.wear("acc_glasses")
+	home.call("set_room", "living", false)
+	await _shot("oturma-odasi-dekor-kiyafet", 0.6)
+	home.call("open_panel", "calendar")
+	await _shot("takvim", 0.5)
+	home.call("close_overlay")
+	home.call("open_panel", "inventory")
+	await _shot("envanter", 0.5)
+	home.call("close_overlay")
+
 	GameState.sim.start_activity("eat_snack")
 	home.call("set_room", "kitchen", false)
 	await _shot("mutfak-yemek", 0.6)
@@ -59,8 +86,15 @@ func _run() -> void:
 	await _shot("banyo-kopuk", 0.3)
 
 	GameState.sim.start_activity("garden_play")
+	GameState.debug_weather_override = "rain"
+	GameState.refresh_world()
 	home.call("set_room", "garden", false)
-	await _shot("bahce", 0.6)
+	await _shot("bahce-yagmur", 0.8)
+	GameState.debug_weather_override = "snow"
+	GameState.refresh_world()
+	await _shot("bahce-kar", 0.8)
+	GameState.debug_weather_override = ""
+	GameState.refresh_world()
 
 	GameState.debug_hour_override = 23.0
 	GameState.sim.start_activity("sleep")
@@ -93,7 +127,24 @@ func _run() -> void:
 	home.queue_free()
 	GameState.stop()
 
-	# 3) Sen yokken
+	# 3) Yaşa göre görünüş: bebek ve yaşlı
+	GameState.new_game(2, "Minik", {"skin_color": "#e0aa7e", "hair_color": "#2b1d18", "shirt": "shirt_sun"}, {}, "dream_child", {"life_days": 30})
+	var home_b: Node = load("res://scenes/main/home.tscn").instantiate()
+	add_child(home_b)
+	GameState.sim.start_activity("play_toys")
+	await _shot("bebek", 1.0)
+	home_b.queue_free()
+	GameState.stop()
+	GameState.new_game(3, "Nine", {"skin_color": "#f6d5b8", "hair_color": "#4a3123", "hair_style": "bun", "shirt": "shirt_lavender"}, {}, "timeless", {"life_days": 30, "start_age": 72.0})
+	var home_e: Node = load("res://scenes/main/home.tscn").instantiate()
+	add_child(home_e)
+	GameState.sim.start_activity("read_book")
+	home_e.call("set_room", "bedroom", false)
+	await _shot("yasli", 1.0)
+	home_e.queue_free()
+	GameState.stop()
+
+	# 4) Sen yokken
 	var saved: CharacterData = SaveManager.load_slot(1)
 	SaveManager.save(1, saved, Time.get_unix_time_from_system() - 6.0 * 3600.0)
 	GameState.continue_game(1)
