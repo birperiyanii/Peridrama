@@ -18,6 +18,11 @@ Biçim: tarih — karar — gerekçe — durum.
   Kullanıcı farklı bir anlam kastettiyse bu madde güncellenecek.
 - Üç ana belgede ortak olan tüm "değiştirilemez ilkeler" (bkz. AGENTS.md). — Onaylı.
 
+- 2026-12-14 — **Arayüz Tom/Pou tarzında olacak** (kullanıcı: "Tom veya Pou tarzı bir oyun istiyordum",
+  "arayüzü baştan sona yeniden tasarla"). — Onaylı. Uygulandı (0.3.0).
+- 2026-12-14 — **Her değişiklikte uygulamanın görünümü kullanıcıya gönderilir** (kullanıcı isteği). —
+  Onaylı. CI her derlemede gerçek ekran görüntüleri alır.
+
 ## Belge düzeltmeleri (kullanıcı "hataları sen düzelt" dedi)
 - 2026-12-14 — Kişilik, zıt uçları olan 12 eksen olarak modellenir (−1..+1).
 - 2026-12-14 — Ortak Ebeveynlik'te "hesap" yerine yerel oyuncu profili; sunucu hesabı zorunlu değil.
@@ -51,6 +56,15 @@ Biçim: tarih — karar — gerekçe — durum.
   Hastalık sistemi Aşama 8'de ayrı modül olarak eklenecek.
 - 2026-12-14 — **APK üretimi:** GitHub Actions (ücretsiz) ile debug APK; release imzası Aşama 17'de.
   İmza anahtarları depoya konmaz.
+
+- 2026-12-14 — **Otomatik görünüm = 2D çizgi görünüm** (Tom/Pou tarzı) her cihazda. 2.5D/3D ayarlardan
+  seçilebilir ama deneyseldir ve yalnızca oturma odasında vardır (3D sanat yok). Eşikler graphics.json'da.
+- 2026-12-14 — **Karakterin odası:** bir işle meşgulken o işin odasındadır (yemek → mutfak, uyku → yatak
+  odası...). Boştayken oyuncunun açtığı odaya gelir. Başka odadayken "Yanına git" kartı çıkar.
+- 2026-12-14 — **Eşyalar öneridir:** dokunmak ya da sürükleyip bırakmak öneri verir; karakter kabul,
+  ret, erteleme ya da kararsızlıkla cevap verir (özgür irade korunur).
+- 2026-12-14 — **Evlat edinilen çocuk** 5 yaşında gelir; oyuncuya güveni düşük başlar.
+- 2026-12-14 — **Kilitli modlar** (4, 5, 6) menüde görünür ama açılmaz; dokununca neden kapalı olduğu yazar.
 
 ## Açık kararlar (kullanıcı onayı bekliyor)
 - Prototipteki 6 ihtiyaçtan "Sohbet" ve "Eğlence" ihtiyaç panelinde gösteriliyor

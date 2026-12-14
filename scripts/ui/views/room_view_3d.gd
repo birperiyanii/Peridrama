@@ -203,6 +203,8 @@ func _build_camera(world: Node3D) -> void:
 	else:
 		_camera.projection = Camera3D.PROJECTION_PERSPECTIVE
 		_camera.fov = float(_cfg.get("fov", 45.0))
+	# Dikey ekranda genişliği sabitle: oda yanlardan kesilmesin.
+	_camera.keep_aspect = Camera3D.KEEP_WIDTH
 	_camera.current = true
 	_camera.look_at_from_position(_cam_base, _look_base, Vector3.UP)
 

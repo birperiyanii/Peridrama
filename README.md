@@ -5,13 +5,16 @@
 Android ve iOS için, dikey ekranlı, çevrimdışı çalışan yaşam simülasyonu.
 Motor: **Godot 4.3+**, dil: **GDScript**. Ücretli API, sunucu veya eklenti yok.
 
-## Şu anki durum: 0.2.0 — "Yaşam Çekirdeği" prototipi
+## Şu anki durum: 0.3.0 — Tom/Pou tarzı arayüz, 5 oda, 3 oynanabilir mod
 
 Kodu yazılmış sistemler:
 
 - Ana menü, 3 kayıt yuvası, yeni yaşam oluşturma (ad, saç, ten, 3 kişilik eğilimi)
-- Oturma odası ekranı, saat/tarih/mevsim/yaşam evresi, ihtiyaç çubukları
-- **Görünüm modları:** Otomatik / 2D / 2.5D / 3D (Menü → Görünüm). Görseller geçicidir.
+- Tom/Pou tarzı çizgi arayüz: büyük karakter, yuvarlak ihtiyaç göstergeleri, 5 oda (oturma odası, mutfak,
+  yatak odası, banyo, bahçe), eşyalarla öneri (dokun / sürükle-bırak), dokunma tepkileri, konuşma balonları
+- Günlük (defter), Anılar (albüm), Ayarlar, "Sen yokken" kartı
+- 6 modlu seçim: Klasik Yaşam, Hayalimdeki Çocuk, Zamansız Yaşam oynanabilir; 4–6 kilitli (nedeni yazıyor)
+- Görünüm: 2D varsayılan; 2.5D / 3D deneysel (yalnızca oturma odası)
 - 6 ihtiyaç (açlık, uyku, temizlik, sohbet, eğlence, sağlık), 8 eşzamanlı duygu, 12 kişilik ekseni
 - İhtiyaçlardan bağımsız istekler
 - Utility AI (karakter kendi aktivitesini seçer) + Behavior Tree (seçilen aktiviteyi yürütür)
@@ -24,8 +27,8 @@ Kodu yazılmış sistemler:
 - Gece-gündüz (gerçek yerel saatten), 30 günlük yaşam takvimi ve 5 yaşam evresi
 - Android dışa aktarma ayarı ve GitHub ile otomatik APK üretimi
 
-Henüz **olmayanlar**: diğer 4 oda, nihai görseller, animasyon, ses, NPC'ler, sağlık/hastalık,
-okul/iş, ekonomi, evcil hayvan, oyun modları, çok oyunculu. Bkz. `documentation/TASKS.md`.
+Henüz **olmayanlar**: NPC'ler (Birlikte Yaşam), çok oyunculu (Ortak Ebeveynlik), şehir/aile/ev (Keşif modu),
+ses, hastalık, okul/iş, ekonomi, evcil hayvan, mini oyunlar. Bkz. `documentation/TASKS.md`.
 
 ## APK (Android)
 
@@ -39,8 +42,10 @@ Ayrıntı: **`documentation/BUILD_ANDROID.md`**. Kısaca:
 1. [Godot 4.3 veya üstü](https://godotengine.org) indir (standart sürüm, .NET gerekmez).
 2. Godot'ta **İçe Aktar** → bu klasördeki `project.godot`.
 3. **F5** ile çalıştır. Pencere dikey telefon oranında açılır.
-4. Menü → *Test hızı* ile ihtiyaç ve aktiviteleri x60 / x600 hızlandırabilirsin (saat ve yaş gerçek zamanla ilerler).
-5. Menü → *Görünüm* ile 2D / 2.5D / 3D arasında geçebilirsin.
+4. Ayarlar → *Test hızı* ile ihtiyaç ve aktiviteleri x60 / x600 hızlandırabilirsin (saat ve yaş gerçek zamanla ilerler).
+5. Ayarlar → *Görünüm* ile 2D / 2.5D / 3D arasında geçebilirsin.
+
+Yazı tipi (Nunito, SIL OFL) CI'da indirilir; yerelde `assets/fonts/Nunito.ttf` yoksa varsayılan yazı tipi kullanılır.
 
 ## Testler
 

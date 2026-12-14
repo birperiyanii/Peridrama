@@ -1,5 +1,24 @@
 # Değişiklik Günlüğü
 
+## 0.3.0 — 2026-12-14 — Tom/Pou tarzı yeni arayüz ve oyun modları
+- **Arayüz baştan tasarlandı** (kullanıcı isteği: Tom/Pou tarzı). Bütün görseller SVG:
+  parçalı çizgi karakter (ten/saç rengi, 6 yüz ifadesi, göz kırpma, nefes, çiğneme, zıplama,
+  kalp/köpük/kırıntı efektleri), 5 oda çizimi, gece-gündüz gökyüzü, ~45 simge.
+- **Ana ekran:** büyük karakter, yuvarlak ihtiyaç göstergeleri, 5 odalı alt gezinme,
+  oda eşyaları (dokun ya da sürükle-bırak: yemek ağza, sabun üstüne), konuşma ve düşünce
+  balonları (istekler görünür), karaktere dokunma (çok sık dokunulursa bunalır),
+  karakter başka odadaysa "Yanına git" kartı.
+- **Günlük** (çizgili defter, sayfa çevirme), **Anılar** (polaroid albüm), **Ayarlar** (çipli),
+  **Sen yokken** kartı (karakter, süre, en çok yaptıkları).
+- **Giriş:** logo, karakter, 3 kayıt kartı. **Mod seçimi:** 6 mod kartı; 4–6 kilitli ve nedeni yazıyor.
+  **Karakter oluşturma:** canlı ön izleme, renk kutucukları, mizaç kaydırıcıları, yaşam süresi.
+- **Oyun modları:** Klasik Yaşam; Hayalimdeki Çocuk (doğum / evlat edinme: 5 yaşında gelir,
+  güveni düşük başlar); Zamansız Yaşam (başlangıç yaşı, yaşlanmayı durdurma, yaşam süresini
+  oyun içinde değiştirme; yaş korunur). Her modda 30/60/90 gün seçimi.
+- Bahçe etkinlikleri: top oynama, çiçek sulama. Aktivitelerin odası ve eşyası tanımlandı.
+- Kayıt sürümü 3. 104 test kontrolü; duman testi tüm ekranları dolaşıyor.
+- CI: Nunito yazı tipi (OFL), Xvfb + OpenGL ile gerçek ekran görüntüleri (`ekran-goruntuleri` dalı).
+
 ## 0.2.1 — 2026-12-14
 - İlk gerçek derleme (GitHub Actions, Godot 4.3): **62/62 birim testi geçti**, debug APK üretildi.
 - Yeni **duman testi** (`tests/smoke_test.tscn`): ana menü, yeni yaşam, oturma odası 2D/2.5D/3D,

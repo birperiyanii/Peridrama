@@ -1,16 +1,17 @@
 # Oyun Modları
 
 Altı mod aynı simülasyon çekirdeğini kullanır. Mod; başlangıç koşulunu, açık özellikleri ve
-kapsamı belirler. `CharacterData.mode` alanı şimdiden kayıtta tutulur (şu an hep `classic`).
+kapsamı belirler. Modlar `data/configurations/modes.json` içinde; başlangıç koşulları
+`CharacterData.setup_mode()` ile uygulanır (aynı karakter verisi, ayrı kod yok).
 
 | # | Mod | Özet | Durum |
 |---|---|---|---|
-| 1 | Klasik Yaşam | Tek karakter, sabit ev, 5 alan, evlat edinme ve evcil hayvan var; ev alma/kiralama/taşınma, geniş aile yok | Prototip bu modun çekirdeği |
-| 2 | Hayalimdeki Çocuk | Biyolojik ya da evlat edinilmiş çocuk; görünüş, genetik, başlangıç mizacı | ⬜ |
-| 3 | Zamansız Yaşam | Başlangıç yaşı, yaşlanmayı durdurma, süreyi oyun içinde değiştirme; geçmiş korunur | ⬜ (`life_total_days` hazır) |
-| 4 | Ortak Ebeveynlik | 2 oyuncu, ortak çocuk, yerel oyuncu profilleri, eşzamanlı olmak zorunlu değil | ⬜ |
-| 5 | Birlikte Yaşam | Aşağıya bak | ⬜ |
-| 6 | Keşif ve Yaşam Dünyası | Geniş aile, soy ağacı, ev alma/kiralama/taşınma, şehir, araç, işletme | ⬜ |
+| 1 | Klasik Yaşam | Tek karakter, sabit ev, 5 alan, evlat edinme ve evcil hayvan var; ev alma/kiralama/taşınma, geniş aile yok | ✅ oynanabilir (evcil hayvan, evlat edinme henüz yok) |
+| 2 | Hayalimdeki Çocuk | Biyolojik ya da evlat edinilmiş çocuk; görünüş, genetik, başlangıç mizacı | ✅ oynanabilir (doğum / evlat edinme; genetik henüz yok) |
+| 3 | Zamansız Yaşam | Başlangıç yaşı, yaşlanmayı durdurma, süreyi oyun içinde değiştirme; geçmiş korunur | ✅ oynanabilir |
+| 4 | Ortak Ebeveynlik | 2 oyuncu, ortak çocuk, yerel oyuncu profilleri, eşzamanlı olmak zorunlu değil | 🔒 menüde kilitli (çok oyunculu gerekiyor) |
+| 5 | Birlikte Yaşam | Aşağıya bak | 🔒 menüde kilitli (NPC sistemi gerekiyor, sıradaki) |
+| 6 | Keşif ve Yaşam Dünyası | Geniş aile, soy ağacı, ev alma/kiralama/taşınma, şehir, araç, işletme | 🔒 menüde kilitli |
 
 Evlat edinme: 1, 2, 4, 6. Yaşam süresi oyun içinde yalnızca 3. modda değişir.
 

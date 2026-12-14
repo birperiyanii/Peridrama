@@ -25,15 +25,21 @@ Durum: ✅ tamamlandı (kod yazıldı) · 🧪 Godot'ta doğrulanmayı bekliyor 
 | Android dışa aktarma ayarı + GitHub Actions (test + debug APK) | ✅ çalışıyor |
 | Duman testi: gerçek sahneler, 2D/2.5D/3D, çevrimdışı dönüş | ✅ CI'da |
 | Uygulama simgesi (geçici) | ✅ |
+| Tom/Pou tarzı arayüz: giriş, mod seçimi, oluşturma, ana ekran, 5 oda, günlük, albüm, ayarlar, sen yokken | ✅ (ekran görüntüleriyle doğrulandı) |
+| Mod 1 Klasik Yaşam | ✅ oynanabilir |
+| Mod 2 Hayalimdeki Çocuk (doğum / evlat edinme) | ✅ oynanabilir |
+| Mod 3 Zamansız Yaşam (başlangıç yaşı, durdurma, süre değiştirme) | ✅ oynanabilir |
+| Mod 4 Ortak Ebeveynlik | 🔒 çok oyunculu altyapı gerekiyor (Aşama 16) |
+| Mod 5 Birlikte Yaşam | 🔒 NPC sistemi gerekiyor (sıradaki: Aşama 9) |
+| Mod 6 Keşif ve Yaşam Dünyası | 🔒 şehir, aile, ev sistemleri gerekiyor |
 | APK'yı gerçek telefonda denemek (2D / 2.5D / 3D akıcılık) | ⬜ |
 
 ## Prototipte bilinçli olarak eksik
-- Yalnız oturma odası var; diğer dört oda Aşama 7'de (sahte sekme konmadı).
 - Rüyalar, öz değerlendirme ayrı sistem olarak yok (günlükte basit yansıma cümleleri var).
 - Yüz ifadesi yalnızca ağız ve baş eğimi; iskelet animasyonu yok.
 - NPC yok; ilişki altyapısı hazır ama NPC'ler Aşama 9'da gelecek.
-- Uygulama simgesi yok (Godot varsayılanı kullanılıyor).
-- Oyuncu karakterle dokunma/sürükleme ile etkileşmiyor, yalnızca öneri veriyor.
+- Evcil hayvan, evlat edinme (oyun içinde), okul/iş, ekonomi, mini oyunlar henüz yok.
+- Yaşa göre karakter görünüşü yalnızca boy ve saç rengi (yaşlılık) ile değişiyor.
 
 ## Sonraki aşamalar
 2–6 (veri, simülasyon, karar, hafıza, zaman/kayıt) prototipte temel düzeyde var; derinleştirilecek.
