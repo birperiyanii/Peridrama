@@ -26,8 +26,16 @@ GitHub Actions bu testleri her yüklemede otomatik çalıştırır (`.github/wor
 | t_v1_save_migration | Eski (v1) kayıt yeni ilişki yapısına kayıpsız geçiyor |
 | t_view_mode_resolution | Otomatik görünüm seçimi cihaz belleğine göre doğru |
 
-**Durum:** Testler yazıldı, Godot bulunmayan ortamda **henüz çalıştırılmadı**. İlk gerçek çalıştırma
-GitHub Actions'ta ya da kullanıcının bilgisayarında olacak.
+**Durum (2026-12-14):** GitHub Actions'ta Godot 4.3-stable ile **62/62 kontrol geçti**.
+
+## Duman testi — `tests/smoke_test.tscn`
+```
+godot --headless --path . res://tests/smoke_test.tscn
+```
+Gerçek sahneleri çalıştırır: ana menü → yeni yaşam → oturma odası (2D, 2.5D, 3D, Otomatik) →
+öneri, günlük, anılar, kaydet, test hızı → 5 saatlik çevrimdışı dönüş ve "Sen yokken" penceresi.
+Ayrı kayıt klasörü kullanır. CI günlükte `SCRIPT ERROR` / `Parse Error` arar; sonunda `SMOKE OK` bekler.
+Başsız modda görüntü çizilmediği için görsel doğruluğu değil, betiklerin hatasız çalıştığını doğrular.
 
 ## Elle kontrol listesi (Godot'ta / telefonda)
 - [ ] Proje hata vermeden açılıyor, ana menü görünüyor

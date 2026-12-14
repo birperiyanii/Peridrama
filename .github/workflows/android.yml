@@ -85,6 +85,20 @@ jobs:
         run: |
           set -o pipefail
           godot --headless --path . -s tests/run_tests.gd 2>&1 | tee test-results.txt
+          echo "::notice::$(grep 'Sonuç' test-results.txt || echo 'Test sonucu bulunamadı')"
+
+      - name: Duman testi (gerçek sahneler, 2D / 2.5D / 3D)
+        id: smoke
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          timeout 180 godot --headless --path . res://tests/smoke_test.tscn 2>&1 | tee smoke-log.txt
+          grep -q "SMOKE OK" smoke-log.txt
+          if grep -nE "SCRIPT ERROR|Parse Error|Failed to load script|SMOKE FAIL" smoke-log.txt; then
+            echo "::error::Duman testinde betik hatası var."
+            exit 1
+          fi
+          echo "::notice::Duman testi geçti (ana menü, oda, 2D/2.5D/3D, çevrimdışı dönüş)."
 
       - name: APK üret (debug)
         run: |
@@ -107,17 +121,18 @@ jobs:
           name: kayitlar
           path: |
             test-results.txt
+            smoke-log.txt
             export-log.txt
           if-no-files-found: ignore
 
-      - name: Etiketliyse Release'e ekle
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Etiketliyse Release'e ekle (yalnızca testler geçtiyse)
+        if: startsWith(github.ref, 'refs/tags/v') && steps.tests.outcome == 'success' && steps.smoke.outcome == 'success'
         uses: softprops/action-gh-release@v2
         with:
           files: build/Peridrama-debug.apk
 
       - name: Test sonucu
-        if: steps.tests.outcome == 'failure'
+        if: steps.tests.outcome == 'failure' || steps.smoke.outcome == 'failure'
         run: |
-          echo "::error::Bazı testler başarısız. APK yine de üretildi; ayrıntı 'kayitlar' içinde."
+          echo "::error::Birim testleri ya da duman testi başarısız. APK yine de üretildi; ayrıntı 'kayitlar' içinde."
           exit 1

@@ -1,5 +1,13 @@
 # Değişiklik Günlüğü
 
+## 0.2.1 — 2026-12-14
+- İlk gerçek derleme (GitHub Actions, Godot 4.3): **62/62 birim testi geçti**, debug APK üretildi.
+- Yeni **duman testi** (`tests/smoke_test.tscn`): ana menü, yeni yaşam, oturma odası 2D/2.5D/3D,
+  öneri, günlük, anılar, kaydet ve 5 saatlik çevrimdışı dönüş gerçek sahnelerle çalıştırılır;
+  CI günlükte betik hatası arar.
+- Geçici uygulama simgesi (`icon.svg`).
+- `v` etiketli sürümlerde APK, yalnızca tüm testler geçtiyse Release sayfasına eklenir.
+
 ## 0.2.0 — 2026-12-14
 - **Görünüm modları:** Otomatik / 2D / 2.5D / 3D. Menü → Görünüm ile anında geçiş, ayar kalıcı.
   2.5D ve 3D, kodla kurulan geçici bir 3D oturma odası kullanır (gece lambası, TV ışığı,

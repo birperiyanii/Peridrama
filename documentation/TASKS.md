@@ -21,9 +21,10 @@ Durum: ✅ tamamlandı (kod yazıldı) · 🧪 Godot'ta doğrulanmayı bekliyor 
 | 30 günlük yaşam takvimi, 5 evre | ✅ 🧪 |
 | Görünüm modları: Otomatik / 2D / 2.5D / 3D (geçici görseller) | ✅ 🧪 |
 | İlişki koleksiyonu (oyuncu, NPC, ikinci oyuncu yan yana), kayıt v2 + v1 geçişi | ✅ 🧪 |
-| Birim testleri (`tests/run_tests.gd`, 16 test grubu) | ✅ 🧪 çalıştırılmadı |
-| Android dışa aktarma ayarı + GitHub Actions (test + debug APK) | ✅ 🧪 ilk çalıştırma bekleniyor |
-| **İlk gerçek derleme: Actions'ta testleri geçirip APK üretmek, hataları düzeltmek** | ⬜ sıradaki |
+| Birim testleri (`tests/run_tests.gd`, 16 grup / 62 kontrol) | ✅ Godot 4.3'te geçti (2026-12-14) |
+| Android dışa aktarma ayarı + GitHub Actions (test + debug APK) | ✅ çalışıyor |
+| Duman testi: gerçek sahneler, 2D/2.5D/3D, çevrimdışı dönüş | ✅ CI'da |
+| Uygulama simgesi (geçici) | ✅ |
 | APK'yı gerçek telefonda denemek (2D / 2.5D / 3D akıcılık) | ⬜ |
 
 ## Prototipte bilinçli olarak eksik
