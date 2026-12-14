@@ -22,6 +22,9 @@ func _init() -> void:
 		t_age_inverse, t_mode_dream_child_adopted, t_mode_timeless, t_touch_reactions, t_rooms_config,
 		t_economy_wallet, t_shop_and_inventory, t_decor_placement, t_age_appropriate, t_weather,
 		t_v3_migration_economy, t_first_journal_and_stage,
+		t_pets_basics, t_pet_care_and_refusal, t_pet_offline_never_dies, t_pet_character_activities,
+		t_pets_in_sim, t_stray_trust, t_minigame_rewards, t_minigame_consent, t_memory_deck,
+		t_achievements_once, t_player_only_not_chosen, t_v4_migration_progress,
 	]
 	for t in tests:
 		print("# ", t.get_method())
@@ -459,3 +462,249 @@ func t_first_journal_and_stage() -> void:
 		if str(mm["activity"]) == "stage_teen":
 			found = true
 	_check(found, "yaşam dönümü anısı")
+
+
+
+# ---------------------------------------------------------------- Paket 2
+
+func t_pets_basics() -> void:
+	var c := _make(60)
+	var r := _rng(60)
+	var cat: Dictionary = PetSim.adopt(c, "cat", "Pamuk", T0, r)
+	_check(not cat.is_empty() and c.pets.size() == 1, "kedi sahiplenildi")
+	_check(c.relationships.has("pet:" + str(cat["id"])) and str(c.relationships["pet:" + str(cat["id"])]["kind"]) == "pet", "karakterin hayvanla ilişkisi var")
+	_check(Progress.collected(c, "species").has("cat"), "koleksiyona tür eklendi")
+	var dog: Dictionary = PetSim.adopt(c, "dog", "", T0, r)
+	_check(not dog.is_empty() and str(dog["name"]) != "", "isimsiz hayvana ad önerildi")
+	_check(PetSim.adopt(c, "fish", "Blup", T0, r).is_empty(), "en fazla 2 hayvan")
+	_check(PetSim.adopt(_make(61), "dragon", "X", T0, r).is_empty(), "bilinmeyen tür reddedildi")
+	var other: Dictionary = PetSim.create("cat", "B", T0, _rng(999))
+	_check(other["personality"].hash() != cat["personality"].hash(), "aynı türden iki hayvanın kişiliği farklı")
+	PetSim.tick(c, 10.0 * 3600.0, T0 + 36000.0, r)
+	_check(float(cat["needs"]["hunger"]) < 80.0, "hayvan acıktı")
+	_check(float(cat["needs"]["hunger"]) >= PetSim.need_floor(), "ihtiyaç tabanın altına inmedi")
+	_check(PetSim.stage(cat, T0)["id"] == "baby", "yeni hayvan yavru")
+	_check(PetSim.stage(cat, T0 + 15.0 * 86400.0)["id"] == "adult", "15 gün sonra yetişkin kedi")
+
+
+func t_pet_care_and_refusal() -> void:
+	var c := _make(62)
+	var r := _rng(62)
+	var cat: Dictionary = PetSim.adopt(c, "cat", "Pamuk", T0, r)
+	cat["activity"] = "idle"
+	cat["needs"]["hunger"] = 30.0
+	Inventory.add(c, "pet_kibble", 3)
+	var before: int = Inventory.count(c, "pet_kibble")
+	_check(PetSim.feed(c, cat, "pet_carrot", T0, r) == "wrong_food", "kedi havuç yemez")
+	_check(PetSim.feed(c, cat, "pet_kibble", T0, r) == "accepted", "aç kedi mamayı yedi")
+	_check(Inventory.count(c, "pet_kibble") == before - 1, "mama envanterden düştü")
+	cat["needs"]["hunger"] = 95.0
+	cat["activity"] = "idle"
+	_check(PetSim.feed(c, cat, "pet_kibble", T0, r) == "full", "tok kedi reddetti")
+	cat["activity"] = "sleep"
+	_check(PetSim.touch(c, cat, T0, r) == "sleeping", "uyuyan kedi uyanmadı")
+	cat["activity"] = "idle"
+	cat["bond_player"]["trust"] = 0.8
+	var results: Dictionary = {}
+	for i in 12:
+		results[PetSim.touch(c, cat, T0 + i * 0.2, r)] = true
+	_check(results.has("happy") and results.has("annoyed"), "çok sık sevilince bunalıyor")
+	cat["needs"]["energy"] = 10.0
+	_check(PetSim.play(c, cat, T0, r) == "tired", "yorgun kedi oynamadı")
+	var fish: Dictionary = PetSim.create("fish", "Blup", T0, r)
+	_check(PetSim.play(c, fish, T0, r) == "cant", "balıkla top oynanmaz")
+	fish["needs"]["hygiene"] = 20.0
+	_check(PetSim.clean(c, fish, "clean", r) == "accepted" and float(fish["needs"]["hygiene"]) == 100.0, "fanus temizlendi")
+
+
+func t_pet_offline_never_dies() -> void:
+	var c := _make(63)
+	var r := _rng(63)
+	var dog: Dictionary = PetSim.adopt(c, "dog", "Karamel", T0, r)
+	var summary: Dictionary = PetSim.catch_up(c, 10.0 * 86400.0, T0 + 10.0 * 86400.0, r)
+	_check(c.pets.size() == 1, "10 gün sonra hayvan hâlâ evde")
+	var ok: bool = true
+	for n in PetSim.NEED_IDS:
+		if float(dog["needs"][n]) < PetSim.need_floor() - 0.01:
+			ok = false
+	_check(ok, "çevrimdışı ihtiyaçlar tabanda kaldı")
+	_check(summary.has(str(dog["id"])), "sen yokken özetinde hayvan var")
+	_check(float(dog["needs"]["hunger"]) > 30.0, "karakter hayvanı besledi (kap doldu)")
+
+
+func t_pet_character_activities() -> void:
+	var c := _make(64)
+	var r := _rng(64)
+	_check(not ActivityDB.is_eligible(c, "pet_play"), "hayvan yokken hayvanla oynanmaz")
+	var dog: Dictionary = PetSim.adopt(c, "dog", "Zeytin", T0, r)
+	_check(ActivityDB.is_eligible(c, "pet_play"), "köpekle oynanabilir")
+	_check(not ActivityDB.is_eligible(c, "pet_watch"), "köpek için fanus izleme yok")
+	dog["needs"]["hunger"] = 90.0
+	_check(not ActivityDB.is_eligible(c, "pet_feed"), "tok hayvan beslenmez")
+	dog["needs"]["hunger"] = 20.0
+	_check(ActivityDB.is_eligible(c, "pet_feed"), "aç hayvanı karakter besleyebilir")
+	var before: float = float(dog["bond_char"]["closeness"])
+	PetSim.on_character_activity(c, "pet_cuddle", T0, r)
+	_check(float(dog["bond_char"]["closeness"]) > before, "sevmek yakınlığı artırdı")
+	PetSim.on_character_activity(c, "pet_feed", T0, r)
+	_check(int(dog["bond_char"].size()) > 0 and int(dog["bowl"]) >= 2, "karakter kabı doldurdu")
+	c.emotions["sadness"] = 0.9
+	dog["bond_char"]["closeness"] = 0.9
+	var comforted: bool = false
+	for i in 40:
+		PetSim._choose(c, dog, T0 + 3600.0 * 15.0, r)
+		if str(dog["activity"]) == "comfort":
+			comforted = true
+	_check(comforted, "üzgün karakterin yanına yatıyor")
+
+
+func t_pets_in_sim() -> void:
+	var c := _make(65)
+	var sim := SimEngine.new(c, 65)
+	sim.time_scale = 60.0
+	PetSim.adopt(c, "dog", "Lokum", T0, sim.rng)
+	PetSim.adopt(c, "bird", "Cik", T0, sim.rng)
+	var acts: Dictionary = {}
+	for i in 1500:
+		sim.tick(1.0, T0 + float(i))
+		acts[str(c.pets[0]["activity"])] = true
+	_check(acts.size() >= 2, "köpek farklı şeyler yapıyor (%d)" % acts.size())
+	_check(str(c.pets[1]["room"]) == "living", "kuş kafesinde, oturma odasında")
+	var d: Dictionary = c.to_dict()
+	var back := CharacterData.from_dict(d)
+	_check(back.pets.size() == 2 and str(back.pets[0]["name"]) == "Lokum", "hayvanlar kayda yazıldı ve okundu")
+
+
+func t_stray_trust() -> void:
+	var c := _make(66)
+	var r := _rng(66)
+	var appeared: bool = false
+	var day: int = 0
+	while day < 30 and not appeared:
+		appeared = PetSim.daily_stray(c, T0 + day * 86400.0, r)
+		day += 1
+	_check(appeared and PetSim.has_stray(c), "bahçeye sahipsiz hayvan geldi")
+	_check(not PetSim.daily_stray(c, T0 + (day - 1) * 86400.0, r), "aynı gün tekrar kontrol edilmez")
+	var food: String = str(PetSim.species_def(str(c.stray["species"]))["foods"][0])
+	Inventory.add(c, food, 5)
+	var t: float = T0 + (day - 1) * 86400.0
+	_check(PetSim.feed_stray(c, food, t) == "fed", "ilk gün beslendi")
+	_check(PetSim.feed_stray(c, food, t + 60.0) == "already", "aynı gün ikinci kez beslenmez")
+	_check(PetSim.adopt_stray(c, "Duman", t, r).is_empty(), "güvenmeden sahiplenilmez")
+	PetSim.feed_stray(c, food, t + 86400.0)
+	var last: String = PetSim.feed_stray(c, food, t + 2.0 * 86400.0)
+	_check(last == "ready", "üç günde güven tamam")
+	var p: Dictionary = PetSim.adopt_stray(c, "Duman", t + 2.0 * 86400.0, r)
+	_check(not p.is_empty() and not PetSim.has_stray(c), "sokak hayvanı sahiplenildi")
+	_check(Progress.stat(c, "stray_adopted") == 1, "sayaç arttı")
+
+
+func t_minigame_rewards() -> void:
+	var c := _make(67)
+	var r0: Dictionary = MiniGames.reward_for(c, "fruit_catch", 0, T0)
+	_check(int(r0.get("silver", 0)) >= 3, "0 puan da ödül verir (ceza yok)")
+	_check(int(r0.get("gold", 0)) == 1, "günün ilk oyunu Altın verir")
+	var big: Dictionary = MiniGames.reward_for(c, "fruit_catch", 100000, T0)
+	_check(int(big["silver"]) <= 40, "ödülün üst sınırı var")
+	MiniGames.record(c, "fruit_catch", 25, T0)
+	_check(MiniGames.best(c, "fruit_catch") == 25 and MiniGames.plays(c, "fruit_catch") == 1, "en iyi skor kaydedildi")
+	var r2: Dictionary = MiniGames.record(c, "fruit_catch", 10, T0 + 60.0)
+	_check(MiniGames.best(c, "fruit_catch") == 25 and not r2.has("gold"), "aynı gün ikinci oyun Altın vermez")
+	_check(float(c.skills.get("dexterity", 0.0)) > 0.0, "el becerisi gelişti")
+	for i in 200:
+		MiniGames.record(c, "fruit_catch", 50, T0 + 100.0 + i)
+	_check(float(c.skills["dexterity"]) <= 1.0, "beceri 1'i geçmez")
+	_check(MiniGames.theme_items("fruit_catch", "infancy", "Kış").has("mg_duck"), "bebek teması")
+	_check(MiniGames.theme_items("season_fest", "adult", "Kış") == ["mg_snowflake"], "kış şenliği kar taneleri")
+
+
+func t_minigame_consent() -> void:
+	var c := _make(68)
+	var sim := SimEngine.new(c, 68)
+	sim.start_activity("sleep")
+	_check(MiniGames.ask_character(c, sim, T0) == "sleeping", "uyuyan karakter oynamaz")
+	sim.start_activity("idle")
+	c.needs["energy"] = 5.0
+	_check(MiniGames.ask_character(c, sim, T0) == "tired", "çok yorgun karakter oynamaz")
+	c.needs["energy"] = 90.0
+	var seen: Dictionary = {}
+	for i in 40:
+		seen[MiniGames.ask_character(c, sim, T0 + i)] = true
+		sim.start_activity("idle")
+	_check(seen.has("accepted"), "dinlenmiş karakter oynamayı kabul edebiliyor")
+	var mem: Dictionary = MiniGames.apply_to_character(c, "fruit_catch", 30, true, T0)
+	_check(str(mem["type"]) == "minigame", "oyun anısı oluştu")
+
+
+func t_memory_deck() -> void:
+	var deck := MemoryDeck.new(["a", "b", "c", "d", "e", "f", "g"], 6, _rng(69))
+	_check(deck.cards.size() == 12, "6 çift = 12 kart")
+	var a_idx: Array = []
+	for i in deck.cards.size():
+		if deck.cards[i] == deck.cards[0]:
+			a_idx.append(i)
+	_check(a_idx.size() == 2, "her simgeden iki kart")
+	var other: int = 1 if deck.cards[1] != deck.cards[0] else 2
+	_check(deck.flip(0) == "first", "ilk kart")
+	_check(deck.flip(0) == "ignored", "aynı kart iki kez açılmaz")
+	_check(deck.flip(other) == "miss", "eş değil")
+	_check(deck.flip(3) == "ignored", "iki kart açıkken üçüncü açılmaz")
+	deck.hide_open()
+	_check(deck.flip(int(a_idx[0])) == "first" and deck.flip(int(a_idx[1])) == "match", "eşler bulundu")
+	_check(deck.matched_pairs() == 1, "1 çift tamam")
+	_check(deck.score(9999.0) >= 10 and deck.score(0.0) <= 120, "puan sınırlar içinde")
+
+
+func t_achievements_once() -> void:
+	var c := _make(70)
+	_check(Achievements.check(c, T0).is_empty(), "başta rozet yok")
+	c.stats["touches"] = 50
+	c.stats["mg_plays"] = 1
+	var got: Array = Achievements.check(c, T0)
+	var ids: Array = []
+	for a in got:
+		ids.append(str(a["id"]))
+	_check(ids.has("touch_50") and ids.has("mg_first"), "koşulu sağlanan rozetler açıldı")
+	_check(Achievements.check(c, T0 + 1.0).is_empty(), "rozet ikinci kez açılmaz")
+	Progress.collect(c, "weather", "sunny")
+	Progress.collect(c, "weather", "rainbow")
+	_check(Progress.stat(c, "weather_count") == 1, "gökkuşağı hava türü sayılmaz")
+	for w in ["cloudy", "rain", "snow", "storm"]:
+		Progress.collect(c, "weather", w)
+	var got2: Array = Achievements.check(c, T0 + 2.0)
+	var ids2: Array = []
+	for a in got2:
+		ids2.append(str(a["id"]))
+	_check(ids2.has("weather_all"), "her havada rozeti")
+	_check(Achievements.progress_of(c, Achievements.get_def("journal_10")) < 1.0, "ilerleme oranı hesaplanıyor")
+
+
+func t_player_only_not_chosen() -> void:
+	var c := _make(71)
+	var r := _rng(71)
+	c.needs["fun"] = 5.0
+	c.needs["social"] = 5.0
+	var picked: bool = false
+	for i in 300:
+		if UtilityAI.choose(c, r, 15.0, T0)["activity"] == "play_together":
+			picked = true
+	_check(not picked, "karakter 'seninle oynuyor'u kendi kendine seçmiyor")
+	var desires_ok: bool = true
+	for i in 200:
+		var d: Dictionary = DesireSystem._create(c, r, T0, PConfig.simulation()["desire"])
+		if not d.is_empty() and str(d["activity"]).begins_with("pet_"):
+			desires_ok = false
+		c.desires.clear()
+	_check(desires_ok, "hayvan yokken hayvan isteği doğmuyor")
+
+
+func t_v4_migration_progress() -> void:
+	var c := _make(72)
+	var old: Dictionary = c.to_dict()
+	for k in ["pets", "stray", "stats", "achievements", "collection", "minigames", "skills"]:
+		old.erase(k)
+	old["data_version"] = 4
+	var m := CharacterData.from_dict(old)
+	_check(m.pets.is_empty() and m.stats.is_empty() and m.achievements.is_empty(), "v4 kayıt yeni alanlarla açıldı")
+	_check(Wallet.balance(m, "silver") == Wallet.balance(c, "silver"), "cüzdan korundu")
+	_check(CharacterData.DATA_VERSION == 5, "kayıt sürümü 5")

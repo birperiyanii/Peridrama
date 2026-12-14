@@ -11,7 +11,8 @@
     "item_sandwich": 2,
     "item_bottle": 3,
     "item_milk": 2,
-    "item_soup": 1
+    "item_soup": 1,
+    "pet_kibble": 2
   },
   "start_wardrobe": [
     "shirt_coral"
@@ -35,6 +36,15 @@
     "new_stage": {
       "gold": 5,
       "diamond": 1
+    },
+    "minigame": {
+      "min_silver": 3,
+      "silver_per_point": 0.5,
+      "max_silver": 40,
+      "daily_first_gold": 1
+    },
+    "pet_adopt": {
+      "silver": 20
     }
   },
   "shops": [

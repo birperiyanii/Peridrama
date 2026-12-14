@@ -42,6 +42,14 @@ func _build() -> void:
 	content.add_child(chips)
 	for id in summary.get("top_activities", []):
 		chips.add_child(_chip(str(id)))
+	var pet_tops: Dictionary = summary.get("pets", {})
+	for pet_id in pet_tops.keys():
+		var pet: Dictionary = PetSim.find(c, str(pet_id))
+		if pet.is_empty():
+			continue
+		var pl := UiStyle.label("%s çoğunlukla: %s" % [str(pet["name"]), PetSim.activity_label(str(pet_tops[pet_id])).to_lower()], 24, UiStyle.MUTED)
+		pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		content.add_child(pl)
 	var mood := UiStyle.label("Şu an kendini %s hissediyor." % EmotionSystem.label(str(summary.get("dominant_emotion", "calm"))), 26, UiStyle.MUTED)
 	mood.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	content.add_child(mood)

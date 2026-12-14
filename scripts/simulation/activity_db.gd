@@ -19,6 +19,11 @@ static func label(id: String) -> String:
 	return str(get_def(id).get("label", id))
 
 
+## Yalnızca oyuncunun başlatabildiği etkinlik mi? (ör. birlikte mini oyun) Karakter kendi seçmez.
+static func player_only(id: String) -> bool:
+	return bool(get_def(id).get("player_only", false))
+
+
 ## Oyuncunun önerebileceği aktiviteler.
 static func suggestable() -> Array:
 	var out: Array = []
@@ -61,7 +66,10 @@ static func age_ok(id: String, age: float) -> bool:
 static func is_eligible(c: CharacterData, id: String) -> bool:
 	if not age_ok(id, c.age_cache):
 		return false
-	var limits: Dictionary = get_def(id).get("only_if_below", {})
+	var def: Dictionary = get_def(id)
+	if def.has("requires_pet") and not PetSim.matches(c, def["requires_pet"]):
+		return false
+	var limits: Dictionary = def.get("only_if_below", {})
 	for need_id in limits.keys():
 		if float(c.needs.get(need_id, 100.0)) > float(limits[need_id]):
 			return false

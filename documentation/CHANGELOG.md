@@ -1,5 +1,26 @@
 # Değişiklik Günlüğü
 
+## 0.4.0 — 2026-12-14 — Ev ve ekonomi
+- **Para:** Gümüş / Altın / Elmas (100:1). Başlangıç: 300 Gümüş, 3 Altın. Hepsi oyun içinde
+  kazanılır: kabul edilen öneri, karaktere dokunma (bekleme süreli), günlük hediye, yeni yaşam
+  evresi. Elmas gerçek parayla satılmaz. Cüzdan ekranında bozdurma (yukarı doğru 100:1).
+- **Telefon:** Market, Giyim, Mobilya, Cüzdan ve Takvim uygulamaları.
+- **Mağaza + envanter:** 27 eşya (7 yiyecek, 6 tişört, 3 desen, 5 aksesuar, 5 dekor).
+  Mutfakta yalnızca envanterdeki yiyecekler görünür ve sürüklenip verilir; biten yiyecek
+  marketten alınır. Biberon yalnızca bebekler için.
+- **Gardırop:** saç modeli (6), tişört rengi, desen, aksesuar. Genç karakter bazen
+  "Bunu giymem!" diyerek reddedebilir.
+- **Dekorasyon:** dekor eşyaları odaya yerleştirilir ve kaldırılır; odada görünür.
+- **Hava durumu:** mevsime göre güneşli / bulutlu / yağmurlu / karlı / fırtınalı.
+  Pencerede ve bahçede yağmur, kar, şimşek. Karakter havaya göre etkinlik seçer
+  (yağmurda bahçeye daha az çıkar, TV ve kitabı daha çok ister).
+- **Takvim:** mevsim, hava, sıcaklık, yaşam evresi ve kalan gün.
+- **Yaşa uygunluk:** bebek telefonla konuşmaz, TV izlemez; oyuncak blokları yalnızca çocuklar.
+- **Görünüş evreye göre:** bebek tulumu ve bebek saçı, yaşlıda hırka ve kırışıklık.
+- **Günlük:** ilk sayfa (doğum, evlat edinilme ya da yeni ev) ve yeni yaşam evresi notu; albümde evre anıları.
+- Kayıt sürümü 4 (cüzdan, envanter, gardırop, dekor); v3 kayıtlar otomatik dönüştürülür.
+- 144 test kontrolü; duman testi yeni panelleri ve hava durumlarını dolaşıyor.
+
 ## 0.3.0 — 2026-12-14 — Tom/Pou tarzı yeni arayüz ve oyun modları
 - **Arayüz baştan tasarlandı** (kullanıcı isteği: Tom/Pou tarzı). Bütün görseller SVG:
   parçalı çizgi karakter (ten/saç rengi, 6 yüz ifadesi, göz kırpma, nefes, çiğneme, zıplama,

@@ -310,6 +310,61 @@
       },
       "icon": "res://assets/items/decor_poster.svg",
       "place": "wall"
+    },
+    "pet_kibble": {
+      "name": "Mama",
+      "category": "pet_food",
+      "shop": "market",
+      "price": {
+        "silver": 12
+      },
+      "icon": "res://assets/items/pet_kibble.svg",
+      "for": [
+        "cat",
+        "dog"
+      ],
+      "value": 55
+    },
+    "pet_carrot": {
+      "name": "Havuç",
+      "category": "pet_food",
+      "shop": "market",
+      "price": {
+        "silver": 6
+      },
+      "icon": "res://assets/items/pet_carrot.svg",
+      "for": [
+        "rabbit",
+        "turtle"
+      ],
+      "value": 50
+    },
+    "pet_seeds": {
+      "name": "Kuş yemi",
+      "category": "pet_food",
+      "shop": "market",
+      "price": {
+        "silver": 8
+      },
+      "icon": "res://assets/items/pet_seeds.svg",
+      "for": [
+        "bird"
+      ],
+      "value": 55
+    },
+    "pet_flakes": {
+      "name": "Balık yemi",
+      "category": "pet_food",
+      "shop": "market",
+      "price": {
+        "silver": 8
+      },
+      "icon": "res://assets/items/pet_flakes.svg",
+      "for": [
+        "fish",
+        "turtle"
+      ],
+      "value": 55
     }
   }
 }

@@ -54,6 +54,8 @@ static func place_decor(c: CharacterData, id: String, room: String) -> String:
 		if kind == place and not placed.has(slot):
 			placed[slot] = id
 			c.decor[room] = placed
+			Progress.bump(c, "decor_placed")
+			Progress.collect(c, "decor", id)
 			return str(slot)
 	return ""
 

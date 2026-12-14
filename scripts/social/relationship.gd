@@ -14,6 +14,7 @@ extends RefCounted
 const KIND_PLAYER := "player"          # karakteri izleyen yerel oyuncu
 const KIND_NPC := "npc"                # bilgisayarın yönettiği karakter
 const KIND_REMOTE := "remote_player"   # çevrimiçi ikinci oyuncunun karakteri
+const KIND_PET := "pet"                # evcil hayvan (karakterin ona bakışı)
 
 const DIMENSIONS: Array[String] = [
 	"trust",                # güven

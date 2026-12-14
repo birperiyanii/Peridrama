@@ -242,6 +242,56 @@
         "id": "e_ad1",
         "text": "Yeni bir evdeyim. Her şey biraz yabancı ama merak ediyorum."
       }
+    ],
+    "pet_play": [
+      {
+        "id": "e_pp1",
+        "text": "Can dostumla oynadım, ikimiz de çok eğlendik."
+      },
+      {
+        "id": "e_pp2",
+        "text": "Hayvanımla oyun oynadım, peşimden hiç ayrılmadı."
+      }
+    ],
+    "pet_cuddle": [
+      {
+        "id": "e_pc1",
+        "text": "Hayvanıma sarıldım, içim ısındı."
+      },
+      {
+        "id": "e_pc2",
+        "text": "Biraz hayvanımı sevdim; yanımda olması iyi geliyor."
+      }
+    ],
+    "pet_feed": [
+      {
+        "id": "e_pf1",
+        "text": "Hayvanımın kabını doldurdum, hemen koşup geldi."
+      },
+      {
+        "id": "e_pf2",
+        "text": "Hayvanımı besledim, ona bakmak hoşuma gidiyor."
+      }
+    ],
+    "pet_watch": [
+      {
+        "id": "e_pw1",
+        "text": "Bir süre hayvanımı izledim, insanı sakinleştiriyor."
+      },
+      {
+        "id": "e_pw2",
+        "text": "Hayvanımı seyrettim, kafamdaki düşünceler dağıldı."
+      }
+    ],
+    "play_together": [
+      {
+        "id": "e_pt1",
+        "text": "Seninle oyun oynadık. Bunu sık sık yapalım."
+      },
+      {
+        "id": "e_pt2",
+        "text": "Birlikte oynadık, çok güldüm."
+      }
     ]
   },
   "tail_pos": [

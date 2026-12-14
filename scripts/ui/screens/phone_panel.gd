@@ -9,7 +9,7 @@ func _init() -> void:
 	title_text = "Telefon"
 	title_icon = "res://assets/ui/btn_phone.svg"
 	card_color = Color("3b4256")
-	card_height_ratio = 0.7
+	card_height_ratio = 0.84
 
 
 func _build() -> void:
@@ -41,6 +41,10 @@ func _build() -> void:
 		["wallet", "Cüzdan", "res://assets/ui/app_wallet.svg"],
 		["calendar", "Takvim", "res://assets/ui/app_calendar.svg"],
 		["wardrobe", "Gardırop", "res://assets/ui/btn_wardrobe.svg"],
+		["shelter", "Barınak", "res://assets/ui/app_shelter.svg"],
+		["games", "Oyunlar", "res://assets/ui/app_games.svg"],
+		["achievements", "Rozetler", "res://assets/ui/app_trophy.svg"],
+		["collection", "Koleksiyon", "res://assets/ui/app_collection.svg"],
 	]:
 		grid.add_child(_app(str(app[0]), str(app[1]), str(app[2])))
 
@@ -48,7 +52,7 @@ func _build() -> void:
 func _app(id: String, name: String, icon: String) -> Control:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 4)
-	var b := UiStyle.round_button(UiStyle.tex(icon), 120)
+	var b := UiStyle.round_button(UiStyle.tex(icon), 108)
 	b.pressed.connect(func() -> void:
 		open_app.emit(id)
 		close())

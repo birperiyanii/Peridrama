@@ -45,6 +45,8 @@ func _run() -> void:
 	var home: Node = load("res://scenes/main/home.tscn").instantiate()
 	add_child(home)
 	await _wait(0.8)
+	GameState.sim.start_activity("idle")
+	home.call("set_room", "living", false)
 	home.call("_on_character_tapped")
 	await _shot("oturma-odasi", 0.4)
 
@@ -74,6 +76,95 @@ func _run() -> void:
 	home.call("open_panel", "inventory")
 	await _shot("envanter", 0.5)
 	home.call("close_overlay")
+
+	# Evcil hayvanlar
+	home.call("open_panel", "shelter")
+	await _shot("barinak", 0.6)
+	home.call("close_overlay")
+	var cat: Dictionary = GameState.adopt_pet("cat", "Pamuk")
+	var bird: Dictionary = GameState.adopt_pet("bird", "Limon")
+	cat["born"] = GameState.now() - 6.0 * 86400.0
+	cat["room"] = "living"
+	cat["activity"] = "idle"
+	cat["left"] = 9999.0
+	bird["activity"] = "sing"
+	bird["left"] = 9999.0
+	GameState.sim.start_activity("pet_cuddle")
+	home.call("set_room", "living", false)
+	await _wait(0.5)
+	home.call("_on_pet_tapped", str(cat["id"]))
+	await _shot("oturma-odasi-kedi-kus", 0.5)
+	home.call("open_panel", "pets")
+	await _shot("evcil-hayvanlar", 0.6)
+	home.call("close_overlay")
+	var grid_root := _species_sheet()
+	await _shot("hayvan-turleri", 0.6)
+	grid_root.queue_free()
+	c.stray = {"checked": "tour", "species": "dog", "trust": 0.34, "appeared": 0.0, "last_fed": GameState.now(), "fed_day": ""}
+	Inventory.add(c, "pet_kibble", 3)
+	GameState.sim.start_activity("water_plants")
+	home.call("set_room", "garden", false)
+	await _wait(0.5)
+	home.call("_on_pet_tapped", "stray")
+	await _shot("bahce-sokak-kopegi", 0.5)
+	c.stray = {"checked": "tour"}
+
+	# Mini oyunlar
+	GameState.sim.start_activity("idle")
+	home.call("set_room", "living", false)
+	home.call("open_panel", "games")
+	await _shot("oyunlar", 0.6)
+	home.call("close_overlay")
+	var g1 := MiniGameScreen.new("fruit_catch", true)
+	home.add_child(g1)
+	await _wait(3.4)
+	(g1.game as CatchGame).move_basket_to(300.0)
+	await _shot("oyun-meyve-yakala", 0.5)
+	g1.close()
+	await _shot("oyun-sonuc", 0.6)
+	g1.close()
+	var g2 := MiniGameScreen.new("bubble_pop", true)
+	home.add_child(g2)
+	await _shot("oyun-baloncuk", 4.0)
+	g2.close()
+	g2.close()
+	var g3 := MiniGameScreen.new("memory_cards", false)
+	home.add_child(g3)
+	await _wait(2.4)
+	var mg := g3.game as MemoryGame
+	var first: String = str(mg.deck.cards[0])
+	for i in range(1, mg.deck.cards.size()):
+		if str(mg.deck.cards[i]) == first:
+			mg.flip(0)
+			mg.flip(i)
+			break
+	await _wait(0.4)
+	mg.flip(2)
+	await _shot("oyun-hafiza", 0.4)
+	g3.close()
+	g3.close()
+	var g4 := MiniGameScreen.new("season_fest", true)
+	home.add_child(g4)
+	await _shot("oyun-mevsim-senligi", 3.6)
+	g4.close()
+	g4.close()
+
+	# Rozetler, koleksiyon, gökkuşağı
+	c.stats["touches"] = 50
+	Progress.collect(c, "weather", "rain")
+	Progress.collect(c, "foods", "item_apple")
+	GameState.refresh_world()
+	home.call("open_panel", "achievements")
+	await _shot("rozetler", 0.6)
+	home.call("close_overlay")
+	home.call("open_panel", "collection")
+	await _shot("koleksiyon", 0.6)
+	home.call("close_overlay")
+	GameState.rainbow_until = GameState.now() + 600.0
+	GameState.sim.start_activity("garden_play")
+	home.call("set_room", "garden", false)
+	await _shot("bahce-gokkusagi", 0.8)
+	GameState.rainbow_until = 0.0
 
 	GameState.sim.start_activity("eat_snack")
 	home.call("set_room", "kitchen", false)
@@ -156,6 +247,44 @@ func _run() -> void:
 	GameState.stop()
 	print("SHOTS OK ", _n)
 	get_tree().quit(0)
+
+
+## Altı türün yan yana çizimi (barınaktaki görünüşleriyle).
+func _species_sheet() -> Control:
+	var root := ColorRect.new()
+	root.color = Color("fff1e0")
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(root)
+	var title := UiStyle.title("Peridrama dostları", 54)
+	title.position = Vector2(0, 40)
+	title.size = Vector2(720, 80)
+	root.add_child(title)
+	var i: int = 0
+	for sp in PetSim.species_ids():
+		var col: int = i % 2
+		var row: int = i / 2
+		var holder := Control.new()
+		holder.position = Vector2(30 + col * 340, 150 + row * 370)
+		holder.size = Vector2(320, 350)
+		root.add_child(holder)
+		var bg := Panel.new()
+		bg.add_theme_stylebox_override("panel", UiStyle.box(UiStyle.WHITE, 30, 4, 4))
+		bg.size = holder.size
+		holder.add_child(bg)
+		var pv := PetView.new({"id": "sheet_" + str(sp), "species": str(sp), "activity": "play" if i % 3 == 0 else "idle",
+			"needs": {"hunger": 80.0, "energy": 80.0, "hygiene": 80.0, "fun": 80.0, "affection": 80.0}})
+		pv.interactive = false
+		holder.add_child(pv)
+		var k: float = 0.82 if PetSim.habitat({"species": str(sp)}) != "floor" else 0.92
+		pv.scale = Vector2(k, k)
+		pv.position = Vector2(160, 300) - Vector2(150, 300) if PetSim.habitat({"species": str(sp)}) == "floor" else Vector2(160, 300) - Vector2(120, 340)
+		var l := UiStyle.label(PetSim.species_label(str(sp)), 30)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.position = Vector2(0, 304)
+		l.size = Vector2(320, 40)
+		holder.add_child(l)
+		i += 1
+	return root
 
 
 func _wait(seconds: float) -> void:

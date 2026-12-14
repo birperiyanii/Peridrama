@@ -35,6 +35,10 @@ var _weather_icon: TextureRect
 var _weather_label: Label
 var _toast: Label
 var _actions_age: String = ""
+var _pet_bubble: SpeechBubble
+var _pet_bubble_id: String = ""
+var _stray_shown: bool = false
+var _game: MiniGameScreen = null
 
 
 func _ready() -> void:
@@ -48,6 +52,8 @@ func _ready() -> void:
 	GameState.wallet_changed.connect(_refresh_wallet)
 	GameState.reward_given.connect(_on_reward)
 	GameState.stage_changed.connect(_on_stage_changed)
+	GameState.achievement_unlocked.connect(_on_achievement)
+	GameState.pets_changed.connect(func() -> void: _rebuild_actions())
 	var r: String = RoomActivity.room_for(GameState.character.current_activity)
 	set_room(r if r != "" else "living", false)
 	if not GameState.offline_summary.is_empty():
@@ -105,9 +111,9 @@ func _build() -> void:
 		meters.add_child(m)
 		_meters[need_id] = m
 
-	# --- hızlı erişim (sağ kenar): telefon, gardırop, envanter, günlük, albüm
+	# --- hızlı erişim (sağ kenar): telefon, gardırop, envanter, oyunlar, hayvanlar, günlük, albüm
 	var quick := VBoxContainer.new()
-	quick.add_theme_constant_override("separation", 12)
+	quick.add_theme_constant_override("separation", 10)
 	quick.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	quick.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	quick.offset_top = 262
@@ -117,11 +123,13 @@ func _build() -> void:
 		["phone", "res://assets/ui/btn_phone.svg"],
 		["wardrobe", "res://assets/ui/btn_wardrobe.svg"],
 		["inventory", "res://assets/ui/btn_inventory.svg"],
+		["games", "res://assets/ui/app_games.svg"],
+		["pets", "res://assets/ui/btn_pets.svg"],
 		["journal", "res://assets/ui/btn_journal.svg"],
 		["album", "res://assets/ui/btn_album.svg"],
 	]:
 		var kind: String = str(q[0])
-		var qb := UiStyle.round_button(UiStyle.tex(str(q[1])), 78)
+		var qb := UiStyle.round_button(UiStyle.tex(str(q[1])), 72)
 		qb.pressed.connect(func() -> void: open_panel(kind))
 		quick.add_child(qb)
 
@@ -143,6 +151,9 @@ func _build() -> void:
 	_bubble = SpeechBubble.new("speech")
 	_bubble.tail_left = true
 	add_child(_bubble)
+	_pet_bubble = SpeechBubble.new("speech")
+	_pet_bubble.tail_left = true
+	add_child(_pet_bubble)
 
 	# --- karakter başka odadayken bilgi kartı
 	_away_banner = _build_away_banner()
@@ -268,7 +279,7 @@ func _refresh_wallet() -> void:
 func _show_toast(text: String) -> void:
 	_toast.text = text
 	_toast.modulate.a = 1.0
-	_toast.position.y = 0.0
+	move_child(_toast, -1)
 	var tw := create_tween()
 	tw.tween_interval(1.6)
 	tw.tween_property(_toast, "modulate:a", 0.0, 0.5)
@@ -278,6 +289,13 @@ func _on_reward(amounts: Dictionary, reason: String) -> void:
 	if reason == "stage":
 		return
 	_show_toast("+" + Wallet.price_text(amounts))
+
+
+func _on_achievement(a: Dictionary) -> void:
+	_show_toast("Yeni rozet: %s!  +%s" % [str(a.get("title", "")), Wallet.price_text(a.get("reward", {}))])
+	var ch := _character()
+	if ch != null and _char_present:
+		ch.spawn_fx("res://assets/ui/fx_heart.svg", 5, 160.0)
 
 
 func _on_stage_changed(stage: String) -> void:
@@ -374,6 +392,7 @@ func set_room(id: String, animate: bool = true) -> void:
 	if RoomActivity.room(id).is_empty():
 		return
 	_room = id
+	GameState.visit_room(id)
 	for rid in _nav_buttons.keys():
 		var b: Button = _nav_buttons[rid]
 		var selected: bool = rid == id
@@ -396,6 +415,7 @@ func set_room(id: String, animate: bool = true) -> void:
 	_update_banner()
 	_bubble.hide_now()
 	_thought.hide_now()
+	_pet_bubble.hide_now()
 	if animate:
 		UiStyle.pop(_nav_buttons[id], 0.1)
 		_stage_holder.modulate.a = 0.4
@@ -419,6 +439,9 @@ func _rebuild_view() -> void:
 		cv.character.tapped.connect(_on_character_tapped)
 		cv.character.item_dropped.connect(_on_item_dropped)
 		cv.character.item_hover.connect(_on_item_hover)
+		cv.pet_tapped.connect(_on_pet_tapped)
+		cv.pet_item_dropped.connect(_on_pet_item_dropped)
+		_sync_pets()
 	_sync_view()
 
 
@@ -440,6 +463,16 @@ func _rebuild_actions() -> void:
 		shop_b.pressed.connect(func() -> void: open_panel("shop_market"))
 		_actions_row.add_child(shop_b)
 		return
+	# Bahçede sokak hayvanı varsa ona uygun mamalar sürüklenebilir.
+	if _room == "garden" and PetSim.has_stray(c):
+		var foods: Array = PetSim.species_def(str(c.stray["species"])).get("foods", [])
+		for f in foods:
+			if Inventory.count(c, str(f)) > 0:
+				var pf := ItemButton.new(str(f), "", "drag", 108)
+				pf.set_badge(Inventory.count(c, str(f)))
+				pf.item_tapped.connect(func(_i: String, _a: String, _m: String) -> void:
+					_pet_say("stray", "Mamayı sürükleyip ona bırak.", UiStyle.item_tex(str(f))))
+				_actions_row.add_child(pf)
 	for a in room.get("actions", []):
 		var act: String = str(a["activity"])
 		if not ActivityDB.age_ok(act, c.age_cache):
@@ -470,7 +503,9 @@ func _process(delta: float) -> void:
 		var cv := _view as CartoonRoomView
 		cv.set_stage(stage)
 		cv.set_weather(str(GameState.weather.get("kind", "sunny")))
+		cv.set_rainbow(GameState.rainbow_active())
 		cv.set_decor(c.decor.get(_room, {}))
+		_sync_pets()
 		if _overlay == null:
 			cv.character.setup(c.appearance)
 	if stage != _actions_age:
@@ -498,6 +533,9 @@ func _process(delta: float) -> void:
 	for b in _actions_row.get_children():
 		if b is ItemButton:
 			(b as ItemButton).modulate.a = 1.0 if _char_present else 0.45
+	if _room == "garden" and PetSim.has_stray(c) != _stray_shown:
+		_stray_shown = PetSim.has_stray(c)
+		_rebuild_actions()
 	_thought_timer -= delta
 	if _thought_timer <= 0.0:
 		_thought_timer = 14.0
@@ -521,6 +559,14 @@ func _place_bubbles() -> void:
 	if _thought.visible:
 		var x2: float = rect.position.x + rect.size.x * 0.38 - _thought.size.x
 		_thought.position = Vector2(clampf(x2, 12.0, size.x - _thought.size.x - 104.0), maxf(250.0, head_y - _thought.size.y - 10.0))
+	if _pet_bubble.visible and _view is CartoonRoomView:
+		var pr: Rect2 = (_view as CartoonRoomView).pet_rect(_pet_bubble_id)
+		if pr.size == Vector2.ZERO:
+			_pet_bubble.hide_now()
+		else:
+			_pet_bubble.position = Vector2(
+				clampf(pr.position.x + pr.size.x * 0.55, 12.0, size.x - _pet_bubble.size.x - 104.0),
+				maxf(250.0, pr.position.y + pr.size.y * 0.1 - _pet_bubble.size.y))
 
 
 func _update_banner() -> void:
@@ -673,6 +719,115 @@ func suggest(activity: String, item: String = "") -> String:
 	return result
 
 
+# ------------------------------------------------------------------ evcil hayvanlar
+
+## Bu odadaki hayvanlar: yerdeki hayvanlar kendi odalarında, kafes ve fanus oturma odasında.
+func _sync_pets() -> void:
+	if not (_view is CartoonRoomView):
+		return
+	var c: CharacterData = GameState.character
+	var here: Array = []
+	for p in c.pets:
+		var r: String = "living" if PetSim.habitat(p) != "floor" else str(p.get("room", "living"))
+		if r == _room:
+			here.append(p)
+	var stray: String = str(c.stray.get("species", "")) if _room == "garden" else ""
+	(_view as CartoonRoomView).set_pets(here, stray)
+
+
+func _pet_say(pet_id: String, text: String, icon: Texture2D = null) -> void:
+	if text == "":
+		return
+	_pet_bubble_id = pet_id
+	_pet_bubble.show_text(text, icon, 2.4, 300.0)
+	_place_bubbles()
+
+
+func _pet_view(pet_id: String) -> PetView:
+	if _view is CartoonRoomView:
+		return (_view as CartoonRoomView).pet_view(pet_id)
+	return null
+
+
+func _on_pet_tapped(pet_id: String) -> void:
+	var c: CharacterData = GameState.character
+	if pet_id == "stray":
+		var trust: float = float(c.stray.get("trust", 0.0))
+		if trust >= 0.99:
+			open_panel("pets")
+		else:
+			var pv0 := _pet_view(pet_id)
+			if pv0 != null:
+				pv0.react("shy")
+			_pet_say(pet_id, "Ürkek bakıyor... Her gün biraz mama bırakırsan sana güvenebilir.")
+		return
+	var pet: Dictionary = PetSim.find(c, pet_id)
+	if pet.is_empty():
+		return
+	var r: String = GameState.pet_touch(pet_id)
+	var pv := _pet_view(pet_id)
+	if pv != null:
+		pv.react(r)
+	_pet_say(pet_id, PetLines.pet_line(pet, r))
+
+
+func _on_pet_item_dropped(pet_id: String, item: String) -> void:
+	var c: CharacterData = GameState.character
+	if pet_id == "stray":
+		var rs: String = GameState.feed_stray(item)
+		var msg: String = {
+			"fed": "Yavaşça yaklaştı ve mamayı yedi. Sana biraz daha güveniyor.",
+			"ready": "Artık sana güveniyor! Hayvanlar ekranından onu sahiplenebilirsin.",
+			"already": "Bugün zaten yedi. Yarın yine gel.",
+			"wrong_food": "Bunu yemez.", "empty": "Mama kalmamış.",
+		}.get(rs, "")
+		var pv0 := _pet_view(pet_id)
+		if pv0 != null:
+			pv0.react("happy" if rs == "fed" or rs == "ready" else "shy")
+		_pet_say(pet_id, msg, UiStyle.item_tex(item))
+		_rebuild_actions()
+		return
+	var pet: Dictionary = PetSim.find(c, pet_id)
+	if pet.is_empty():
+		return
+	var r: String = GameState.pet_feed(pet_id, item)
+	var pv := _pet_view(pet_id)
+	if pv != null:
+		pv.react("happy" if r == "accepted" else ("shy" if r == "full" else "annoyed"))
+	_pet_say(pet_id, PetLines.pet_line(pet, "fed_" + r), UiStyle.item_tex(item))
+
+
+# ------------------------------------------------------------------ mini oyunlar
+
+## Oyunlar ekranından seçilen oyun. Birlikte oyunlarda karakter önce kabul etmeli.
+func start_minigame(game_id: String) -> String:
+	var def: Dictionary = MiniGames.game_def(game_id)
+	if def.is_empty() or _game != null:
+		return ""
+	var together: bool = str(def.get("category", "")) == "together"
+	if together:
+		var r: String = GameState.ask_to_play()
+		if r != "accepted":
+			close_overlay()
+			_react(r)
+			var lines: Dictionary = {
+				"sleeping": UiStyle.dialogue("touch_sleeping"),
+				"tired": "Çok yorgunum, sonra oynayalım mı?",
+				"refused": "Şimdi canım oyun istemiyor.",
+				"postponed": "Biraz sonra oynayalım, olur mu?",
+				"undecided": "Hmm... bilemedim.",
+			}
+			_say(str(lines.get(r, "")), UiStyle.tex("res://assets/ui/app_games.svg"))
+			return r
+	close_overlay()
+	_game = MiniGameScreen.new(game_id, together)
+	_game.closed.connect(func() -> void:
+		_game = null
+		_refresh_wallet())
+	add_child(_game)
+	return "accepted"
+
+
 # ------------------------------------------------------------------ pencereler
 
 func _open_overlay(panel: OverlayPanel) -> void:
@@ -724,6 +879,20 @@ func open_panel(kind: String) -> void:
 			_open_overlay(ShopPanel.new("furniture"))
 		"shop_clothes":
 			_open_overlay(ShopPanel.new("clothes"))
+		"pets":
+			var pp := PetPanel.new()
+			pp.open_app.connect(func(app: String) -> void: _open_app.call_deferred(app))
+			_open_overlay(pp)
+		"shelter":
+			_open_overlay(ShelterPanel.new())
+		"games":
+			var gp := GamesPanel.new()
+			gp.play.connect(func(gid: String) -> void: start_minigame.call_deferred(gid))
+			_open_overlay(gp)
+		"achievements":
+			_open_overlay(AchievementsPanel.new("badges"))
+		"collection":
+			_open_overlay(AchievementsPanel.new("collection"))
 
 
 func _open_app(app: String) -> void:
@@ -747,5 +916,8 @@ func _mode_info(mode_id: String) -> Dictionary:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_GO_BACK_REQUEST and _overlay != null:
-		_overlay.close()
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		if _game != null:
+			_game.close()
+		elif _overlay != null:
+			_overlay.close()

@@ -17,6 +17,13 @@ var weather: String = "sunny":
 				_fx.kind = v
 			queue_redraw()
 
+## Nadir olay: yağmurdan sonra gökkuşağı.
+var rainbow: bool = false:
+	set(v):
+		if v != rainbow:
+			rainbow = v
+			queue_redraw()
+
 var _stars: PackedVector2Array = PackedVector2Array()
 var _fx: WeatherFx
 
@@ -79,6 +86,13 @@ func _draw() -> void:
 		var sun := Vector2(size.x * 0.72, size.y * 0.25)
 		draw_circle(sun, 64.0 * s, Color(1.0, 0.86, 0.4, 0.35), true, -1.0, true)
 		draw_circle(sun, 46.0 * s, Color("ffd166"), true, -1.0, true)
+	if rainbow and not is_night():
+		var center := Vector2(size.x * 0.42, size.y * 0.5)
+		var cols: Array = [Color("ff6b6b"), Color("ffa94d"), Color("ffd166"), Color("6cc070"), Color("8fd3ff"), Color("a78bfa")]
+		for i in cols.size():
+			var col: Color = cols[i]
+			col.a = 0.55
+			draw_arc(center, (300.0 - i * 18.0) * s, PI, TAU, 48, col, 18.0 * s, true)
 	if _cloudy():
 		var cc := Color(1, 1, 1, 0.92) if weather in ["cloudy", "snow"] else Color("d5dbe6")
 		for p in [Vector2(0.2, 0.2), Vector2(0.62, 0.3), Vector2(0.88, 0.16), Vector2(0.4, 0.42)]:

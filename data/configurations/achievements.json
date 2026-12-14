@@ -1,0 +1,447 @@
+{
+ "schema_version": 1,
+ "categories": [
+  {
+   "id": "life",
+   "label": "Yaşam",
+   "color": "#ffd166"
+  },
+  {
+   "id": "social",
+   "label": "Sosyal",
+   "color": "#ff9aa2"
+  },
+  {
+   "id": "explore",
+   "label": "Keşif",
+   "color": "#9fe3c4"
+  },
+  {
+   "id": "skill",
+   "label": "Yetenek",
+   "color": "#8fd3ff"
+  },
+  {
+   "id": "minigame",
+   "label": "Mini oyun",
+   "color": "#c4a7ff"
+  },
+  {
+   "id": "collection",
+   "label": "Koleksiyon",
+   "color": "#ffb26b"
+  },
+  {
+   "id": "rare",
+   "label": "Nadir olay",
+   "color": "#7fd1c7"
+  }
+ ],
+ "achievements": [
+  {
+   "id": "first_steps",
+   "cat": "life",
+   "title": "Yeni Bir Hayat",
+   "desc": "İlk 5 etkinliği tamamla.",
+   "icon": "res://assets/ui/mode_classic.svg",
+   "stat": "activities",
+   "gte": 5,
+   "reward": {
+    "silver": 20
+   }
+  },
+  {
+   "id": "stage_childhood",
+   "cat": "life",
+   "title": "Büyüyorum",
+   "desc": "Çocukluğa geç.",
+   "icon": "res://assets/ui/need_fun.svg",
+   "stat": "stage_childhood",
+   "gte": 1,
+   "reward": {
+    "gold": 1
+   }
+  },
+  {
+   "id": "stage_teen",
+   "cat": "life",
+   "title": "Gençlik Yılları",
+   "desc": "Gençliğe geç.",
+   "icon": "res://assets/items/item_phone.svg",
+   "stat": "stage_teen",
+   "gte": 1,
+   "reward": {
+    "gold": 2
+   }
+  },
+  {
+   "id": "stage_adult",
+   "cat": "life",
+   "title": "Kendi Ayakları Üstünde",
+   "desc": "Yetişkinliğe geç.",
+   "icon": "res://assets/ui/btn_wardrobe.svg",
+   "stat": "stage_adult",
+   "gte": 1,
+   "reward": {
+    "gold": 2
+   }
+  },
+  {
+   "id": "stage_elder",
+   "cat": "life",
+   "title": "Bilge",
+   "desc": "Yaşlılığa ulaş.",
+   "icon": "res://assets/items/item_book.svg",
+   "stat": "stage_elder",
+   "gte": 1,
+   "reward": {
+    "gold": 3
+   }
+  },
+  {
+   "id": "journal_10",
+   "cat": "life",
+   "title": "Günlük Yazarı",
+   "desc": "Günlüğe 10 sayfa yazılsın.",
+   "icon": "res://assets/ui/btn_journal.svg",
+   "stat": "journal_pages",
+   "gte": 10,
+   "reward": {
+    "silver": 40
+   }
+  },
+  {
+   "id": "touch_50",
+   "cat": "social",
+   "title": "Sevgi Dolu",
+   "desc": "Karakterine 50 kez dokun.",
+   "icon": "res://assets/ui/fx_heart.svg",
+   "stat": "touches",
+   "gte": 50,
+   "reward": {
+    "silver": 30
+   }
+  },
+  {
+   "id": "accepted_25",
+   "cat": "social",
+   "title": "Uyum",
+   "desc": "25 önerin kabul edilsin.",
+   "icon": "res://assets/ui/need_social.svg",
+   "stat": "accepted",
+   "gte": 25,
+   "reward": {
+    "silver": 40
+   }
+  },
+  {
+   "id": "trust_70",
+   "cat": "social",
+   "title": "Sana Güveniyor",
+   "desc": "Karakterinin sana güveni yüksek olsun.",
+   "icon": "res://assets/ui/need_health.svg",
+   "stat": "bond_trust_pct",
+   "gte": 70,
+   "reward": {
+    "gold": 3
+   }
+  },
+  {
+   "id": "pet_first",
+   "cat": "social",
+   "title": "Yeni Dost",
+   "desc": "Bir evcil hayvan sahiplen.",
+   "icon": "res://assets/ui/btn_pets.svg",
+   "stat": "pets",
+   "gte": 1,
+   "reward": {
+    "silver": 30
+   }
+  },
+  {
+   "id": "pet_cuddles_20",
+   "cat": "social",
+   "title": "Can Dostu",
+   "desc": "Karakterin hayvanını 20 kez sevsin.",
+   "icon": "res://assets/ui/btn_pets.svg",
+   "stat": "pet_cuddles",
+   "gte": 20,
+   "reward": {
+    "gold": 2
+   }
+  },
+  {
+   "id": "rooms_all",
+   "cat": "explore",
+   "title": "Ev Turu",
+   "desc": "Beş odanın hepsine bak.",
+   "icon": "res://assets/ui/room_living.svg",
+   "stat": "rooms_count",
+   "gte": 5,
+   "reward": {
+    "silver": 15
+   }
+  },
+  {
+   "id": "weather_all",
+   "cat": "explore",
+   "title": "Her Havada",
+   "desc": "Güneş, bulut, yağmur, kar ve fırtınayı gör.",
+   "icon": "res://assets/ui/weather_storm.svg",
+   "stat": "weather_count",
+   "gte": 5,
+   "reward": {
+    "gold": 2
+   }
+  },
+  {
+   "id": "garden_10",
+   "cat": "explore",
+   "title": "Bahçıvan",
+   "desc": "Çiçekler 10 kez sulansın.",
+   "icon": "res://assets/ui/room_garden.svg",
+   "stat": "act_water_plants",
+   "gte": 10,
+   "reward": {
+    "silver": 40
+   }
+  },
+  {
+   "id": "stray_home",
+   "cat": "explore",
+   "title": "Sokaktan Gelen Dost",
+   "desc": "Bahçeye gelen bir hayvanı sahiplen.",
+   "icon": "res://assets/ui/app_shelter.svg",
+   "stat": "stray_adopted",
+   "gte": 1,
+   "reward": {
+    "gold": 3
+   }
+  },
+  {
+   "id": "skill_50",
+   "cat": "skill",
+   "title": "Becerikli",
+   "desc": "Herhangi bir beceri yarıya ulaşsın.",
+   "icon": "res://assets/ui/need_fun.svg",
+   "stat": "skill_max_pct",
+   "gte": 50,
+   "reward": {
+    "gold": 2
+   }
+  },
+  {
+   "id": "read_10",
+   "cat": "skill",
+   "title": "Kitap Kurdu",
+   "desc": "10 kez kitap okunsun.",
+   "icon": "res://assets/items/item_book.svg",
+   "stat": "act_read_book",
+   "gte": 10,
+   "reward": {
+    "silver": 40
+   }
+  },
+  {
+   "id": "mg_first",
+   "cat": "minigame",
+   "title": "İlk Oyun",
+   "desc": "Bir mini oyun oyna.",
+   "icon": "res://assets/ui/app_games.svg",
+   "stat": "mg_plays",
+   "gte": 1,
+   "reward": {
+    "silver": 10
+   }
+  },
+  {
+   "id": "mg_10",
+   "cat": "minigame",
+   "title": "Oyunsever",
+   "desc": "10 mini oyun oyna.",
+   "icon": "res://assets/ui/app_games.svg",
+   "stat": "mg_plays",
+   "gte": 10,
+   "reward": {
+    "gold": 1
+   }
+  },
+  {
+   "id": "catch_30",
+   "cat": "minigame",
+   "title": "Usta Yakalayıcı",
+   "desc": "Meyve Yakala'da 30 puan yap.",
+   "icon": "res://assets/items/item_apple.svg",
+   "stat": "mg_fruit_catch_best",
+   "gte": 30,
+   "reward": {
+    "gold": 2
+   }
+  },
+  {
+   "id": "memory_90",
+   "cat": "minigame",
+   "title": "Fil Hafızası",
+   "desc": "Hafıza Kartları'nda 90 puan yap.",
+   "icon": "res://assets/ui/app_collection.svg",
+   "stat": "mg_memory_cards_best",
+   "gte": 90,
+   "reward": {
+    "gold": 2
+   }
+  },
+  {
+   "id": "bubble_40",
+   "cat": "minigame",
+   "title": "Baloncuk Ustası",
+   "desc": "Baloncuk Patlat'ta 40 puan yap.",
+   "icon": "res://assets/ui/fx_bubble.svg",
+   "stat": "mg_bubble_pop_best",
+   "gte": 40,
+   "reward": {
+    "gold": 2
+   }
+  },
+  {
+   "id": "clothes_6",
+   "cat": "collection",
+   "title": "Moda Tutkunu",
+   "desc": "Gardırobunda 6 parça olsun.",
+   "icon": "res://assets/ui/app_clothes.svg",
+   "stat": "wardrobe_count",
+   "gte": 6,
+   "reward": {
+    "silver": 50
+   }
+  },
+  {
+   "id": "decor_5",
+   "cat": "collection",
+   "title": "Dekoratör",
+   "desc": "5 dekor eşyası yerleştir.",
+   "icon": "res://assets/ui/app_furniture.svg",
+   "stat": "decor_placed",
+   "gte": 5,
+   "reward": {
+    "gold": 1
+   }
+  },
+  {
+   "id": "foods_6",
+   "cat": "collection",
+   "title": "Gurme",
+   "desc": "6 farklı yiyecek tattır.",
+   "icon": "res://assets/items/item_cake.svg",
+   "stat": "foods_count",
+   "gte": 6,
+   "reward": {
+    "gold": 1
+   }
+  },
+  {
+   "id": "rainbow",
+   "cat": "rare",
+   "title": "Gökkuşağı",
+   "desc": "Yağmurdan sonra gökkuşağını yakala.",
+   "icon": "res://assets/ui/weather_rainbow.svg",
+   "stat": "rainbow",
+   "gte": 1,
+   "reward": {
+    "diamond": 1
+   }
+  },
+  {
+   "id": "storm_sleep",
+   "cat": "rare",
+   "title": "Fırtınada Uyku",
+   "desc": "Fırtına varken mışıl mışıl uyusun.",
+   "icon": "res://assets/ui/weather_storm.svg",
+   "stat": "storm_sleep",
+   "gte": 1,
+   "reward": {
+    "gold": 3
+   }
+  },
+  {
+   "id": "snow_play",
+   "cat": "rare",
+   "title": "Kar Keyfi",
+   "desc": "Karda bahçede oynasın.",
+   "icon": "res://assets/ui/weather_snow.svg",
+   "stat": "snow_play",
+   "gte": 1,
+   "reward": {
+    "gold": 3
+   }
+  }
+ ],
+ "collections": [
+  {
+   "id": "clothes",
+   "label": "Kıyafetler",
+   "source": "items",
+   "categories": [
+    "clothing",
+    "accessory"
+   ]
+  },
+  {
+   "id": "decor",
+   "label": "Oyuncak ve dekor",
+   "source": "items",
+   "categories": [
+    "decor"
+   ]
+  },
+  {
+   "id": "foods",
+   "label": "Lezzetler",
+   "source": "items",
+   "categories": [
+    "food"
+   ]
+  },
+  {
+   "id": "weather",
+   "label": "Gökyüzü",
+   "source": "list",
+   "entries": [
+    {
+     "id": "sunny",
+     "label": "Güneşli",
+     "icon": "res://assets/ui/weather_sunny.svg"
+    },
+    {
+     "id": "cloudy",
+     "label": "Bulutlu",
+     "icon": "res://assets/ui/weather_cloudy.svg"
+    },
+    {
+     "id": "rain",
+     "label": "Yağmurlu",
+     "icon": "res://assets/ui/weather_rain.svg"
+    },
+    {
+     "id": "snow",
+     "label": "Karlı",
+     "icon": "res://assets/ui/weather_snow.svg"
+    },
+    {
+     "id": "storm",
+     "label": "Fırtınalı",
+     "icon": "res://assets/ui/weather_storm.svg"
+    },
+    {
+     "id": "rainbow",
+     "label": "Gökkuşağı",
+     "icon": "res://assets/ui/weather_rainbow.svg"
+    }
+   ]
+  },
+  {
+   "id": "species",
+   "label": "Dostlar",
+   "source": "pets"
+  }
+ ]
+}

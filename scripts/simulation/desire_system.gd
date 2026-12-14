@@ -40,6 +40,11 @@ static func _create(c: CharacterData, rng: RandomNumberGenerator, now_unix: floa
 		if already:
 			continue
 		var def: Dictionary = ActivityDB.get_def(id)
+		# İstek ihtiyaçtan bağımsızdır ama imkânsız olamaz: yaşa uygun olmalı, hayvan gerektiriyorsa hayvan olmalı.
+		if not ActivityDB.age_ok(id, c.age_cache):
+			continue
+		if def.has("requires_pet") and not PetSim.matches(c, def["requires_pet"]):
+			continue
 		var w: float = maxf(0.05, float(def.get("desire_weight", 0.5)) + 0.8 * ActivityDB.affinity(c, id))
 		candidates.append(id)
 		weights.append(w)

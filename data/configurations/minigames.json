@@ -1,0 +1,134 @@
+{
+ "schema_version": 1,
+ "games": [
+  {
+   "id": "fruit_catch",
+   "label": "Meyve Yakala",
+   "category": "together",
+   "icon": "res://assets/items/item_apple.svg",
+   "color": "#ffb26b",
+   "desc": "Sepeti kaydır, düşenleri yakala. Bulutlardan kaç!",
+   "skill": "dexterity",
+   "duration": 45.0,
+   "spawn_every": 0.8,
+   "spawn_min": 0.38,
+   "fall_speed": 330.0,
+   "fall_speed_max": 640.0,
+   "cloud_chance": 0.18
+  },
+  {
+   "id": "bubble_pop",
+   "label": "Baloncuk Patlat",
+   "category": "together",
+   "icon": "res://assets/ui/fx_bubble.svg",
+   "color": "#8fd3ff",
+   "desc": "Yükselen baloncuklara dokun. Altın baloncuk 3 puan!",
+   "skill": "reflex",
+   "duration": 40.0,
+   "spawn_every": 0.55,
+   "spawn_min": 0.3,
+   "rise_speed": 170.0,
+   "rise_speed_max": 330.0,
+   "gold_chance": 0.12
+  },
+  {
+   "id": "memory_cards",
+   "label": "Hafıza Kartları",
+   "category": "daily",
+   "icon": "res://assets/ui/app_collection.svg",
+   "color": "#c4a7ff",
+   "desc": "Kartları çevir, eşlerini bul. Ne kadar az hamle, o kadar çok puan.",
+   "skill": "memory",
+   "pairs": 6,
+   "columns": 3
+  },
+  {
+   "id": "season_fest",
+   "label": "Mevsim Şenliği",
+   "category": "special",
+   "icon": "res://assets/ui/app_calendar.svg",
+   "color": "#9fe3c4",
+   "desc": "Mevsimin özel oyunu: kışın kar taneleri, baharda çiçekler, yazın dondurma, güzün yapraklar.",
+   "skill": "dexterity",
+   "duration": 40.0,
+   "spawn_every": 0.6,
+   "spawn_min": 0.32,
+   "fall_speed": 300.0,
+   "fall_speed_max": 560.0,
+   "cloud_chance": 0.0,
+   "bonus": 1.5
+  }
+ ],
+ "categories": {
+  "together": {
+   "label": "Birlikte Oyun",
+   "hint": "Karakterinle oynarsın; o da isteyip istemediğine kendisi karar verir."
+  },
+  "daily": {
+   "label": "Günlük Oyunlar",
+   "hint": "Günün ilk oyunu 1 Altın kazandırır. Kaçırmanın cezası yok."
+  },
+  "special": {
+   "label": "Özel Etkinlik",
+   "hint": "Mevsime göre değişir."
+  }
+ },
+ "themes": {
+  "infancy": [
+   "mg_duck",
+   "item_blocks",
+   "item_ball",
+   "item_bottle"
+  ],
+  "childhood": [
+   "item_apple",
+   "item_cookie",
+   "item_cake",
+   "item_ball"
+  ],
+  "teen": [
+   "mg_star",
+   "mg_note",
+   "item_gamepad",
+   "item_phone"
+  ],
+  "adult": [
+   "item_apple",
+   "item_sandwich",
+   "item_milk",
+   "mg_star"
+  ],
+  "elder": [
+   "mg_flower",
+   "item_book",
+   "mg_teacup",
+   "item_apple"
+  ]
+ },
+ "seasons": {
+  "Kış": [
+   "mg_snowflake"
+  ],
+  "İlkbahar": [
+   "mg_flower"
+  ],
+  "Yaz": [
+   "mg_icecream"
+  ],
+  "Sonbahar": [
+   "mg_leaf"
+  ]
+ },
+ "skills": {
+  "dexterity": {
+   "label": "El becerisi"
+  },
+  "reflex": {
+   "label": "Refleks"
+  },
+  "memory": {
+   "label": "Hafıza"
+  }
+ },
+ "skill_per_game": 0.03
+}

@@ -515,6 +515,216 @@
       "room": "living",
       "prop": "item_blocks",
       "want": "Oyuncaklarımla oynamak istiyorum"
+    },
+    "pet_play": {
+      "label": "Hayvanıyla oynuyor",
+      "suggest_label": "Hayvanıyla oynasın",
+      "duration_sec": 600,
+      "drivers": {
+        "fun": 0.7,
+        "social": 0.4
+      },
+      "effects": {
+        "fun": 30,
+        "social": 12,
+        "energy": -6
+      },
+      "emotion_impulses": {
+        "happiness": 0.15,
+        "loneliness": -0.15,
+        "boredom": -0.15
+      },
+      "hour_pref": [
+        [
+          8,
+          20,
+          0.15
+        ],
+        [
+          0,
+          7,
+          -0.8
+        ]
+      ],
+      "affinity": {
+        "warmth": 0.4,
+        "extraversion": 0.2,
+        "spontaneity": 0.2
+      },
+      "emotion_pull": {
+        "loneliness": 0.5,
+        "boredom": 0.3
+      },
+      "desire_weight": 0.9,
+      "memory_valence": 0.45,
+      "room": "living",
+      "prop": "item_ball",
+      "want": "Hayvanımla oynamak istiyorum",
+      "min_age": 2,
+      "requires_pet": {
+        "action": "play"
+      }
+    },
+    "pet_cuddle": {
+      "label": "Hayvanını seviyor",
+      "suggest_label": "Hayvanını sevsin",
+      "duration_sec": 420,
+      "drivers": {
+        "social": 0.6
+      },
+      "effects": {
+        "social": 16,
+        "fun": 6
+      },
+      "emotion_impulses": {
+        "happiness": 0.12,
+        "sadness": -0.15,
+        "loneliness": -0.2,
+        "anxiety": -0.1
+      },
+      "hour_pref": [
+        [
+          18,
+          23,
+          0.15
+        ]
+      ],
+      "affinity": {
+        "warmth": 0.5,
+        "sensitivity": 0.2
+      },
+      "emotion_pull": {
+        "sadness": 0.6,
+        "loneliness": 0.5,
+        "anxiety": 0.3
+      },
+      "desire_weight": 0.8,
+      "memory_valence": 0.4,
+      "room": "living",
+      "prop": "item_pillow",
+      "want": "Hayvanıma sarılmak istiyorum",
+      "min_age": 1,
+      "requires_pet": {
+        "action": "pet",
+        "habitat": "floor"
+      }
+    },
+    "pet_feed": {
+      "label": "Hayvanını besliyor",
+      "suggest_label": "Hayvanını beslesin",
+      "duration_sec": 180,
+      "drivers": {},
+      "effects": {
+        "social": 4
+      },
+      "emotion_impulses": {
+        "happiness": 0.05
+      },
+      "hour_pref": [
+        [
+          7,
+          10,
+          0.2
+        ],
+        [
+          17,
+          20,
+          0.2
+        ]
+      ],
+      "affinity": {
+        "warmth": 0.3,
+        "orderliness": 0.4
+      },
+      "emotion_pull": {},
+      "base": 0.55,
+      "desire_weight": 0.3,
+      "memory_valence": 0.15,
+      "room": "kitchen",
+      "prop": "pet_kibble",
+      "want": "Hayvanımı beslemeliyim",
+      "min_age": 5,
+      "requires_pet": {
+        "need_below": {
+          "hunger": 45
+        }
+      }
+    },
+    "pet_watch": {
+      "label": "Hayvanını izliyor",
+      "suggest_label": "Hayvanını izlesin",
+      "duration_sec": 480,
+      "drivers": {
+        "fun": 0.4
+      },
+      "effects": {
+        "fun": 14,
+        "energy": 3
+      },
+      "emotion_impulses": {
+        "anxiety": -0.15,
+        "anger": -0.1,
+        "happiness": 0.05
+      },
+      "hour_pref": [
+        [
+          19,
+          23,
+          0.1
+        ]
+      ],
+      "affinity": {
+        "patience": 0.4,
+        "curiosity": 0.3,
+        "sensitivity": 0.2
+      },
+      "emotion_pull": {
+        "anxiety": 0.5,
+        "anger": 0.3
+      },
+      "desire_weight": 0.6,
+      "memory_valence": 0.25,
+      "room": "living",
+      "prop": "item_pillow",
+      "want": "Biraz hayvanımı izlemek istiyorum",
+      "min_age": 1,
+      "requires_pet": {
+        "habitat_in": [
+          "cage",
+          "bowl"
+        ]
+      }
+    },
+    "play_together": {
+      "label": "Seninle oynuyor",
+      "suggest_label": "Benimle oyna",
+      "duration_sec": 300,
+      "drivers": {
+        "fun": 0.8,
+        "social": 0.6
+      },
+      "effects": {
+        "fun": 4
+      },
+      "emotion_impulses": {
+        "excitement": 0.1
+      },
+      "affinity": {
+        "extraversion": 0.3,
+        "warmth": 0.3,
+        "spontaneity": 0.2
+      },
+      "emotion_pull": {
+        "boredom": 0.6,
+        "loneliness": 0.5
+      },
+      "desire_weight": 0.5,
+      "memory_valence": 0.0,
+      "prop": "item_gamepad",
+      "want": "Seninle oynamak istiyorum",
+      "min_age": 1,
+      "player_only": true,
+      "suggestable": false
     }
   }
 }

@@ -46,6 +46,7 @@ func tick(real_dt: float, now_unix: float) -> void:
 		desire_created.emit(created)
 	_decay_annoyance(dt)
 	_behave(dt, now_unix)
+	PetSim.tick(c, dt, now_unix, rng)
 	_day_check_timer += real_dt
 	if _day_check_timer >= 10.0:
 		_day_check_timer = 0.0
@@ -116,6 +117,11 @@ func _bt_finish(_ctx: Dictionary, _dt: float) -> int:
 		var m: Dictionary = MemorySystem.add(c, "activity", id, valence, 0.3 + 0.4 * absf(valence), _now)
 		memory_added.emit(m)
 	c.habits[id] = float(c.habits.get(id, 0.0)) + 1.0
+	if id != "idle":
+		Progress.bump(c, "activities")
+		Progress.bump(c, "act_" + id)
+	if id.begins_with("pet_"):
+		PetSim.on_character_activity(c, id, _now, rng)
 	DesireSystem.fulfill(c, id)
 	c.last_activity = id
 	activities_finished += 1
@@ -244,6 +250,7 @@ func catch_up(elapsed_sec: float, now_unix: float) -> Dictionary:
 	top.sort_custom(func(a: String, b: String) -> bool: return int(counts[a]) > int(counts[b]))
 	if top.size() > 3:
 		top = top.slice(0, 3)
+	var pet_top: Dictionary = PetSim.catch_up(c, elapsed_sec, now_unix, rng)
 	var away_memory: Dictionary = MemorySystem.add(c, "away", "", 0.0, 0.4, now_unix)
 	memory_added.emit(away_memory)
 	var entry: Dictionary = JournalWriter.generate(c, rng, now_unix - simulated, now_unix, "away", elapsed_sec)
@@ -254,6 +261,7 @@ func catch_up(elapsed_sec: float, now_unix: float) -> Dictionary:
 		"hours": elapsed_sec / 3600.0,
 		"top_activities": top,
 		"dominant_emotion": EmotionSystem.dominant(c),
+		"pets": pet_top,
 	}
 
 
@@ -291,6 +299,7 @@ func write_first_entry(now_unix: float) -> void:
 
 ## Yaşam dönümü (yeni evre): anı + günlük satırı. Ödülü GameState verir.
 func mark_stage_change(new_stage: String, now_unix: float) -> void:
+	c.stats["stage_" + new_stage] = 1
 	var m: Dictionary = MemorySystem.add(c, "life_event", "stage_" + new_stage, 0.7, 0.95, now_unix)
 	memory_added.emit(m)
 	var text: String = str(PConfig.journal().get("stages", {}).get(new_stage, ""))
@@ -311,6 +320,7 @@ func _check_day_roll(now_unix: float) -> void:
 
 func _push_journal(entry: Dictionary, now_unix: float) -> void:
 	c.journal.append(entry)
+	Progress.bump(c, "journal_pages")
 	c.last_journal_unix = now_unix
 	var keep: int = int(PConfig.simulation()["journal"]["keep"])
 	while c.journal.size() > keep:

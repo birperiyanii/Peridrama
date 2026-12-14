@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+<g stroke="#3b2a24" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="150" cy="222" rx="74" ry="64" fill="#e8c39e"/>
+  <path d="M150 196 C120 196 110 228 114 254 C118 274 182 274 186 254 C190 228 180 196 150 196 Z" fill="#fff4e8" stroke="none"/>
+  <ellipse cx="118" cy="280" rx="26" ry="14" fill="#fff4e8"/>
+  <ellipse cx="182" cy="280" rx="26" ry="14" fill="#fff4e8"/>
+  <ellipse cx="150" cy="124" rx="82" ry="72" fill="#e8c39e"/>
+  <ellipse cx="184" cy="112" rx="28" ry="24" fill="#c99a70" stroke="none"/>
+  <path d="M82 84 C44 86 34 160 58 182 C78 198 100 166 98 118 Z" fill="#a0704c"/>
+  <path d="M218 84 C256 86 266 160 242 182 C222 198 200 166 202 118 Z" fill="#a0704c"/>
+  <ellipse cx="150" cy="162" rx="40" ry="30" fill="#fff4e8" stroke="none"/>
+  <ellipse cx="150" cy="146" rx="17" ry="12" fill="#3b2a24"/>
+  <path d="M150 158 Q140 172 128 166 M150 158 Q160 172 172 166" fill="none" stroke-width="5"/>
+  <path d="M141 170 Q150 194 159 170 Z" fill="#ff8fa3" stroke-width="4"/>
+  <path d="M98 190 Q150 214 202 190 L204 204 Q150 230 96 204 Z" fill="#ff6b6b" stroke-width="5"/>
+  <circle cx="150" cy="222" r="9" fill="#ffc145" stroke-width="4"/>
+</g>
+<ellipse cx="104" cy="150" rx="12" ry="7" fill="#ff8fa3" opacity="0.45"/>
+<ellipse cx="196" cy="150" rx="12" ry="7" fill="#ff8fa3" opacity="0.45"/>
+</svg>

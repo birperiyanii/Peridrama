@@ -18,4 +18,7 @@ static func buy(c: CharacterData, id: String) -> String:
 		c.wardrobe.append(id)
 	else:
 		Inventory.add(c, id, 1)
+	if cat == "decor":
+		Progress.collect(c, "decor", id)
+	Progress.bump(c, "bought")
 	return "ok"

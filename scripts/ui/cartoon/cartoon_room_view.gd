@@ -6,6 +6,12 @@ extends RoomView
 
 const DESIGN := Vector2(720, 1280)
 const FEET := Vector2(360, 1012)
+## Evcil hayvanların yer noktaları (tasarım koordinatı, ayak/taban ortası).
+const PET_SLOTS: Array[Vector2] = [Vector2(128, 1080), Vector2(572, 1088)]
+const STRAY_SLOT := Vector2(610, 1070)
+
+signal pet_tapped(pet_id: String)
+signal pet_item_dropped(pet_id: String, item: String)
 
 var appearance: Dictionary = {}
 var decor: Dictionary = {}          # yuva → eşya (bu oda)
@@ -19,6 +25,10 @@ var _night: ColorRect
 var _present: bool = true
 var _s: float = 1.0
 var _home_pos: Vector2 = Vector2.ZERO
+var _pets_layer: Control
+var _pet_views: Dictionary = {}     # pet id → PetView
+var _stray_view: PetView = null
+var _stray_species: String = ""
 
 
 func view_mode() -> String:
@@ -46,6 +56,10 @@ func _ready() -> void:
 	_night.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_night.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_night)
+	_pets_layer = Control.new()
+	_pets_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_pets_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_pets_layer)
 	character = CartoonCharacter.new()
 	character.skin_color = skin_color
 	character.hair_color = hair_color
@@ -70,6 +84,11 @@ func set_room(p_room: String) -> void:
 func _apply_room() -> void:
 	_bg.texture = UiStyle.tex(str(RoomActivity.room(room_id).get("bg", "")))
 	_build_decor()
+
+
+func set_rainbow(on: bool) -> void:
+	if sky != null:
+		sky.rainbow = on
 
 
 func set_weather(kind: String) -> void:
@@ -150,6 +169,7 @@ func relayout() -> void:
 	if _present:
 		character.position = _home_pos
 	_layout_decor()
+	_layout_pets()
 
 
 func set_character_present(present: bool, animate: bool = true) -> void:
@@ -190,3 +210,81 @@ func set_state(p_activity: String, p_emotion: String, p_hour: float) -> void:
 	if room_id == "bedroom" and _present and RoomActivity.is_sleeping(activity_id):
 		a = maxf(a, 0.55)
 	_night.color.a = a
+
+
+# ------------------------------------------------------------------ evcil hayvanlar
+
+## Bu odadaki hayvanlar (canlı sözlükler; görünüm onları her karede okur) ve bahçedeki sokak hayvanı.
+func set_pets(list: Array, stray_species: String = "") -> void:
+	if _pets_layer == null:
+		return
+	var wanted: Dictionary = {}
+	for p in list:
+		wanted[str(p["id"])] = p
+	for id in _pet_views.keys():
+		if not wanted.has(id):
+			(_pet_views[id] as PetView).queue_free()
+			_pet_views.erase(id)
+	var changed: bool = false
+	for id in wanted.keys():
+		if not _pet_views.has(id):
+			var pv := PetView.new(wanted[id])
+			pv.tapped.connect(func(pid: String) -> void: pet_tapped.emit(pid))
+			pv.item_dropped.connect(func(pid: String, item: String) -> void: pet_item_dropped.emit(pid, item))
+			_pets_layer.add_child(pv)
+			_pet_views[id] = pv
+			changed = true
+		else:
+			(_pet_views[id] as PetView).pet = wanted[id]
+	if stray_species != _stray_species:
+		_stray_species = stray_species
+		if _stray_view != null:
+			_stray_view.queue_free()
+			_stray_view = null
+		if stray_species != "":
+			_stray_view = PetView.new({"id": "stray", "species": stray_species, "activity": "idle",
+				"needs": {"hunger": 40.0, "energy": 70.0, "hygiene": 40.0, "fun": 50.0, "affection": 30.0}})
+			_stray_view.tapped.connect(func(pid: String) -> void: pet_tapped.emit(pid))
+			_stray_view.item_dropped.connect(func(pid: String, item: String) -> void: pet_item_dropped.emit(pid, item))
+			_pets_layer.add_child(_stray_view)
+		changed = true
+	if changed:
+		_layout_pets.call_deferred()
+
+
+func pet_view(pet_id: String) -> PetView:
+	if pet_id == "stray":
+		return _stray_view
+	return _pet_views.get(pet_id, null)
+
+
+## Hayvanın ekrandaki dikdörtgeni (konuşma balonu için).
+func pet_rect(pet_id: String) -> Rect2:
+	var pv: PetView = pet_view(pet_id)
+	if pv == null:
+		return Rect2()
+	var sc: Vector2 = pv.scale
+	return Rect2(pv.position + pv.pivot_offset * (Vector2.ONE - sc), pv.size * sc)
+
+
+func _layout_pets() -> void:
+	if _pets_layer == null:
+		return
+	var origin := Vector2((size.x - DESIGN.x * _s) / 2.0, (size.y - DESIGN.y * _s) / 2.0)
+	var i: int = 0
+	var now: float = Time.get_unix_time_from_system()
+	for id in _pet_views.keys():
+		var pv: PetView = _pet_views[id]
+		var slot: Vector2 = PET_SLOTS[mini(i, PET_SLOTS.size() - 1)]
+		i += 1
+		var k: float = (0.78 if pv.habitat() != "floor" else 0.62) * float(PetSim.stage(pv.pet, now).get("scale", 1.0))
+		_place_pet(pv, origin + slot * _s, _s * k)
+	if _stray_view != null:
+		_place_pet(_stray_view, origin + STRAY_SLOT * _s, _s * 0.5)
+
+
+func _place_pet(pv: PetView, anchor: Vector2, k: float) -> void:
+	if not pv.is_node_ready():
+		await pv.ready
+	pv.scale = Vector2(k, k)
+	pv.position = anchor - pv.pivot_offset

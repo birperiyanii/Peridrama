@@ -29,6 +29,11 @@ Durum: ✅ tamamlandı (kod yazıldı) · 🧪 Godot'ta doğrulanmayı bekliyor 
 | Mod 1 Klasik Yaşam | ✅ oynanabilir |
 | Mod 2 Hayalimdeki Çocuk (doğum / evlat edinme) | ✅ oynanabilir |
 | Mod 3 Zamansız Yaşam (başlangıç yaşı, durdurma, süre değiştirme) | ✅ oynanabilir |
+| Ekonomi: Gümüş/Altın/Elmas, ödüller, bozdurma (0.4.0) | ✅ |
+| Telefon: market, giyim, mobilya, cüzdan, takvim (0.4.0) | ✅ |
+| Envanter, gardırop (saç, tişört, desen, aksesuar), dekorasyon (0.4.0) | ✅ |
+| Hava durumu + mevsim etkisi, takvim (0.4.0) | ✅ |
+| Yaşa uygun etkinlik ve görünüş (bebek tulumu, yaşlı hırkası) (0.4.0) | ✅ |
 | Mod 4 Ortak Ebeveynlik | 🔒 çok oyunculu altyapı gerekiyor (Aşama 16) |
 | Mod 5 Birlikte Yaşam | 🔒 NPC sistemi gerekiyor (sıradaki: Aşama 9) |
 | Mod 6 Keşif ve Yaşam Dünyası | 🔒 şehir, aile, ev sistemleri gerekiyor |
@@ -38,7 +43,7 @@ Durum: ✅ tamamlandı (kod yazıldı) · 🧪 Godot'ta doğrulanmayı bekliyor 
 - Rüyalar, öz değerlendirme ayrı sistem olarak yok (günlükte basit yansıma cümleleri var).
 - Yüz ifadesi yalnızca ağız ve baş eğimi; iskelet animasyonu yok.
 - NPC yok; ilişki altyapısı hazır ama NPC'ler Aşama 9'da gelecek.
-- Evcil hayvan, evlat edinme (oyun içinde), okul/iş, ekonomi, mini oyunlar henüz yok.
+- Evcil hayvan, okul/iş, mini oyunlar, başarımlar henüz yok (Paket 2–4).
 - Yaşa göre karakter görünüşü yalnızca boy ve saç rengi (yaşlılık) ile değişiyor.
 
 ## Sonraki aşamalar

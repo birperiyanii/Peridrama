@@ -11,6 +11,8 @@ signal game_saved(slot: int)
 signal wallet_changed
 signal reward_given(amounts: Dictionary, reason: String)
 signal stage_changed(stage: String)
+signal achievement_unlocked(achievement: Dictionary)
+signal pets_changed
 
 var character: CharacterData = null
 var sim: SimEngine = null
@@ -27,6 +29,8 @@ var _autosave_timer: float = 0.0
 var _world_timer: float = 0.0
 var _last_touch_reward: float = -INF
 var weather: Dictionary = {}
+var rainbow_until: float = 0.0
+var _last_weather_kind: String = ""
 
 
 ## Yeni yaşam. mode: modes.json'daki kimlik; options: life_days, origin, start_age.
@@ -79,8 +83,11 @@ func _start(p_slot: int) -> void:
 	sim.memory_added.connect(func(m: Dictionary) -> void: memory_added.emit(m))
 	sim.journal_added.connect(func(e: Dictionary) -> void: journal_added.emit(e))
 	sim.desire_created.connect(func(d: Dictionary) -> void: desire_created.emit(d))
+	sim.activity_finished.connect(_on_activity_finished)
 	running = true
 	_autosave_timer = 0.0
+	_last_weather_kind = ""
+	rainbow_until = 0.0
 	_update_world(true)
 
 
@@ -100,6 +107,7 @@ func suggest(activity_id: String) -> String:
 		return ""
 	var result: String = sim.suggest(activity_id, now())
 	if result == "accepted":
+		Progress.bump(character, "accepted")
 		give_reward(Rewards.amounts("accepted"), "accepted")
 	return result
 
@@ -115,6 +123,7 @@ func offer_food(item_id: String) -> String:
 	if result == "accepted":
 		Inventory.take(character, item_id)
 		NeedsSystem.apply_effects(character, ItemDB.get_def(item_id).get("bonus", {}))
+		Progress.collect(character, "foods", item_id)
 		wallet_changed.emit()
 	return result
 
@@ -123,6 +132,8 @@ func touch() -> String:
 	if sim == null:
 		return ""
 	var r: String = sim.touch(now())
+	if r == "happy":
+		Progress.bump(character, "touches")
 	var cool: float = float(Rewards.cfg().get("touch", {}).get("cooldown_sec", 45))
 	if r == "happy" and now() - _last_touch_reward > cool:
 		_last_touch_reward = now()
@@ -190,9 +201,22 @@ func _update_world(_force: bool = false) -> void:
 	if debug_weather_override != "":
 		weather["kind"] = debug_weather_override
 		weather["label"] = str(PConfig.load_json(Weather.PATH).get("labels", {}).get(debug_weather_override, ""))
-	UtilityAI.weather = str(weather.get("kind", "sunny"))
+	var kind: String = str(weather.get("kind", "sunny"))
+	UtilityAI.weather = kind
+	# Nadir olay: yağmur ya da fırtına dinince yarım saat gökkuşağı.
+	if (_last_weather_kind == "rain" or _last_weather_kind == "storm") and (kind == "sunny" or kind == "cloudy"):
+		rainbow_until = now() + 1800.0
+	_last_weather_kind = kind
 	if character == null:
 		return
+	Progress.collect(character, "weather", kind)
+	if rainbow_active():
+		if Progress.collect(character, "weather", "rainbow") or int(character.stats.get("rainbow", 0)) == 0:
+			Progress.bump(character, "rainbow")
+	if kind == "storm" and RoomActivity.is_sleeping(character.current_activity) and int(character.stats.get("storm_sleep", 0)) == 0:
+		Progress.bump(character, "storm_sleep")
+	if PetSim.daily_stray(character, now(), sim.rng):
+		pets_changed.emit()
 	var st: String = character.stage(now())
 	if character.last_stage == "":
 		character.last_stage = st
@@ -202,6 +226,125 @@ func _update_world(_force: bool = false) -> void:
 		give_reward(Rewards.amounts("new_stage"), "stage")
 		stage_changed.emit(st)
 		save_now()
+	_check_achievements()
+
+
+func rainbow_active() -> bool:
+	return now() < rainbow_until
+
+
+func _check_achievements() -> void:
+	if character == null:
+		return
+	for a in Achievements.check(character, now()):
+		give_reward(a.get("reward", {}), "achievement")
+		achievement_unlocked.emit(a)
+		save_now()
+
+
+func _on_activity_finished(id: String) -> void:
+	if id == "garden_play" and str(weather.get("kind", "")) == "snow":
+		Progress.bump(character, "snow_play")
+
+
+## Oyuncu bir odaya baktı (Ev Turu başarımı).
+func visit_room(room: String) -> void:
+	if character != null:
+		Progress.collect(character, "rooms", room)
+
+
+# ---------------------------------------------------------------- evcil hayvanlar
+
+func adopt_pet(species: String, pet_name: String) -> Dictionary:
+	if character == null:
+		return {}
+	var p: Dictionary = PetSim.adopt(character, species, pet_name, now(), sim.rng)
+	if not p.is_empty():
+		give_reward(Rewards.amounts("pet_adopt"), "pet")
+		pets_changed.emit()
+		save_now()
+		_check_achievements()
+	return p
+
+
+func pet_touch(pet_id: String) -> String:
+	var p: Dictionary = PetSim.find(character, pet_id) if character != null else {}
+	if p.is_empty():
+		return ""
+	return PetSim.touch(character, p, now(), sim.rng)
+
+
+func pet_feed(pet_id: String, item_id: String) -> String:
+	var p: Dictionary = PetSim.find(character, pet_id) if character != null else {}
+	if p.is_empty():
+		return ""
+	var r: String = PetSim.feed(character, p, item_id, now(), sim.rng)
+	if r == "accepted":
+		wallet_changed.emit()
+	return r
+
+
+func pet_play(pet_id: String) -> String:
+	var p: Dictionary = PetSim.find(character, pet_id) if character != null else {}
+	if p.is_empty():
+		return ""
+	return PetSim.play(character, p, now(), sim.rng)
+
+
+func pet_clean(pet_id: String, kind: String) -> String:
+	var p: Dictionary = PetSim.find(character, pet_id) if character != null else {}
+	if p.is_empty():
+		return ""
+	return PetSim.clean(character, p, kind, sim.rng)
+
+
+func feed_stray(item_id: String) -> String:
+	if character == null:
+		return ""
+	var r: String = PetSim.feed_stray(character, item_id, now())
+	if r == "fed" or r == "ready":
+		wallet_changed.emit()
+		save_now()
+	return r
+
+
+func adopt_stray(pet_name: String) -> Dictionary:
+	if character == null:
+		return {}
+	var p: Dictionary = PetSim.adopt_stray(character, pet_name, now(), sim.rng)
+	if not p.is_empty():
+		pets_changed.emit()
+		save_now()
+		_check_achievements()
+	return p
+
+
+# ---------------------------------------------------------------- mini oyunlar
+
+## Birlikte oyun teklifi: karakter kabul edebilir ya da etmeyebilir.
+func ask_to_play() -> String:
+	if character == null:
+		return ""
+	var r: String = MiniGames.ask_character(character, sim, now())
+	if r == "accepted":
+		Progress.bump(character, "accepted")
+	return r
+
+
+## Oyun bitti: skor kaydedilir, ödül verilir, karakterin duygusu ve oyuncuyla bağı etkilenir.
+func finish_minigame(game_id: String, score: int, together: bool) -> Dictionary:
+	if character == null:
+		return {}
+	var reward: Dictionary = MiniGames.record(character, game_id, score, now())
+	var new_best: bool = bool(reward.get("new_best", false))
+	reward.erase("new_best")
+	var m: Dictionary = MiniGames.apply_to_character(character, game_id, score, together, now())
+	memory_added.emit(m)
+	give_reward(reward, "minigame")
+	_check_achievements()
+	save_now()
+	reward["new_best"] = new_best
+	return reward
 
 
 func refresh_world() -> void:

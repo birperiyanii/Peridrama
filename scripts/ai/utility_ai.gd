@@ -84,12 +84,15 @@ static func choose(c: CharacterData, rng: RandomNumberGenerator, hour: float, no
 	var temperature: float = float(PConfig.simulation()["utility"]["temperature"])
 	var best: float = -INF
 	for id in scores.keys():
-		best = maxf(best, float(scores[id]["total"]))
+		if not ActivityDB.player_only(str(id)):
+			best = maxf(best, float(scores[id]["total"]))
 	var ids: Array = scores.keys()
 	var weights: Array = []
 	var total: float = 0.0
 	for id in ids:
 		var wgt: float = exp((float(scores[id]["total"]) - best) / temperature)
+		if ActivityDB.player_only(str(id)):
+			wgt = 0.0
 		weights.append(wgt)
 		total += wgt
 	var roll: float = rng.randf() * total

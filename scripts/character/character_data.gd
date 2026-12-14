@@ -10,9 +10,11 @@ extends RefCounted
 ## Sürüm geçmişi: v1 = tek "player_bond" sözlüğü; v2 = "relationships" koleksiyonu;
 ## v3 = mod seçenekleri ve yaşlanmayı durdurma alanları (eksikse varsayılanla dolar);
 ## v4 = oyuncu cüzdanı, envanter, gardırop, dekor, günlük hediye, yaşam evresi takibi
-##      (eski kayıtlar başlangıç cüzdanı ve eşyalarıyla tamamlanır).
+##      (eski kayıtlar başlangıç cüzdanı ve eşyalarıyla tamamlanır);
+## v5 = evcil hayvanlar, sokak hayvanı, ilerleme sayaçları, başarımlar, koleksiyonlar,
+##      mini oyun skorları, beceriler (eski kayıtlarda boş başlar, mevcut veri korunur).
 
-const DATA_VERSION := 4
+const DATA_VERSION := 5
 const PLAYER_ID := "player:local"
 
 const PERSONALITY_AXES: Array[String] = [
@@ -61,6 +63,15 @@ var wardrobe: Array = []              # sahip olunan kıyafet/aksesuarlar
 var decor: Dictionary = {}            # oda → {yuva: eşya}
 var last_gift_day: String = ""
 var last_stage: String = ""
+
+# --- evcil hayvanlar, ilerleme, mini oyunlar
+var pets: Array = []                  # PetSim sözlükleri
+var stray: Dictionary = {}            # bahçeye gelen sahipsiz hayvan (güven kazanılıyor)
+var stats: Dictionary = {}            # ilerleme sayaçları (Progress)
+var achievements: Dictionary = {}     # başarım → açıldığı zaman
+var collection: Dictionary = {}       # koleksiyon grubu → kimlikler
+var minigames: Dictionary = {}        # oyun → {best, plays, last_day}
+var skills: Dictionary = {}           # beceri → 0..1 (mini oyunlar; ileride okul ve iş)
 
 
 static func create_new(
@@ -230,6 +241,13 @@ func to_dict() -> Dictionary:
 		"decor": decor,
 		"last_gift_day": last_gift_day,
 		"last_stage": last_stage,
+		"pets": pets,
+		"stray": stray,
+		"stats": stats,
+		"achievements": achievements,
+		"collection": collection,
+		"minigames": minigames,
+		"skills": skills,
 		"memories": memories,
 		"journal": journal,
 		"next_memory_id": next_memory_id,
@@ -305,9 +323,31 @@ static func from_dict(d: Dictionary) -> CharacterData:
 	c.decor = dc if dc is Dictionary else {}
 	c.last_gift_day = str(d.get("last_gift_day", ""))
 	c.last_stage = str(d.get("last_stage", ""))
+	c.pets = _arr(d, "pets")
+	for p in c.pets:
+		if not (p is Dictionary) or not p.has("needs"):
+			continue
+		if not p.has("stats"):
+			p["stats"] = {"plays": 0, "feeds": 0, "touches": 0}
+	c.stray = _dict(d, "stray")
+	c.stats = _dict(d, "stats")
+	c.achievements = _dict(d, "achievements")
+	c.collection = _dict(d, "collection")
+	c.minigames = _dict(d, "minigames")
+	c.skills = _dict(d, "skills")
 	c.apply_economy_defaults()
 	for key in ["hair_style", "shirt", "pattern", "accessory"]:
 		if not c.appearance.has(key):
 			c.appearance[key] = {"hair_style": "short", "shirt": "shirt_coral", "pattern": "", "accessory": ""}[key]
 	c.age_years(c.last_saved_unix if c.last_saved_unix > 0.0 else c.birth_unix)
 	return c
+
+
+static func _dict(d: Dictionary, key: String) -> Dictionary:
+	var v: Variant = d.get(key, {})
+	return v if v is Dictionary else {}
+
+
+static func _arr(d: Dictionary, key: String) -> Array:
+	var v: Variant = d.get(key, [])
+	return v if v is Array else []
