@@ -34,6 +34,9 @@ Durum: ✅ tamamlandı (kod yazıldı) · 🧪 Godot'ta doğrulanmayı bekliyor 
 | Envanter, gardırop (saç, tişört, desen, aksesuar), dekorasyon (0.4.0) | ✅ |
 | Hava durumu + mevsim etkisi, takvim (0.4.0) | ✅ |
 | Yaşa uygun etkinlik ve görünüş (bebek tulumu, yaşlı hırkası) (0.4.0) | ✅ |
+| Evcil hayvanlar: 6 tür, bakım, bağ, barınak, sokak hayvanı (0.5.0) | ✅ |
+| Mini oyunlar: 4 oyun, 3 kategori, beceriler (0.5.0) | ✅ |
+| Başarımlar (28) ve koleksiyon defteri, nadir olaylar (0.5.0) | ✅ |
 | Mod 4 Ortak Ebeveynlik | 🔒 çok oyunculu altyapı gerekiyor (Aşama 16) |
 | Mod 5 Birlikte Yaşam | 🔒 NPC sistemi gerekiyor (sıradaki: Aşama 9) |
 | Mod 6 Keşif ve Yaşam Dünyası | 🔒 şehir, aile, ev sistemleri gerekiyor |
@@ -43,7 +46,7 @@ Durum: ✅ tamamlandı (kod yazıldı) · 🧪 Godot'ta doğrulanmayı bekliyor 
 - Rüyalar, öz değerlendirme ayrı sistem olarak yok (günlükte basit yansıma cümleleri var).
 - Yüz ifadesi yalnızca ağız ve baş eğimi; iskelet animasyonu yok.
 - NPC yok; ilişki altyapısı hazır ama NPC'ler Aşama 9'da gelecek.
-- Evcil hayvan, okul/iş, mini oyunlar, başarımlar henüz yok (Paket 2–4).
+- Okul/iş, NPC, sağlık-hastalık-ölüm, Yaşam Arşivi, rüyalar henüz yok (Paket 3–4). Hayvanlar şimdilik ölmez.
 - Yaşa göre karakter görünüşü yalnızca boy ve saç rengi (yaşlılık) ile değişiyor.
 
 ## Sonraki aşamalar

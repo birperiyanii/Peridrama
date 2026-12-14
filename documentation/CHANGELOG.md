@@ -1,5 +1,26 @@
 # Değişiklik Günlüğü
 
+## 0.5.0 — 2026-12-14 — Evcil hayvanlar, mini oyunlar, başarımlar
+- **Evcil hayvanlar (6 tür):** kedi, köpek, tavşan, kuş (kafeste), balık (fanusta), kaplumbağa.
+  Her birinin türüne özgü ihtiyaçları (tokluk, enerji, temizlik, oyun, ilgi), kişiliği (oyuncu, utangaç,
+  bağımsız, sadık, meraklı) ve büyüme evreleri (yavru, genç, yetişkin, yaşlı) var.
+- **Hayvanlar kendi kararını verir:** uyur, kabından yer, oynar, kendini temizler, etrafı koklar, karakterin
+  peşinden gelir; karakter üzgünse yanına yatar ve üzüntüsünü hafifletir. Oyuncu yokken de yaşarlar.
+- **Bakım:** dokununca sevilir (çok sık sevilirse bunalır, utangaç hayvan önce çekinir), mama sürükleyip
+  verilir (tokken reddeder), oyun (yorgunken ya da canı istemezken reddeder), tarama/yıkama/fanus temizliği.
+- **Karakterle bağ:** karakter hayvanıyla oynar, onu sever, kabını doldurur, fanusunu izler; ilişki
+  koleksiyonunda "evcil hayvan" türünde ilişki olarak tutulur. Günlüğe ve albüme yazılır.
+- **Barınak** (telefon) ve **sokak hayvanı:** bahçeye gelen ürkek hayvan, her gün beslenirse 3 günde güvenir.
+- **Mini oyunlar:** Meyve Yakala, Baloncuk Patlat (Birlikte Oyun: karakter kabul etmeli, köşede seninle
+  sevinir), Hafıza Kartları (Günlük Oyun), Mevsim Şenliği (Özel Etkinlik). Tema yaşa ve mevsime göre değişir
+  (bebekte ördek ve küpler, gençte yıldız ve nota, kışın kar taneleri...). Ceza yok; skor, rekor, ödül.
+- **Beceriler:** el becerisi, refleks, hafıza.
+- **Rozetler ve koleksiyon:** 28 rozet (Yaşam, Sosyal, Keşif, Yetenek, Mini oyun, Koleksiyon, Nadir olay),
+  ilerleme çubukları, koleksiyon defteri. Nadir olaylar: gökkuşağı, fırtınada uyku, kar keyfi.
+- Ana ekranda yeni hızlı düğmeler: Oyunlar ve Hayvanlar. Telefona 4 yeni uygulama.
+- Düzeltme: ödül bildirimi artık ekranın en üstüne kaymıyor.
+- Kayıt sürümü 5; v4 kayıtlar otomatik dönüştürülür.
+
 ## 0.4.0 — 2026-12-14 — Ev ve ekonomi
 - **Para:** Gümüş / Altın / Elmas (100:1). Başlangıç: 300 Gümüş, 3 Altın. Hepsi oyun içinde
   kazanılır: kabul edilen öneri, karaktere dokunma (bekleme süreli), günlük hediye, yeni yaşam

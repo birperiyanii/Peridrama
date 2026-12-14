@@ -88,9 +88,9 @@ func _draw() -> void:
 		draw_circle(sun, 46.0 * s, Color("ffd166"), true, -1.0, true)
 	if rainbow and not is_night():
 		var center := Vector2(size.x * 0.42, size.y * 0.5)
-		var cols: Array = [Color("ff6b6b"), Color("ffa94d"), Color("ffd166"), Color("6cc070"), Color("8fd3ff"), Color("a78bfa")]
-		for i in cols.size():
-			var col: Color = cols[i]
+		var bands: Array = [Color("ff6b6b"), Color("ffa94d"), Color("ffd166"), Color("6cc070"), Color("8fd3ff"), Color("a78bfa")]
+		for i in bands.size():
+			var col: Color = bands[i]
 			col.a = 0.55
 			draw_arc(center, (300.0 - i * 18.0) * s, PI, TAU, 48, col, 18.0 * s, true)
 	if _cloudy():

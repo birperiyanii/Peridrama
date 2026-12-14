@@ -27,7 +27,8 @@
       "bonus": {
         "fun": 3
       },
-      "min_age": 1
+      "min_age": 1,
+      "sweet": true
     },
     "item_sandwich": {
       "name": "Sandviç",
@@ -94,7 +95,8 @@
       "bonus": {
         "fun": 12
       },
-      "min_age": 1
+      "min_age": 1,
+      "sweet": true
     },
     "shirt_coral": {
       "name": "Mercan tişört",
@@ -365,6 +367,55 @@
         "turtle"
       ],
       "value": 55
+    },
+    "item_syrup": {
+      "name": "Şurup",
+      "category": "medicine",
+      "shop": "pharmacy",
+      "price": {
+        "silver": 15
+      },
+      "icon": "res://assets/items/item_syrup.svg",
+      "taste": "bitter_sweet"
+    },
+    "item_medicine": {
+      "name": "İlaç",
+      "category": "medicine",
+      "shop": "pharmacy",
+      "price": {
+        "silver": 20
+      },
+      "icon": "res://assets/items/item_medicine.svg",
+      "min_age": 6,
+      "taste": "bitter"
+    },
+    "item_bandage": {
+      "name": "Yara bandı",
+      "category": "medicine",
+      "shop": "pharmacy",
+      "price": {
+        "silver": 8
+      },
+      "icon": "res://assets/items/item_bandage.svg"
+    },
+    "item_inhaler": {
+      "name": "Nefes açıcı",
+      "category": "medicine",
+      "shop": "pharmacy",
+      "price": {
+        "silver": 30
+      },
+      "icon": "res://assets/items/item_inhaler.svg"
+    },
+    "item_tea": {
+      "name": "Bitki çayı",
+      "category": "medicine",
+      "shop": "pharmacy",
+      "price": {
+        "silver": 6
+      },
+      "icon": "res://assets/items/item_tea.svg",
+      "min_age": 3
     }
   }
 }

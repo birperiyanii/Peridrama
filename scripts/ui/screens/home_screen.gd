@@ -465,8 +465,8 @@ func _rebuild_actions() -> void:
 		return
 	# Bahçede sokak hayvanı varsa ona uygun mamalar sürüklenebilir.
 	if _room == "garden" and PetSim.has_stray(c):
-		var foods: Array = PetSim.species_def(str(c.stray["species"])).get("foods", [])
-		for f in foods:
+		var stray_foods: Array = PetSim.species_def(str(c.stray["species"])).get("foods", [])
+		for f in stray_foods:
 			if Inventory.count(c, str(f)) > 0:
 				var pf := ItemButton.new(str(f), "", "drag", 108)
 				pf.set_badge(Inventory.count(c, str(f)))

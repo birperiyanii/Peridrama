@@ -16,6 +16,7 @@
 | 2 | `relationships` koleksiyonu (oyuncu, NPC, ikinci oyuncu ilişkileri) | v1 `player_bond` otomatik olarak oyuncu ilişkisine dönüştürülür (test: `t_v1_save_migration`) |
 | 3 | `mode_options`, `aging_paused`, `paused_since`, `paused_total` (modlar) | Eksik alanlar varsayılanla dolar |
 | 4 | `player_wallet`, `money`, `inventory`, `wardrobe`, `decor`, `last_gift_day`, `last_stage`; görünüşte `hair_style`, `shirt`, `pattern`, `accessory` | Başlangıç parası, eşyaları ve tişörtü eklenir (test: `t_v3_migration_economy`) |
+| 5 | `pets`, `stray`, `stats`, `achievements`, `collection`, `minigames`, `skills` | Boş başlar, mevcut veri korunur (test: `t_v4_migration_progress`) |
 
 Daha yeni sürümlü bir kayıt eski oyunla yüklenmez; dosya korunur. Eksik alanlar yüklemede
 varsayılanla tamamlanır.

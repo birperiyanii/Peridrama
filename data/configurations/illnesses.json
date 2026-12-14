@@ -1,0 +1,390 @@
+{
+ "schema_version": 1,
+ "check_every_sec": 1800,
+ "max_active": 2,
+ "outside_cost": {
+  "doctor": {
+   "silver": 40
+  }
+ },
+ "free_clinic_per_day": 1,
+ "conditions": {
+  "cold": {
+   "label": "Soğuk algınlığı",
+   "category": "infection",
+   "look": "cold",
+   "icon": "res://assets/ui/sick_cold.svg",
+   "chance_per_day": 0.07,
+   "min_age": 0,
+   "risk": {
+    "hygiene_below": [
+     40,
+     1.6
+    ],
+    "season": {
+     "Kış": 2.0,
+     "Sonbahar": 1.4
+    },
+    "weather": {
+     "rain": 1.3,
+     "snow": 1.3
+    },
+    "age_below": [
+     10,
+     1.4
+    ],
+    "age_above": [
+     60,
+     1.3
+    ],
+    "health_below": [
+     50,
+     1.5
+    ]
+   },
+   "duration_h": [
+    18,
+    36
+   ],
+   "severity": [
+    1,
+    2
+   ],
+   "contagious": true,
+   "decay": {
+    "energy": 1.4
+   },
+   "health_drain": 1.5,
+   "emotions": {
+    "sadness": 0.03,
+    "calm": -0.03
+   },
+   "blocked": [
+    "garden_play"
+   ],
+   "lines": [
+    "Hapşu!",
+    "Burnum akıyor...",
+    "Biraz üşüyorum."
+   ],
+   "treat": {
+    "item_syrup": 0.45,
+    "item_medicine": 0.4,
+    "item_tea": 0.2,
+    "rest": 0.15,
+    "doctor": 0.6,
+    "clinic": 0.35
+   }
+  },
+  "flu": {
+   "label": "Grip",
+   "category": "infection",
+   "look": "fever",
+   "icon": "res://assets/ui/sick_flu.svg",
+   "chance_per_day": 0.025,
+   "min_age": 0,
+   "risk": {
+    "season": {
+     "Kış": 2.5,
+     "Sonbahar": 1.5
+    },
+    "age_above": [
+     60,
+     1.6
+    ],
+    "health_below": [
+     50,
+     1.6
+    ]
+   },
+   "duration_h": [
+    36,
+    72
+   ],
+   "severity": [
+    2,
+    3
+   ],
+   "contagious": true,
+   "decay": {
+    "energy": 1.8,
+    "fun": 1.2
+   },
+   "health_drain": 3.0,
+   "emotions": {
+    "sadness": 0.05,
+    "happiness": -0.04
+   },
+   "blocked": [
+    "garden_play",
+    "water_plants",
+    "play_game"
+   ],
+   "lines": [
+    "Ateşim var gibi...",
+    "Her yerim ağrıyor.",
+    "Biraz yatmak istiyorum."
+   ],
+   "treat": {
+    "item_medicine": 0.4,
+    "item_syrup": 0.3,
+    "item_tea": 0.15,
+    "rest": 0.15,
+    "doctor": 0.6,
+    "clinic": 0.35
+   }
+  },
+  "stomachache": {
+   "label": "Mide ağrısı",
+   "category": "temporary",
+   "look": "stomach",
+   "icon": "res://assets/ui/sick_stomach.svg",
+   "chance_per_day": 0.0,
+   "trigger": "overeat",
+   "duration_h": [
+    3,
+    8
+   ],
+   "severity": [
+    1,
+    1
+   ],
+   "contagious": false,
+   "decay": {
+    "fun": 1.2
+   },
+   "health_drain": 0.5,
+   "emotions": {
+    "calm": -0.04
+   },
+   "blocked": [
+    "eat_snack",
+    "garden_play"
+   ],
+   "lines": [
+    "Karnım ağrıyor...",
+    "Çok yedim galiba."
+   ],
+   "treat": {
+    "item_tea": 0.6,
+    "rest": 0.3,
+    "doctor": 0.7,
+    "clinic": 0.5
+   }
+  },
+  "toothache": {
+   "label": "Diş ağrısı",
+   "category": "dental",
+   "look": "tooth",
+   "icon": "res://assets/ui/sick_tooth.svg",
+   "chance_per_day": 0.02,
+   "min_age": 3,
+   "risk": {
+    "sweets": 0.6,
+    "no_brush_h": [
+     36,
+     2.5
+    ]
+   },
+   "duration_h": [
+    30,
+    60
+   ],
+   "severity": [
+    1,
+    2
+   ],
+   "contagious": false,
+   "decay": {
+    "fun": 1.3
+   },
+   "health_drain": 0.8,
+   "emotions": {
+    "anger": 0.03,
+    "happiness": -0.03
+   },
+   "blocked": [
+    "eat_snack"
+   ],
+   "lines": [
+    "Dişim zonkluyor!",
+    "Ay, dişim..."
+   ],
+   "treat": {
+    "doctor": 0.95,
+    "clinic": 0.6,
+    "item_medicine": 0.25
+   }
+  },
+  "scrape": {
+   "label": "Sıyrık",
+   "category": "injury",
+   "look": "plaster",
+   "icon": "res://assets/items/item_bandage.svg",
+   "chance_per_day": 0.0,
+   "trigger": "garden_fall",
+   "fall_chance": 0.05,
+   "min_age": 2,
+   "duration_h": [
+    6,
+    14
+   ],
+   "severity": [
+    1,
+    1
+   ],
+   "contagious": false,
+   "decay": {},
+   "health_drain": 0.4,
+   "emotions": {
+    "sadness": 0.04
+   },
+   "blocked": [],
+   "lines": [
+    "Dizimi sıyırdım!",
+    "Acıyor biraz..."
+   ],
+   "treat": {
+    "item_bandage": 0.6,
+    "doctor": 0.8,
+    "clinic": 0.5
+   }
+  },
+  "asthma_flare": {
+   "label": "Astım nöbeti",
+   "category": "chronic",
+   "look": "cough",
+   "icon": "res://assets/items/item_inhaler.svg",
+   "chance_per_day": 0.25,
+   "requires_trait": "asthma",
+   "risk": {
+    "weather": {
+     "storm": 3.0,
+     "rain": 1.3
+    },
+    "season": {
+     "İlkbahar": 2.0
+    }
+   },
+   "duration_h": [
+    4,
+    10
+   ],
+   "severity": [
+    1,
+    2
+   ],
+   "contagious": false,
+   "decay": {
+    "energy": 1.5
+   },
+   "health_drain": 1.5,
+   "emotions": {
+    "anxiety": 0.06
+   },
+   "blocked": [
+    "garden_play",
+    "play_toys"
+   ],
+   "lines": [
+    "Nefesim daralıyor...",
+    "Öhö öhö..."
+   ],
+   "treat": {
+    "item_inhaler": 0.9,
+    "doctor": 0.8,
+    "clinic": 0.5,
+    "rest": 0.1
+   }
+  },
+  "back_pain": {
+   "label": "Bel ağrısı",
+   "category": "aging",
+   "look": "back",
+   "icon": "res://assets/ui/sick_back.svg",
+   "chance_per_day": 0.08,
+   "min_age": 60,
+   "risk": {
+    "health_below": [
+     60,
+     1.5
+    ]
+   },
+   "duration_h": [
+    20,
+    48
+   ],
+   "severity": [
+    1,
+    2
+   ],
+   "contagious": false,
+   "decay": {
+    "energy": 1.2
+   },
+   "health_drain": 0.6,
+   "emotions": {
+    "calm": -0.03
+   },
+   "blocked": [
+    "garden_play",
+    "water_plants"
+   ],
+   "lines": [
+    "Belim tutuldu...",
+    "Of, yaşlılık işte."
+   ],
+   "treat": {
+    "rest": 0.3,
+    "item_medicine": 0.3,
+    "doctor": 0.6,
+    "clinic": 0.4
+   }
+  },
+  "blue_period": {
+   "label": "Hüzünlü dönem",
+   "category": "emotional",
+   "look": "blue",
+   "icon": "res://assets/ui/sick_blue.svg",
+   "chance_per_day": 0.0,
+   "trigger": "long_sadness",
+   "sad_hours": 10,
+   "min_age": 6,
+   "duration_h": [
+    24,
+    72
+   ],
+   "severity": [
+    1,
+    2
+   ],
+   "contagious": false,
+   "decay": {
+    "social": 1.3,
+    "fun": 1.2
+   },
+   "health_drain": 0.0,
+   "emotions": {
+    "sadness": 0.05,
+    "happiness": -0.04
+   },
+   "blocked": [],
+   "lines": [
+    "Bugün içim biraz buruk.",
+    "Pek bir şey yapasım yok."
+   ],
+   "treat": {
+    "comfort": 0.2,
+    "doctor": 0.4,
+    "clinic": 0.25
+   },
+   "note": "Bir hastalık değil, geçici bir ruh hâli dönemi. İlgi, sohbet ve sevdiği şeyler iyi gelir."
+  }
+ },
+ "genetic": {
+  "asthma": {
+   "chance": 0.06,
+   "label": "Astım (doğuştan)"
+  }
+ }
+}

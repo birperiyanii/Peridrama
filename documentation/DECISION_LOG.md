@@ -66,6 +66,26 @@ Biçim: tarih — karar — gerekçe — durum.
 - 2026-12-14 — **Evlat edinilen çocuk** 5 yaşında gelir; oyuncuya güveni düşük başlar.
 - 2026-12-14 — **Kilitli modlar** (4, 5, 6) menüde görünür ama açılmaz; dokununca neden kapalı olduğu yazar.
 
+- 2026-12-14 — **Ekonomi (0.4.0):** Gümüş/Altın/Elmas 100:1, yalnızca yukarı bozdurma; kazanç: kabul
+  edilen öneri, dokunma (bekleme süreli), günlük hediye, yeni evre. Değerler economy.json'da (denge testine açık).
+
+### Paket 2 (0.5.0) — öneri olarak uygulandı, kullanıcı değiştirebilir
+- 2026-12-14 — **Evcil hayvan sınırı:** Klasik Yaşam'da en fazla 2 hayvan (`pets.json` → `max_pets`).
+- 2026-12-14 — **Hayvanlar ölmez (şimdilik):** ihtiyaçlar %15 tabanın altına inmez. Hayvanın kaybı ve
+  Yaşam Arşivi Paket 3'te (sağlık ve ölüm) birlikte gelecek.
+- 2026-12-14 — **Hayvanın bakımı ortak:** karakter (5 yaş ve üstü) aç hayvanın kabını kendi doldurur;
+  oyuncunun verdiği mama ek tokluk ve güven kazandırır. Kafes/fanus hayvanları oturma odasında yaşar.
+- 2026-12-14 — **Sokak hayvanı:** günde %40 olasılıkla bahçeye gelir; her gün bir kez beslenirse 3 günde
+  güvenir ve sahiplenilebilir; 4 gün beslenmezse gider.
+- 2026-12-14 — **Mini oyunlar:** Birlikte Oyun (Meyve Yakala, Baloncuk Patlat — karakter önce kabul etmeli),
+  Günlük Oyun (Hafıza Kartları), Özel Etkinlik (Mevsim Şenliği, mevsime göre tema). 0 puan da en az ödülü
+  verir; her oyunun günün ilk oynanışı +1 Altın; kaçırmanın cezası yok.
+- 2026-12-14 — **Beceriler:** mini oyunlar el becerisi, refleks ve hafıza becerisini yavaşça geliştirir
+  (`c.skills`, 0..1). Okul ve iş geldiğinde aynı beceriler kullanılacak.
+- 2026-12-14 — **Başarımlar:** 28 rozet, 7 kategori; her biri bir kez ödül verir. Koleksiyon defteri:
+  kıyafetler, dekor, lezzetler, gökyüzü (gökkuşağı dahil), dostlar.
+- 2026-12-14 — **Gökkuşağı:** yağmur/fırtına dinip hava açınca 30 dakika görünür (nadir olay).
+
 ## Açık kararlar (kullanıcı onayı bekliyor)
 - Prototipteki 6 ihtiyaçtan "Sohbet" ve "Eğlence" ihtiyaç panelinde gösteriliyor
   (belgede panel: açlık, uyku, temizlik, sağlık + yaşa özel). Kalsın mı?
