@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "life_lengths": [30, 60, 90],
+  "timeless_life_lengths": [30, 60, 90, 120],
+  "adopted_start_age": 5,
+  "modes": [
+    {
+      "id": "classic", "title": "Klasik Yaşam", "icon": "res://assets/ui/mode_classic.svg",
+      "color": "#ffd166", "available": true,
+      "desc": "Tek bir karakterin doğumdan yaşlılığa hayatı. Sade ve eksiksiz."
+    },
+    {
+      "id": "dream_child", "title": "Hayalimdeki Çocuk", "icon": "res://assets/ui/mode_dream_child.svg",
+      "color": "#ff9aa2", "available": true,
+      "desc": "Çocuğunu oluştur ya da bir çocuğu evlat edin. Büyüdükçe kendi yolunu çizer."
+    },
+    {
+      "id": "timeless", "title": "Zamansız Yaşam", "icon": "res://assets/ui/mode_timeless.svg",
+      "color": "#9fd8ff", "available": true,
+      "desc": "Başlangıç yaşını ve yaşam süresini sen seç; yaşlanmayı durdurup yeniden başlat."
+    },
+    {
+      "id": "coparent", "title": "Ortak Ebeveynlik", "icon": "res://assets/ui/mode_coparent.svg",
+      "color": "#c4a7ff", "available": false,
+      "desc": "İki oyuncu aynı çocuğa birlikte bakar.",
+      "lock_reason": "İki telefonu bağlayan çok oyunculu altyapı gerekiyor. Yapım sırasında."
+    },
+    {
+      "id": "together", "title": "Birlikte Yaşam", "icon": "res://assets/ui/mode_together.svg",
+      "color": "#9fe3c4", "available": false,
+      "desc": "NPC'lerle ya da ikinci bir oyuncuyla tanış, arkadaş ol, birlikte yaşa.",
+      "lock_reason": "Kendi başına yaşayan NPC karakterler gerekiyor. Sıradaki sürümde açılacak."
+    },
+    {
+      "id": "world", "title": "Keşif ve Yaşam Dünyası", "icon": "res://assets/ui/mode_world.svg",
+      "color": "#b5e3a1", "available": false,
+      "desc": "Geniş aile, şehir, ev alma, kariyer ve nesiller.",
+      "lock_reason": "Şehir, aile ve ev sistemleri gerekiyor. Yapım sırasında."
+    }
+  ]
+}

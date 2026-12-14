@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "rooms": [
+    {
+      "id": "living",
+      "label": "Oturma odası",
+      "bg": "res://assets/environments/room_living.svg",
+      "icon": "res://assets/ui/room_living.svg",
+      "color": "#ffd166",
+      "actions": [
+        {
+          "item": "item_tv",
+          "activity": "watch_tv",
+          "mode": "tap"
+        },
+        {
+          "item": "item_gamepad",
+          "activity": "play_game",
+          "mode": "tap"
+        },
+        {
+          "item": "item_phone",
+          "activity": "chat_phone",
+          "mode": "tap"
+        },
+        {
+          "item": "item_pillow",
+          "activity": "relax_sofa",
+          "mode": "tap"
+        }
+      ],
+      "label_loc": "Oturma odasında"
+    },
+    {
+      "id": "kitchen",
+      "label": "Mutfak",
+      "bg": "res://assets/environments/room_kitchen.svg",
+      "icon": "res://assets/ui/room_kitchen.svg",
+      "color": "#9fe3c4",
+      "actions": [
+        {
+          "item": "item_sandwich",
+          "activity": "eat_meal",
+          "mode": "drag"
+        },
+        {
+          "item": "item_apple",
+          "activity": "eat_snack",
+          "mode": "drag"
+        },
+        {
+          "item": "item_cookie",
+          "activity": "eat_snack",
+          "mode": "drag"
+        }
+      ],
+      "label_loc": "Mutfakta"
+    },
+    {
+      "id": "bedroom",
+      "label": "Yatak odası",
+      "bg": "res://assets/environments/room_bedroom.svg",
+      "icon": "res://assets/ui/room_bedroom.svg",
+      "color": "#d6c4ff",
+      "actions": [
+        {
+          "item": "item_lamp",
+          "activity": "sleep",
+          "mode": "tap"
+        },
+        {
+          "item": "item_pillow",
+          "activity": "nap",
+          "mode": "tap"
+        },
+        {
+          "item": "item_book",
+          "activity": "read_book",
+          "mode": "tap"
+        }
+      ],
+      "label_loc": "Yatak odasında"
+    },
+    {
+      "id": "bathroom",
+      "label": "Banyo",
+      "bg": "res://assets/environments/room_bathroom.svg",
+      "icon": "res://assets/ui/room_bathroom.svg",
+      "color": "#9fd8ff",
+      "actions": [
+        {
+          "item": "item_soap",
+          "activity": "freshen_up",
+          "mode": "drag"
+        }
+      ],
+      "label_loc": "Banyoda"
+    },
+    {
+      "id": "garden",
+      "label": "Bahçe",
+      "bg": "res://assets/environments/room_garden.svg",
+      "icon": "res://assets/ui/room_garden.svg",
+      "color": "#b5e3a1",
+      "actions": [
+        {
+          "item": "item_ball",
+          "activity": "garden_play",
+          "mode": "tap"
+        },
+        {
+          "item": "item_watering",
+          "activity": "water_plants",
+          "mode": "tap"
+        }
+      ],
+      "label_loc": "Bahçede"
+    }
+  ]
+}

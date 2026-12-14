@@ -19,6 +19,7 @@ func _init() -> void:
 		t_save_roundtrip_and_recovery, t_catch_up, t_long_absence_not_fatal,
 		t_journal_variety, t_sim_runs_without_player,
 		t_relationships_coexist, t_v1_save_migration, t_view_mode_resolution,
+		t_age_inverse, t_mode_dream_child_adopted, t_mode_timeless, t_touch_reactions, t_rooms_config,
 	]
 	for t in tests:
 		print("# ", t.get_method())
@@ -257,9 +258,87 @@ func t_v1_save_migration() -> void:
 
 
 func t_view_mode_resolution() -> void:
-	_check(PSettings.auto_view_mode_for(false, 16.0) == "3d", "masaüstü -> 3D")
+	var a: Dictionary = PConfig.graphics()["auto"]
+	_check(PSettings.auto_view_mode_for(false, 16.0) == str(a["desktop"]), "masaüstü -> yapılandırmadaki mod")
+	_check(PSettings.auto_view_mode_for(true, -1.0) == str(a["unknown"]), "bellek bilinmiyorsa -> yapılandırmadaki mod")
 	_check(PSettings.auto_view_mode_for(true, 2.0) == "2d", "2 GB telefon -> 2D")
-	_check(PSettings.auto_view_mode_for(true, 4.0) == "2.5d", "4 GB telefon -> 2.5D")
-	_check(PSettings.auto_view_mode_for(true, 8.0) == "3d", "8 GB telefon -> 3D")
-	_check(PSettings.auto_view_mode_for(true, -1.0) == "2.5d", "bellek bilinmiyorsa -> 2.5D")
 	_check(PSettings.VIEW_MODES.has("2d") and PSettings.VIEW_MODES.has("3d"), "görünüm modları tanımlı")
+
+
+func t_age_inverse() -> void:
+	for total in [30.0, 60.0, 90.0]:
+		for age in [0.0, 2.5, 5.0, 12.0, 30.0, 65.0]:
+			var secs: float = LifeClock.seconds_for_age(age, total)
+			var back: float = LifeClock.age_years(0.0, secs, total)
+			_check(absf(back - age) < 0.01, "yaş tersi %.0f gün / %.1f yaş (%.2f)" % [total, age, back])
+
+
+func t_mode_dream_child_adopted() -> void:
+	var c := _make(30)
+	c.setup_mode("dream_child", {"life_days": 60, "origin": "adopted", "start_age": 5.0}, T0)
+	_check(c.mode == "dream_child" and c.life_total_days == 60.0, "mod ve yaşam süresi kaydedildi")
+	_check(absf(c.age_years(T0) - 5.0) < 0.05, "evlat edinilen çocuk 5 yaşında başlıyor (%.2f)" % c.age_years(T0))
+	_check(c.stage(T0) == "childhood", "evre çocukluk")
+	_check(float(c.bond()["trust"]) < 0.2, "evlat edinilen çocuğun güveni düşük başlıyor")
+	_check(c.memories.size() == 1 and str(c.memories[0]["activity"]) == "adopted", "evlat edinme anısı var")
+	var b := _make(31)
+	b.setup_mode("dream_child", {"life_days": 30, "origin": "biological"}, T0)
+	_check(b.age_years(T0) < 0.01, "biyolojik çocuk doğumla başlıyor")
+	_check(not b.can_change_life_length(), "Hayalimdeki Çocuk'ta yaşam süresi sonradan değişmez")
+
+
+func t_mode_timeless() -> void:
+	var c := _make(32)
+	c.setup_mode("timeless", {"life_days": 30, "start_age": 20.0}, T0)
+	_check(absf(c.age_years(T0) - 20.0) < 0.05, "başlangıç yaşı 20")
+	var t1: float = T0 + 86400.0
+	var age1: float = c.age_years(t1)
+	_check(c.change_life_length(90.0, t1), "yaşam süresi değiştirilebiliyor")
+	_check(absf(c.age_years(t1) - age1) < 0.05, "süre değişince şimdiki yaş korunuyor")
+	_check(c.life_total_days == 90.0, "yeni süre 90 gün")
+	_check(c.set_aging_paused(true, t1), "yaşlanma durduruldu")
+	var frozen: float = c.age_years(t1)
+	_check(absf(c.age_years(t1 + 5.0 * 86400.0) - frozen) < 0.001, "durdurulunca yaş artmıyor")
+	_check(c.set_aging_paused(false, t1 + 5.0 * 86400.0), "yaşlanma yeniden başladı")
+	_check(c.age_years(t1 + 6.0 * 86400.0) > frozen, "yeniden başlayınca yaş artıyor")
+	var loaded := CharacterData.from_dict(JSON.parse_string(JSON.stringify(c.to_dict())))
+	_check(absf(loaded.age_years(t1 + 6.0 * 86400.0) - c.age_years(t1 + 6.0 * 86400.0)) < 0.001, "yaş kayıttan aynen dönüyor")
+	var classic := _make(33)
+	classic.setup_mode("classic", {"life_days": 30}, T0)
+	_check(not classic.set_aging_paused(true, T0), "Klasik Yaşam'da yaşlanma durdurulamaz")
+	_check(not classic.change_life_length(60.0, T0), "Klasik Yaşam'da süre değişmez")
+
+
+func t_touch_reactions() -> void:
+	var c := _make(34)
+	var sim := SimEngine.new(c, 34)
+	var before: float = float(c.bond()["affection"])
+	_check(sim.touch(T0) == "happy", "dokununca mutlu")
+	_check(float(c.bond()["affection"]) > before, "dokunmak sevgiyi artırıyor")
+	var last: String = ""
+	for i in 12:
+		last = sim.touch(T0 + 0.1 * i)
+	_check(last == "annoyed", "çok sık dokununca bunalıyor")
+	sim.start_activity("sleep")
+	_check(sim.touch(T0 + 100.0) == "sleeping", "uyurken uyanmıyor")
+
+
+func t_rooms_config() -> void:
+	var ids: Array = RoomActivity.room_ids()
+	_check(ids == ["living", "kitchen", "bedroom", "bathroom", "garden"], "beş oda doğru sırada")
+	var all_ok: bool = true
+	for r in RoomActivity.rooms():
+		for a in r.get("actions", []):
+			if ActivityDB.get_def(str(a["activity"])).is_empty():
+				all_ok = false
+			if not ResourceLoader.exists("res://assets/items/%s.svg" % str(a["item"])):
+				all_ok = false
+	_check(all_ok, "oda eylemleri geçerli aktivite ve görsellere bağlı")
+	var rooms_ok: bool = true
+	for act in ActivityDB.ids():
+		var room: String = RoomActivity.room_for(act)
+		if room != "" and not ids.has(room):
+			rooms_ok = false
+	_check(rooms_ok, "her aktivitenin odası tanımlı")
+	var modes: Array = PConfig.load_json("res://data/configurations/modes.json").get("modes", [])
+	_check(modes.size() == 6, "altı mod tanımlı")

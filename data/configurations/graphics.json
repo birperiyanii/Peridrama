@@ -1,10 +1,11 @@
 {
   "schema_version": 1,
   "auto": {
-    "desktop": "3d",
-    "unknown": "2.5d",
-    "mobile_2d_below_gb": 3.0,
-    "mobile_3d_from_gb": 6.0
+    "desktop": "2d",
+    "unknown": "2d",
+    "mobile_2d_below_gb": 1000.0,
+    "mobile_3d_from_gb": 1000.0,
+    "note": "Tom/Pou tarzı 2D çizgi görünüm varsayılandır. 3D sanat hazır olunca eşikler düşürülecek."
   },
   "modes": {
     "2.5d": {
@@ -12,16 +13,32 @@
       "shadows": false,
       "msaa": false,
       "ortho_size": 6.6,
-      "camera_pos": [7.0, 7.0, 7.5],
-      "look_at": [0.0, 0.7, -0.4]
+      "camera_pos": [
+        7.0,
+        7.0,
+        7.5
+      ],
+      "look_at": [
+        0.0,
+        0.7,
+        -0.4
+      ]
     },
     "3d": {
       "render_shrink": 1,
       "shadows": true,
       "msaa": true,
       "fov": 45.0,
-      "camera_pos": [0.4, 2.8, 5.6],
-      "look_at": [-0.2, 0.9, -0.8],
+      "camera_pos": [
+        0.4,
+        2.8,
+        5.6
+      ],
+      "look_at": [
+        -0.2,
+        0.9,
+        -0.8
+      ],
       "sway": 0.35,
       "follow": 0.25
     }

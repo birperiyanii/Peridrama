@@ -46,6 +46,11 @@ func view_mode() -> String:
 	return mode
 
 
+func set_character_present(present: bool, _animate: bool = true) -> void:
+	if _char_root != null:
+		_char_root.visible = present
+
+
 func _ready() -> void:
 	clip_contents = true
 	mouse_filter = Control.MOUSE_FILTER_IGNORE

@@ -11,135 +11,451 @@
       "emotion_impulses": {},
       "affinity": {},
       "emotion_pull": {},
-      "memory_valence": 0.0
+      "memory_valence": 0.0,
+      "room": "",
+      "prop": "",
+      "want": ""
     },
     "eat_meal": {
       "label": "Yemek yiyor",
       "suggest_label": "Yemek yesin",
       "duration_sec": 300,
-      "drivers": { "hunger": 1.0 },
-      "only_if_below": { "hunger": 85 },
-      "effects": { "hunger": 65, "energy": 3 },
-      "emotion_impulses": { "happiness": 0.10, "calm": 0.05 },
-      "hour_pref": [[7, 9, 0.3], [12, 14, 0.4], [18, 21, 0.4]],
-      "affinity": { "orderliness": 0.2 },
-      "emotion_pull": { "anger": 0.2 },
+      "drivers": {
+        "hunger": 1.0
+      },
+      "only_if_below": {
+        "hunger": 85
+      },
+      "effects": {
+        "hunger": 65,
+        "energy": 3
+      },
+      "emotion_impulses": {
+        "happiness": 0.1,
+        "calm": 0.05
+      },
+      "hour_pref": [
+        [
+          7,
+          9,
+          0.3
+        ],
+        [
+          12,
+          14,
+          0.4
+        ],
+        [
+          18,
+          21,
+          0.4
+        ]
+      ],
+      "affinity": {
+        "orderliness": 0.2
+      },
+      "emotion_pull": {
+        "anger": 0.2
+      },
       "desire_weight": 0.5,
-      "memory_valence": 0.3
+      "memory_valence": 0.3,
+      "room": "kitchen",
+      "prop": "item_sandwich",
+      "want": "Karnım acıktı, yemek yemek istiyorum"
     },
     "eat_snack": {
       "label": "Atıştırıyor",
       "suggest_label": "Atıştırsın",
       "duration_sec": 90,
-      "drivers": { "hunger": 0.5 },
-      "effects": { "hunger": 25, "fun": 5 },
-      "emotion_impulses": { "happiness": 0.06 },
-      "affinity": { "spontaneity": 0.4, "thrift": -0.2 },
-      "emotion_pull": { "boredom": 0.4, "sadness": 0.3 },
+      "drivers": {
+        "hunger": 0.5
+      },
+      "effects": {
+        "hunger": 25,
+        "fun": 5
+      },
+      "emotion_impulses": {
+        "happiness": 0.06
+      },
+      "affinity": {
+        "spontaneity": 0.4,
+        "thrift": -0.2
+      },
+      "emotion_pull": {
+        "boredom": 0.4,
+        "sadness": 0.3
+      },
       "desire_weight": 0.9,
-      "memory_valence": 0.2
+      "memory_valence": 0.2,
+      "room": "kitchen",
+      "prop": "item_cookie",
+      "want": "Bir şeyler atıştırmak istiyorum"
     },
     "sleep": {
       "label": "Uyuyor",
       "suggest_label": "Uyusun",
       "duration_sec": 21600,
-      "drivers": { "energy": 1.2 },
-      "only_if_below": { "energy": 90 },
-      "effects": { "energy": 85, "hygiene": -5, "hunger": -10 },
-      "emotion_impulses": { "calm": 0.2, "anxiety": -0.1 },
-      "hour_pref": [[22, 24, 0.9], [0, 6, 0.9], [6, 8, 0.3], [9, 20, -0.6]],
-      "affinity": { "orderliness": 0.2 },
+      "drivers": {
+        "energy": 1.2
+      },
+      "only_if_below": {
+        "energy": 90
+      },
+      "effects": {
+        "energy": 85,
+        "hygiene": -5,
+        "hunger": -10
+      },
+      "emotion_impulses": {
+        "calm": 0.2,
+        "anxiety": -0.1
+      },
+      "hour_pref": [
+        [
+          22,
+          24,
+          0.9
+        ],
+        [
+          0,
+          6,
+          0.9
+        ],
+        [
+          6,
+          8,
+          0.3
+        ],
+        [
+          9,
+          20,
+          -0.6
+        ]
+      ],
+      "affinity": {
+        "orderliness": 0.2
+      },
       "emotion_pull": {},
       "desire_weight": 0.2,
-      "memory_valence": 0.2
+      "memory_valence": 0.2,
+      "room": "bedroom",
+      "prop": "",
+      "want": "Uykum geldi"
     },
     "nap": {
       "label": "Şekerleme yapıyor",
       "suggest_label": "Şekerleme yapsın",
       "duration_sec": 1200,
-      "drivers": { "energy": 0.6 },
-      "only_if_below": { "energy": 75 },
-      "effects": { "energy": 25 },
-      "emotion_impulses": { "calm": 0.1 },
-      "hour_pref": [[13, 17, 0.3]],
-      "affinity": { "spontaneity": 0.2 },
-      "emotion_pull": { "sadness": 0.2 },
+      "drivers": {
+        "energy": 0.6
+      },
+      "only_if_below": {
+        "energy": 75
+      },
+      "effects": {
+        "energy": 25
+      },
+      "emotion_impulses": {
+        "calm": 0.1
+      },
+      "hour_pref": [
+        [
+          13,
+          17,
+          0.3
+        ]
+      ],
+      "affinity": {
+        "spontaneity": 0.2
+      },
+      "emotion_pull": {
+        "sadness": 0.2
+      },
       "desire_weight": 0.5,
-      "memory_valence": 0.1
+      "memory_valence": 0.1,
+      "room": "bedroom",
+      "prop": "item_pillow",
+      "want": "Biraz kestirmek istiyorum"
     },
     "freshen_up": {
       "label": "Üstünü başını toparlıyor",
       "suggest_label": "Üstünü başını toparlasın",
       "duration_sec": 240,
-      "drivers": { "hygiene": 1.0 },
-      "only_if_below": { "hygiene": 85 },
-      "effects": { "hygiene": 55, "fun": 3 },
-      "emotion_impulses": { "calm": 0.08 },
-      "affinity": { "orderliness": 0.5 },
+      "drivers": {
+        "hygiene": 1.0
+      },
+      "only_if_below": {
+        "hygiene": 85
+      },
+      "effects": {
+        "hygiene": 55,
+        "fun": 3
+      },
+      "emotion_impulses": {
+        "calm": 0.08
+      },
+      "affinity": {
+        "orderliness": 0.5
+      },
       "emotion_pull": {},
       "desire_weight": 0.3,
-      "memory_valence": 0.1
+      "memory_valence": 0.1,
+      "room": "bathroom",
+      "prop": "item_soap",
+      "want": "Yıkanmak istiyorum"
     },
     "watch_tv": {
       "label": "Televizyon izliyor",
       "suggest_label": "Televizyon izlesin",
       "duration_sec": 1200,
-      "drivers": { "fun": 0.7 },
-      "effects": { "fun": 40, "energy": -5 },
-      "emotion_impulses": { "happiness": 0.08, "boredom": -0.15 },
-      "hour_pref": [[18, 23, 0.2]],
-      "affinity": { "independence": 0.1, "patience": 0.2 },
-      "emotion_pull": { "boredom": 0.5 },
+      "drivers": {
+        "fun": 0.7
+      },
+      "effects": {
+        "fun": 40,
+        "energy": -5
+      },
+      "emotion_impulses": {
+        "happiness": 0.08,
+        "boredom": -0.15
+      },
+      "hour_pref": [
+        [
+          18,
+          23,
+          0.2
+        ]
+      ],
+      "affinity": {
+        "independence": 0.1,
+        "patience": 0.2
+      },
+      "emotion_pull": {
+        "boredom": 0.5
+      },
       "desire_weight": 0.8,
-      "memory_valence": 0.15
+      "memory_valence": 0.15,
+      "room": "living",
+      "prop": "item_tv",
+      "want": "Televizyon izlemek istiyorum"
     },
     "read_book": {
       "label": "Kitap okuyor",
       "suggest_label": "Kitap okusun",
       "duration_sec": 1500,
-      "drivers": { "fun": 0.5 },
-      "effects": { "fun": 30, "energy": -4 },
-      "emotion_impulses": { "calm": 0.12, "excitement": 0.04 },
-      "affinity": { "curiosity": 0.6, "extraversion": -0.3, "patience": 0.3 },
-      "emotion_pull": { "boredom": 0.4, "anxiety": -0.2 },
+      "drivers": {
+        "fun": 0.5
+      },
+      "effects": {
+        "fun": 30,
+        "energy": -4
+      },
+      "emotion_impulses": {
+        "calm": 0.12,
+        "excitement": 0.04
+      },
+      "affinity": {
+        "curiosity": 0.6,
+        "extraversion": -0.3,
+        "patience": 0.3
+      },
+      "emotion_pull": {
+        "boredom": 0.4,
+        "anxiety": -0.2
+      },
       "desire_weight": 0.8,
-      "memory_valence": 0.2
+      "memory_valence": 0.2,
+      "room": "bedroom",
+      "prop": "item_book",
+      "want": "Kitap okumak istiyorum"
     },
     "play_game": {
       "label": "Oyun oynuyor",
       "suggest_label": "Oyun oynasın",
       "duration_sec": 900,
-      "drivers": { "fun": 1.0 },
-      "effects": { "fun": 55, "energy": -6 },
-      "emotion_impulses": { "excitement": 0.15, "happiness": 0.1, "boredom": -0.2 },
-      "affinity": { "spontaneity": 0.4, "curiosity": 0.2, "courage": 0.1 },
-      "emotion_pull": { "boredom": 0.7 },
+      "drivers": {
+        "fun": 1.0
+      },
+      "effects": {
+        "fun": 55,
+        "energy": -6
+      },
+      "emotion_impulses": {
+        "excitement": 0.15,
+        "happiness": 0.1,
+        "boredom": -0.2
+      },
+      "affinity": {
+        "spontaneity": 0.4,
+        "curiosity": 0.2,
+        "courage": 0.1
+      },
+      "emotion_pull": {
+        "boredom": 0.7
+      },
       "desire_weight": 0.9,
-      "memory_valence": 0.3
+      "memory_valence": 0.3,
+      "room": "living",
+      "prop": "item_gamepad",
+      "want": "Oyun oynamak istiyorum"
     },
     "chat_phone": {
       "label": "Telefonla konuşuyor",
       "suggest_label": "Biriyle konuşsun",
       "duration_sec": 900,
-      "drivers": { "social": 1.0 },
-      "effects": { "social": 55, "fun": 10 },
-      "emotion_impulses": { "happiness": 0.12, "loneliness": -0.25 },
-      "affinity": { "extraversion": 0.6, "talkativeness": 0.5, "warmth": 0.2 },
-      "emotion_pull": { "loneliness": 0.8 },
+      "drivers": {
+        "social": 1.0
+      },
+      "effects": {
+        "social": 55,
+        "fun": 10
+      },
+      "emotion_impulses": {
+        "happiness": 0.12,
+        "loneliness": -0.25
+      },
+      "affinity": {
+        "extraversion": 0.6,
+        "talkativeness": 0.5,
+        "warmth": 0.2
+      },
+      "emotion_pull": {
+        "loneliness": 0.8
+      },
       "desire_weight": 0.8,
-      "memory_valence": 0.3
+      "memory_valence": 0.3,
+      "room": "living",
+      "prop": "item_phone",
+      "want": "Biriyle konuşmak istiyorum"
     },
     "relax_sofa": {
       "label": "Koltukta dinleniyor",
       "suggest_label": "Dinlensin",
       "duration_sec": 600,
-      "drivers": { "energy": 0.2 },
-      "effects": { "energy": 10, "fun": 5 },
-      "emotion_impulses": { "calm": 0.15, "anxiety": -0.1, "anger": -0.1 },
-      "affinity": { "patience": 0.3, "spontaneity": -0.2 },
-      "emotion_pull": { "anxiety": 0.5, "anger": 0.3 },
+      "drivers": {
+        "energy": 0.2
+      },
+      "effects": {
+        "energy": 10,
+        "fun": 5
+      },
+      "emotion_impulses": {
+        "calm": 0.15,
+        "anxiety": -0.1,
+        "anger": -0.1
+      },
+      "affinity": {
+        "patience": 0.3,
+        "spontaneity": -0.2
+      },
+      "emotion_pull": {
+        "anxiety": 0.5,
+        "anger": 0.3
+      },
       "desire_weight": 0.7,
-      "memory_valence": 0.15
+      "memory_valence": 0.15,
+      "room": "living",
+      "prop": "item_pillow",
+      "want": "Koltukta dinlenmek istiyorum"
+    },
+    "garden_play": {
+      "label": "Bahçede top oynuyor",
+      "suggest_label": "Top oynasın",
+      "duration_sec": 900,
+      "drivers": {
+        "fun": 0.9
+      },
+      "effects": {
+        "fun": 45,
+        "energy": -8,
+        "hygiene": -8
+      },
+      "emotion_impulses": {
+        "excitement": 0.15,
+        "happiness": 0.1,
+        "boredom": -0.2
+      },
+      "hour_pref": [
+        [
+          9,
+          19,
+          0.2
+        ],
+        [
+          20,
+          24,
+          -0.5
+        ],
+        [
+          0,
+          7,
+          -0.8
+        ]
+      ],
+      "affinity": {
+        "extraversion": 0.3,
+        "courage": 0.3,
+        "spontaneity": 0.3
+      },
+      "emotion_pull": {
+        "boredom": 0.5
+      },
+      "desire_weight": 0.8,
+      "memory_valence": 0.35,
+      "room": "garden",
+      "prop": "item_ball",
+      "want": "Bahçede top oynamak istiyorum"
+    },
+    "water_plants": {
+      "label": "Çiçekleri suluyor",
+      "suggest_label": "Çiçekleri sulasın",
+      "duration_sec": 420,
+      "drivers": {
+        "fun": 0.4
+      },
+      "effects": {
+        "fun": 20,
+        "energy": -3
+      },
+      "emotion_impulses": {
+        "calm": 0.15,
+        "happiness": 0.06
+      },
+      "hour_pref": [
+        [
+          7,
+          11,
+          0.3
+        ],
+        [
+          17,
+          20,
+          0.2
+        ],
+        [
+          21,
+          24,
+          -0.5
+        ],
+        [
+          0,
+          6,
+          -0.8
+        ]
+      ],
+      "affinity": {
+        "orderliness": 0.4,
+        "patience": 0.3,
+        "warmth": 0.2
+      },
+      "emotion_pull": {
+        "anxiety": 0.3
+      },
+      "desire_weight": 0.6,
+      "memory_valence": 0.25,
+      "room": "garden",
+      "prop": "item_watering",
+      "want": "Çiçekleri sulamak istiyorum"
     }
   }
 }

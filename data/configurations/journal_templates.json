@@ -1,143 +1,425 @@
 {
   "mood_adj": {
-    "happiness": ["neşeli", "iyi", "hafif"],
-    "calm": ["huzurlu", "dingin"],
-    "excitement": ["heyecanlı", "canlı"],
-    "sadness": ["buruk", "durgun"],
-    "anger": ["gergin", "kırgın"],
-    "anxiety": ["tedirgin", "huzursuz"],
-    "loneliness": ["yalnız", "sessiz"],
-    "boredom": ["sıkkın", "bunalmış"]
+    "happiness": [
+      "neşeli",
+      "iyi",
+      "hafif"
+    ],
+    "calm": [
+      "huzurlu",
+      "dingin"
+    ],
+    "excitement": [
+      "heyecanlı",
+      "canlı"
+    ],
+    "sadness": [
+      "buruk",
+      "durgun"
+    ],
+    "anger": [
+      "gergin",
+      "kırgın"
+    ],
+    "anxiety": [
+      "tedirgin",
+      "huzursuz"
+    ],
+    "loneliness": [
+      "yalnız",
+      "sessiz"
+    ],
+    "boredom": [
+      "sıkkın",
+      "bunalmış"
+    ]
   },
   "openers": {
     "happiness": [
-      { "id": "o_ha1", "text": "Bugün içim ferah, kendimi {mood_adj} hissediyorum." },
-      { "id": "o_ha2", "text": "Günün büyük kısmı {mood_adj} geçti." }
+      {
+        "id": "o_ha1",
+        "text": "Bugün içim ferah, kendimi {mood_adj} hissediyorum."
+      },
+      {
+        "id": "o_ha2",
+        "text": "Günün büyük kısmı {mood_adj} geçti."
+      }
     ],
     "calm": [
-      { "id": "o_ca1", "text": "Bugün sakin bir gündü, kendimi {mood_adj} hissettim." },
-      { "id": "o_ca2", "text": "Her şey yavaş ve {mood_adj} ilerledi." }
+      {
+        "id": "o_ca1",
+        "text": "Bugün sakin bir gündü, kendimi {mood_adj} hissettim."
+      },
+      {
+        "id": "o_ca2",
+        "text": "Her şey yavaş ve {mood_adj} ilerledi."
+      }
     ],
     "excitement": [
-      { "id": "o_ex1", "text": "Bugün içimde bir kıpırtı vardı, kendimi {mood_adj} hissettim." },
-      { "id": "o_ex2", "text": "Bir şeyler olacakmış gibi {mood_adj} bir gündü." }
+      {
+        "id": "o_ex1",
+        "text": "Bugün içimde bir kıpırtı vardı, kendimi {mood_adj} hissettim."
+      },
+      {
+        "id": "o_ex2",
+        "text": "Bir şeyler olacakmış gibi {mood_adj} bir gündü."
+      }
     ],
     "sadness": [
-      { "id": "o_sa1", "text": "Bugün içim biraz {mood_adj}." },
-      { "id": "o_sa2", "text": "Bugün ağır bir gündü, kendimi {mood_adj} hissettim." }
+      {
+        "id": "o_sa1",
+        "text": "Bugün içim biraz {mood_adj}."
+      },
+      {
+        "id": "o_sa2",
+        "text": "Bugün ağır bir gündü, kendimi {mood_adj} hissettim."
+      }
     ],
     "anger": [
-      { "id": "o_an1", "text": "Bugün sabırsızdım, kendimi {mood_adj} hissettim." },
-      { "id": "o_an2", "text": "Bugün içimde {mood_adj} bir şeyler vardı." }
+      {
+        "id": "o_an1",
+        "text": "Bugün sabırsızdım, kendimi {mood_adj} hissettim."
+      },
+      {
+        "id": "o_an2",
+        "text": "Bugün içimde {mood_adj} bir şeyler vardı."
+      }
     ],
     "anxiety": [
-      { "id": "o_ax1", "text": "Bugün içimde bir huzursuzluk vardı, kendimi {mood_adj} hissettim." },
-      { "id": "o_ax2", "text": "Aklım bugün bir türlü rahat etmedi, {mood_adj} bir gündü." }
+      {
+        "id": "o_ax1",
+        "text": "Bugün içimde bir huzursuzluk vardı, kendimi {mood_adj} hissettim."
+      },
+      {
+        "id": "o_ax2",
+        "text": "Aklım bugün bir türlü rahat etmedi, {mood_adj} bir gündü."
+      }
     ],
     "loneliness": [
-      { "id": "o_lo1", "text": "Bugün biraz {mood_adj} hissettim." },
-      { "id": "o_lo2", "text": "Bugün etrafım kalabalık değildi, kendimi {mood_adj} buldum." }
+      {
+        "id": "o_lo1",
+        "text": "Bugün biraz {mood_adj} hissettim."
+      },
+      {
+        "id": "o_lo2",
+        "text": "Bugün etrafım kalabalık değildi, kendimi {mood_adj} buldum."
+      }
     ],
     "boredom": [
-      { "id": "o_bo1", "text": "Bugün zaman geçmek bilmedi, kendimi {mood_adj} hissettim." },
-      { "id": "o_bo2", "text": "Bugün canım biraz {mood_adj} geldi." }
+      {
+        "id": "o_bo1",
+        "text": "Bugün zaman geçmek bilmedi, kendimi {mood_adj} hissettim."
+      },
+      {
+        "id": "o_bo2",
+        "text": "Bugün canım biraz {mood_adj} geldi."
+      }
     ]
   },
   "events": {
     "eat_meal": [
-      { "id": "e_em1", "text": "Karnımı doyurdum, yemek iyi geldi." },
-      { "id": "e_em2", "text": "Sofrada oyalanıp güzel bir yemek yedim." }
+      {
+        "id": "e_em1",
+        "text": "Karnımı doyurdum, yemek iyi geldi."
+      },
+      {
+        "id": "e_em2",
+        "text": "Sofrada oyalanıp güzel bir yemek yedim."
+      }
     ],
     "eat_snack": [
-      { "id": "e_es1", "text": "Aklım atıştırmalıktaydı, küçük bir şeyler yedim." },
-      { "id": "e_es2", "text": "Bir şeyler atıştırdım, dayanamadım." }
+      {
+        "id": "e_es1",
+        "text": "Aklım atıştırmalıktaydı, küçük bir şeyler yedim."
+      },
+      {
+        "id": "e_es2",
+        "text": "Bir şeyler atıştırdım, dayanamadım."
+      }
     ],
     "sleep": [
-      { "id": "e_sl1", "text": "Uzun uzun uyudum." },
-      { "id": "e_sl2", "text": "Uykuya daldım, gözlerim ağırlaşmıştı." }
+      {
+        "id": "e_sl1",
+        "text": "Uzun uzun uyudum."
+      },
+      {
+        "id": "e_sl2",
+        "text": "Uykuya daldım, gözlerim ağırlaşmıştı."
+      }
     ],
     "nap": [
-      { "id": "e_np1", "text": "Kısa bir şekerleme yaptım." },
-      { "id": "e_np2", "text": "Gözlerimi bir an kapatayım derken uyuyakalmışım." }
+      {
+        "id": "e_np1",
+        "text": "Kısa bir şekerleme yaptım."
+      },
+      {
+        "id": "e_np2",
+        "text": "Gözlerimi bir an kapatayım derken uyuyakalmışım."
+      }
     ],
     "freshen_up": [
-      { "id": "e_fr1", "text": "Üstümü başımı toparladım." },
-      { "id": "e_fr2", "text": "Kendimi biraz topladım, temiz hissetmek iyi geldi." }
+      {
+        "id": "e_fr1",
+        "text": "Üstümü başımı toparladım."
+      },
+      {
+        "id": "e_fr2",
+        "text": "Kendimi biraz topladım, temiz hissetmek iyi geldi."
+      }
     ],
     "watch_tv": [
-      { "id": "e_tv1", "text": "Bir süre televizyona dalıp gittim." },
-      { "id": "e_tv2", "text": "Televizyonda bir şeyler izledim." }
+      {
+        "id": "e_tv1",
+        "text": "Bir süre televizyona dalıp gittim."
+      },
+      {
+        "id": "e_tv2",
+        "text": "Televizyonda bir şeyler izledim."
+      }
     ],
     "read_book": [
-      { "id": "e_rb1", "text": "Kitaplıktan bir kitap alıp okudum." },
-      { "id": "e_rb2", "text": "Bir kitabın sayfalarında kayboldum." }
+      {
+        "id": "e_rb1",
+        "text": "Kitaplıktan bir kitap alıp okudum."
+      },
+      {
+        "id": "e_rb2",
+        "text": "Bir kitabın sayfalarında kayboldum."
+      }
     ],
     "play_game": [
-      { "id": "e_pg1", "text": "Biraz oyun oynadım, zaman nasıl geçti anlamadım." },
-      { "id": "e_pg2", "text": "Oyalanmak için bir oyun oynadım." }
+      {
+        "id": "e_pg1",
+        "text": "Biraz oyun oynadım, zaman nasıl geçti anlamadım."
+      },
+      {
+        "id": "e_pg2",
+        "text": "Oyalanmak için bir oyun oynadım."
+      }
     ],
     "chat_phone": [
-      { "id": "e_cp1", "text": "Telefonda biriyle konuştum." },
-      { "id": "e_cp2", "text": "Telefonu elime alıp uzun uzun yazıştım." }
+      {
+        "id": "e_cp1",
+        "text": "Telefonda biriyle konuştum."
+      },
+      {
+        "id": "e_cp2",
+        "text": "Telefonu elime alıp uzun uzun yazıştım."
+      }
     ],
     "relax_sofa": [
-      { "id": "e_rs1", "text": "Koltukta uzanıp hiçbir şey yapmadım." },
-      { "id": "e_rs2", "text": "Koltuğa gömülüp dinlendim." }
+      {
+        "id": "e_rs1",
+        "text": "Koltukta uzanıp hiçbir şey yapmadım."
+      },
+      {
+        "id": "e_rs2",
+        "text": "Koltuğa gömülüp dinlendim."
+      }
+    ],
+    "garden_play": [
+      {
+        "id": "e_gp1",
+        "text": "Bahçede top oynadım, koşmaktan nefes nefese kaldım."
+      },
+      {
+        "id": "e_gp2",
+        "text": "Bahçeye çıkıp topla oynadım."
+      }
+    ],
+    "water_plants": [
+      {
+        "id": "e_wp1",
+        "text": "Çiçekleri suladım, yaprakları parlıyordu."
+      },
+      {
+        "id": "e_wp2",
+        "text": "Bahçedeki bitkilere su verdim."
+      }
+    ],
+    "adopted": [
+      {
+        "id": "e_ad1",
+        "text": "Yeni bir evdeyim. Her şey biraz yabancı ama merak ediyorum."
+      }
     ]
   },
   "tail_pos": [
-    { "id": "t_p1", "text": "İyi geldi." },
-    { "id": "t_p2", "text": "İçim açıldı." }
+    {
+      "id": "t_p1",
+      "text": "İyi geldi."
+    },
+    {
+      "id": "t_p2",
+      "text": "İçim açıldı."
+    }
   ],
   "tail_neg": [
-    { "id": "t_n1", "text": "Ama pek hoşuma gitmedi." },
-    { "id": "t_n2", "text": "Yine de içimde bir tatsızlık kaldı." }
+    {
+      "id": "t_n1",
+      "text": "Ama pek hoşuma gitmedi."
+    },
+    {
+      "id": "t_n2",
+      "text": "Yine de içimde bir tatsızlık kaldı."
+    }
   ],
   "player": {
     "player_accepted": [
-      { "id": "p_ac1", "text": "Sen bir şey önerdin, içimden geldiği için uydum." },
-      { "id": "p_ac2", "text": "Önerin hoşuma gitti, dediğini yaptım." }
+      {
+        "id": "p_ac1",
+        "text": "Sen bir şey önerdin, içimden geldiği için uydum."
+      },
+      {
+        "id": "p_ac2",
+        "text": "Önerin hoşuma gitti, dediğini yaptım."
+      }
     ],
     "player_refused": [
-      { "id": "p_re1", "text": "Bir öneride bulundun ama o an canım istemedi." },
-      { "id": "p_re2", "text": "Önerin için sağ ol, ama şimdi olmaz dedim." }
+      {
+        "id": "p_re1",
+        "text": "Bir öneride bulundun ama o an canım istemedi."
+      },
+      {
+        "id": "p_re2",
+        "text": "Önerin için sağ ol, ama şimdi olmaz dedim."
+      }
     ],
     "player_postponed": [
-      { "id": "p_po1", "text": "Önerini sonraya bıraktım, belki biraz sonra." },
-      { "id": "p_po2", "text": "Sonra yaparım dedim, aklımda duruyor." }
+      {
+        "id": "p_po1",
+        "text": "Önerini sonraya bıraktım, belki biraz sonra."
+      },
+      {
+        "id": "p_po2",
+        "text": "Sonra yaparım dedim, aklımda duruyor."
+      }
     ],
     "player_undecided": [
-      { "id": "p_un1", "text": "Önerin üzerine ne yapacağıma karar veremedim." },
-      { "id": "p_un2", "text": "İçimden bir ses hem evet hem hayır dedi." }
+      {
+        "id": "p_un1",
+        "text": "Önerin üzerine ne yapacağıma karar veremedim."
+      },
+      {
+        "id": "p_un2",
+        "text": "İçimden bir ses hem evet hem hayır dedi."
+      }
+    ],
+    "player_touch": [
+      {
+        "id": "p_to1",
+        "text": "Bugün beni gıdıkladın, çok güldüm."
+      },
+      {
+        "id": "p_to2",
+        "text": "Yanıma gelip ilgilendin, hoşuma gitti."
+      }
+    ],
+    "player_annoyed": [
+      {
+        "id": "p_an1",
+        "text": "Bugün biraz fazla üstüme geldin, rahat bırakılmak istedim."
+      }
     ]
   },
   "reflections": [
-    { "id": "r_cur", "axis": "curiosity", "min": 0.3, "text": "Merak ettiğim şeyler hâlâ çok." },
-    { "id": "r_ext", "axis": "extraversion", "min": 0.3, "text": "İnsanların arasında olmak bana iyi geliyor." },
-    { "id": "r_int", "axis": "extraversion", "max": -0.3, "text": "Kendi köşemde olmak bana iyi geliyor." },
-    { "id": "r_ind", "axis": "independence", "min": 0.3, "text": "Kendi kararımı verebildiğim zaman daha rahatım." },
-    { "id": "r_cou", "axis": "courage", "min": 0.3, "text": "Yarın yeni bir şey denemek istiyorum." },
-    { "id": "r_cau", "axis": "courage", "max": -0.3, "text": "Bilmediğim şeylerden biraz çekiniyorum." },
-    { "id": "r_sen", "axis": "sensitivity", "min": 0.3, "text": "Küçük şeyler bile beni etkiliyor." },
-    { "id": "r_g1", "text": "Bazen neden böyle hissettiğimi tam bilmiyorum." },
-    { "id": "r_g2", "text": "Zamanla değiştiğimi fark ediyorum." },
-    { "id": "r_g3", "text": "Her gün biraz farklı biriyim sanki." }
+    {
+      "id": "r_cur",
+      "axis": "curiosity",
+      "min": 0.3,
+      "text": "Merak ettiğim şeyler hâlâ çok."
+    },
+    {
+      "id": "r_ext",
+      "axis": "extraversion",
+      "min": 0.3,
+      "text": "İnsanların arasında olmak bana iyi geliyor."
+    },
+    {
+      "id": "r_int",
+      "axis": "extraversion",
+      "max": -0.3,
+      "text": "Kendi köşemde olmak bana iyi geliyor."
+    },
+    {
+      "id": "r_ind",
+      "axis": "independence",
+      "min": 0.3,
+      "text": "Kendi kararımı verebildiğim zaman daha rahatım."
+    },
+    {
+      "id": "r_cou",
+      "axis": "courage",
+      "min": 0.3,
+      "text": "Yarın yeni bir şey denemek istiyorum."
+    },
+    {
+      "id": "r_cau",
+      "axis": "courage",
+      "max": -0.3,
+      "text": "Bilmediğim şeylerden biraz çekiniyorum."
+    },
+    {
+      "id": "r_sen",
+      "axis": "sensitivity",
+      "min": 0.3,
+      "text": "Küçük şeyler bile beni etkiliyor."
+    },
+    {
+      "id": "r_g1",
+      "text": "Bazen neden böyle hissettiğimi tam bilmiyorum."
+    },
+    {
+      "id": "r_g2",
+      "text": "Zamanla değiştiğimi fark ediyorum."
+    },
+    {
+      "id": "r_g3",
+      "text": "Her gün biraz farklı biriyim sanki."
+    }
   ],
   "closers": [
-    { "id": "c_1", "text": "Yarın nasıl olacak, bakalım." },
-    { "id": "c_2", "text": "Şimdilik bu kadar." },
-    { "id": "c_3", "text": "Yatmadan önce bunları yazmak iyi geldi." }
+    {
+      "id": "c_1",
+      "text": "Yarın nasıl olacak, bakalım."
+    },
+    {
+      "id": "c_2",
+      "text": "Şimdilik bu kadar."
+    },
+    {
+      "id": "c_3",
+      "text": "Yatmadan önce bunları yazmak iyi geldi."
+    }
   ],
   "away_short": [
-    { "id": "a_s1", "text": "Sen yokken kendimi oyalayacak şeyler buldum." },
-    { "id": "a_s2", "text": "Kısa bir süre yoktun, ben de kendi işlerime baktım." }
+    {
+      "id": "a_s1",
+      "text": "Sen yokken kendimi oyalayacak şeyler buldum."
+    },
+    {
+      "id": "a_s2",
+      "text": "Kısa bir süre yoktun, ben de kendi işlerime baktım."
+    }
   ],
   "away_mid": [
-    { "id": "a_m1", "text": "Sen yokken zaman yavaş geçti." },
-    { "id": "a_m2", "text": "Bir süre görünmedin, evde kendi düzenimi sürdürdüm." }
+    {
+      "id": "a_m1",
+      "text": "Sen yokken zaman yavaş geçti."
+    },
+    {
+      "id": "a_m2",
+      "text": "Bir süre görünmedin, evde kendi düzenimi sürdürdüm."
+    }
   ],
   "away_long": [
-    { "id": "a_l1", "text": "Uzun zamandır yoktun, seni biraz özledim." },
-    { "id": "a_l2", "text": "Çok uzun bir süre geçti, ama döndüğüne sevindim." }
+    {
+      "id": "a_l1",
+      "text": "Uzun zamandır yoktun, seni biraz özledim."
+    },
+    {
+      "id": "a_l2",
+      "text": "Çok uzun bir süre geçti, ama döndüğüne sevindim."
+    }
   ]
 }

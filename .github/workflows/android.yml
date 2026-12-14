@@ -75,6 +75,14 @@ jobs:
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey" >> "$GITHUB_ENV"
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android" >> "$GITHUB_ENV"
 
+      - name: Yazı tipi (Nunito, SIL OFL lisanslı)
+        continue-on-error: true
+        run: |
+          mkdir -p assets/fonts
+          curl -fsSL -o assets/fonts/Nunito.ttf "https://github.com/google/fonts/raw/main/ofl/nunito/Nunito%5Bwght%5D.ttf"
+          curl -fsSL -o assets/fonts/OFL.txt "https://github.com/google/fonts/raw/main/ofl/nunito/OFL.txt"
+          ls -la assets/fonts
+
       - name: Projeyi içe aktar (sınıf önbelleği)
         run: |
           godot --headless --path . --import || godot --headless --path . --editor --quit || true
@@ -99,6 +107,34 @@ jobs:
             exit 1
           fi
           echo "::notice::Duman testi geçti (ana menü, oda, 2D/2.5D/3D, çevrimdışı dönüş)."
+
+      - name: Ekran görüntüleri (gerçek çizim, sanal ekran)
+        id: shots
+        continue-on-error: true
+        env:
+          LIBGL_ALWAYS_SOFTWARE: "1"
+        run: |
+          set -o pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1-mesa-dri mesa-utils > /dev/null
+          xvfb-run -a -s "-screen 0 1280x1400x24" timeout 300 godot --path . --rendering-driver opengl3 --resolution 720x1280 res://tests/screenshot_tour.tscn 2>&1 | tee shots-log.txt
+          SHOTS="$HOME/.local/share/godot/app_userdata/Peridrama/shots"
+          mkdir -p shots
+          cp "$SHOTS"/*.png shots/
+          ls -la shots
+
+      - name: Ekran görüntülerini "ekran-goruntuleri" dalına yükle
+        if: steps.shots.outcome == 'success' && github.event_name != 'pull_request'
+        continue-on-error: true
+        run: |
+          cd shots
+          git init -q -b ekran-goruntuleri
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "# Peridrama ekran görüntüleri (${GITHUB_SHA::7})" > README.md
+          git add -A
+          git commit -q -m "Ekran görüntüleri ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ekran-goruntuleri
 
       - name: APK üret (debug)
         id: apk
@@ -126,6 +162,7 @@ jobs:
           path: |
             test-results.txt
             smoke-log.txt
+            shots-log.txt
             export-log.txt
           if-no-files-found: ignore
 

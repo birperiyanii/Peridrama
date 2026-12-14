@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="520" viewBox="0 0 400 520">
+  <!-- Ten katmanı: beyaz/gri çizilir, oyunda ten rengiyle çarpılarak (modulate) boyanır. -->
+  <g stroke="#3b2a24" stroke-width="8" stroke-linejoin="round">
+    <ellipse cx="54" cy="214" rx="28" ry="34" fill="#ffffff"/>
+    <ellipse cx="346" cy="214" rx="28" ry="34" fill="#ffffff"/>
+    <ellipse cx="200" cy="196" rx="152" ry="142" fill="#ffffff"/>
+    <circle cx="106" cy="424" r="24" fill="#ffffff"/>
+    <circle cx="294" cy="424" r="24" fill="#ffffff"/>
+  </g>
+  <path d="M46 204 Q56 214 48 228" fill="none" stroke="#d9cfc9" stroke-width="6" stroke-linecap="round"/>
+  <path d="M354 204 Q344 214 352 228" fill="none" stroke="#d9cfc9" stroke-width="6" stroke-linecap="round"/>
+</svg>

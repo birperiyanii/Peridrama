@@ -24,6 +24,8 @@ var _tree: BTNode = null
 var _start_urgency: float = 0.0
 var _day_check_timer: float = 0.0
 var _now: float = 0.0
+var _touch_times: Array = []
+var _last_touch_memory: float = -INF
 
 
 func _init(p_character: CharacterData, seed_value: int = 0) -> void:
@@ -159,6 +161,35 @@ func _apply_suggestion_result(activity_id: String, result: String, now_unix: flo
 			EmotionSystem.impulse(c, "anxiety", 0.03)
 	var m: Dictionary = MemorySystem.add(c, "player_" + result, activity_id, valence, 0.35, now_unix)
 	memory_added.emit(m)
+
+
+## Oyuncu karaktere dokunur (gıdıklama, sevme). Karakter kendi durumuna göre tepki verir:
+## "happy" | "annoyed" (çok sık dokunulursa) | "sleeping" (uyurken uyanmaz).
+func touch(now_unix: float) -> String:
+	var bond: Dictionary = c.bond()
+	if RoomActivity.is_sleeping(c.current_activity):
+		return "sleeping"
+	_touch_times.append(now_unix)
+	while not _touch_times.is_empty() and now_unix - float(_touch_times[0]) > 4.0:
+		_touch_times.pop_front()
+	var patience: float = float(c.personality.get("patience", 0.0))
+	var limit: int = 5 + int(round(2.0 * patience))
+	if _touch_times.size() > limit or float(bond["annoyance"]) > 0.75:
+		bond["annoyance"] = clampf(float(bond["annoyance"]) + 0.06, 0.0, 1.0)
+		EmotionSystem.impulse(c, "anger", 0.05)
+		if now_unix - _last_touch_memory > 600.0:
+			_last_touch_memory = now_unix
+			memory_added.emit(MemorySystem.add(c, "player_annoyed", "", -0.2, 0.3, now_unix))
+		return "annoyed"
+	bond["affection"] = clampf(float(bond["affection"]) + 0.004, 0.0, 1.0)
+	bond["familiarity"] = clampf(float(bond["familiarity"]) + 0.002, 0.0, 1.0)
+	EmotionSystem.impulse(c, "happiness", 0.03)
+	EmotionSystem.impulse(c, "loneliness", -0.04)
+	NeedsSystem.apply_effects(c, {"social": 1.5})
+	if now_unix - _last_touch_memory > 600.0:
+		_last_touch_memory = now_unix
+		memory_added.emit(MemorySystem.add(c, "player_touch", "", 0.4, 0.35, now_unix))
+	return "happy"
 
 
 func _decay_annoyance(dt_sec: float) -> void:

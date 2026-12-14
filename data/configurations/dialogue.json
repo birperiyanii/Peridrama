@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "accepted": ["Olur!", "Tamam, iyi fikir!", "Hadi bakalım!", "Evet, isterim!"],
+  "refused": ["Hayır, şimdi istemiyorum.", "Canım istemiyor.", "Şu an olmaz.", "Hıh, hayır!"],
+  "postponed": ["Sonra belki…", "Birazdan yaparım.", "Aklımda, sonra."],
+  "undecided": ["Hmm… bilemedim.", "Emin değilim…", "Bir düşüneyim…"],
+  "touch_happy": ["Hihi!", "Gıdıklanıyorum!", "Hehe, yapma!", "Seni seviyorum!"],
+  "touch_annoyed": ["Yeter ama!", "Rahat bırak biraz…", "Hıh!"],
+  "touch_sleeping": ["Zzz…", "Mmm… uyuyorum…"],
+  "busy": ["Şu an meşgulüm.", "Önce bunu bitireyim."],
+  "drag_hint": ["Sürükleyip bana getir!"],
+  "rub_hint": ["Sabunu üstümde gezdir!"],
+  "arrive": ["Geldim!", "Buradayım!"]
+}

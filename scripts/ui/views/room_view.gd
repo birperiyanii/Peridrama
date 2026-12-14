@@ -11,6 +11,7 @@ var hour: float = 12.0
 var skin_color: Color = Color("f1c7a5")
 var hair_color: Color = Color("3b2a20")
 var char_name: String = ""
+var room_id: String = "living"
 
 ## Aktivite -> odadaki yer. x: soldan sağa 0..1, y: arkadan öne (derinlik) 0..1.
 ## Bütün görünümler aynı yerleşimi kullanır; yalnızca çizim biçimi farklıdır.
@@ -30,6 +31,15 @@ const SPOTS: Dictionary = {
 
 func view_mode() -> String:
 	return "none"
+
+
+func set_room(p_room: String) -> void:
+	room_id = p_room
+
+
+## Karakterin görünür olup olmadığı (başka odadaysa gizlenir). Alt sınıflar canlandırabilir.
+func set_character_present(_present: bool, _animate: bool = true) -> void:
+	pass
 
 
 func set_state(p_activity: String, p_emotion: String, p_hour: float) -> void:

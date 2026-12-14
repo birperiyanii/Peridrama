@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="520" viewBox="0 0 400 520">
+  <!-- Saç katmanı: beyaz/gri çizilir, oyunda saç rengiyle boyanır. -->
+  <path d="M48 214 C40 110 112 44 200 44 C292 44 362 108 352 214 C340 176 316 156 290 166 C282 132 252 118 226 136 C214 108 176 104 162 136 C136 116 104 130 102 166 C80 158 56 178 48 214 Z"
+        fill="#ffffff" stroke="#3b2a24" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M190 48 C186 26 200 12 222 14 C210 22 208 34 214 46" fill="#ffffff" stroke="#3b2a24" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M120 84 C150 62 190 58 222 62" fill="none" stroke="#e8e8e8" stroke-width="10" stroke-linecap="round"/>
+</svg>

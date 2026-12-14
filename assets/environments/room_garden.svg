@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1280" viewBox="0 0 720 1280">
+  <!-- Bahçe. Üst kısım saydam: gökyüzü katmanı (güneş/ay/yıldızlar) görünür. -->
+  <g stroke="#3b2a24" stroke-width="8" stroke-linejoin="round">
+    <path d="M-20 760 Q120 600 300 700 Q460 590 740 720 V900 H-20 Z" fill="#8ed29a"/>
+    <path d="M-20 800 Q200 700 420 780 Q560 730 740 790 V900 H-20 Z" fill="#79c487"/>
+  </g>
+  <g fill="#ffffff" opacity="0.9">
+    <path d="M90 360 Q90 330 120 330 Q130 305 160 312 Q186 300 196 330 Q224 332 220 360 Z"/>
+    <path d="M480 420 Q480 396 506 396 Q516 376 540 382 Q562 372 570 396 Q594 398 590 420 Z"/>
+  </g>
+  <!-- çit -->
+  <g stroke="#3b2a24" stroke-width="7" stroke-linejoin="round" fill="#fff4e8">
+    <rect x="-10" y="760" width="740" height="18"/><rect x="-10" y="806" width="740" height="18"/>
+    <path d="M10 840 V752 L30 732 L50 752 V840 Z"/><path d="M90 840 V752 L110 732 L130 752 V840 Z"/>
+    <path d="M170 840 V752 L190 732 L210 752 V840 Z"/><path d="M510 840 V752 L530 732 L550 752 V840 Z"/>
+    <path d="M590 840 V752 L610 732 L630 752 V840 Z"/><path d="M670 840 V752 L690 732 L710 752 V840 Z"/>
+  </g>
+  <rect x="0" y="840" width="720" height="440" fill="#6cc070"/>
+  <g stroke="#4fa65a" stroke-width="6" stroke-linecap="round">
+    <path d="M60 900 l8 -18 M70 900 l-6 -16 M600 930 l8 -18 M610 930 l-6 -16 M260 1180 l8 -18 M270 1180 l-6 -16"/>
+    <path d="M520 1140 l8 -18 M530 1140 l-6 -16 M120 1100 l8 -18 M130 1100 l-6 -16 M650 1200 l8 -18 M660 1200 l-6 -16"/>
+  </g>
+  <!-- patika -->
+  <ellipse cx="360" cy="1010" rx="230" ry="60" fill="#e8d1a8" stroke="#3b2a24" stroke-width="8"/>
+  <!-- ağaç (solda) -->
+  <g stroke="#3b2a24" stroke-width="8" stroke-linejoin="round">
+    <path d="M90 900 Q100 760 96 640 H140 Q136 760 150 900 Z" fill="#a9744f"/>
+    <circle cx="70" cy="560" r="80" fill="#5fbf7f"/><circle cx="170" cy="530" r="90" fill="#6cc070"/><circle cx="110" cy="460" r="80" fill="#79c487"/>
+    <circle cx="80" cy="520" r="12" fill="#ff5a5a" stroke-width="5"/><circle cx="160" cy="470" r="12" fill="#ff5a5a" stroke-width="5"/><circle cx="196" cy="560" r="12" fill="#ff5a5a" stroke-width="5"/>
+  </g>
+  <!-- çiçek tarhı (sağda) -->
+  <g stroke="#3b2a24" stroke-width="6" stroke-linejoin="round">
+    <rect x="520" y="880" width="200" height="60" rx="16" fill="#a9744f"/>
+    <path d="M560 880 V840 M610 880 V830 M660 880 V846 M700 880 V836" stroke="#4fa65a" stroke-width="7"/>
+    <circle cx="560" cy="832" r="16" fill="#ff9aa2"/><circle cx="560" cy="832" r="6" fill="#ffd166"/>
+    <circle cx="610" cy="820" r="16" fill="#c4a7ff"/><circle cx="610" cy="820" r="6" fill="#ffd166"/>
+    <circle cx="660" cy="838" r="16" fill="#ffd166"/><circle cx="660" cy="838" r="6" fill="#ff8a65"/>
+    <circle cx="704" cy="826" r="16" fill="#ff8a65"/><circle cx="704" cy="826" r="6" fill="#ffd166"/>
+  </g>
+</svg>

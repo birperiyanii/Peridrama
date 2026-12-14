@@ -7,9 +7,10 @@ extends RefCounted
 ## Kişilik değerleri -1..+1 eksenlerdir (örn. extraversion: -1 içe dönük, +1 dışa dönük).
 ## İlişkiler: other_id -> Relationship sözlüğü. Oyuncuyla bağ da bir ilişkidir (PLAYER_ID).
 ##
-## Sürüm geçmişi: v1 = tek "player_bond" sözlüğü; v2 = "relationships" koleksiyonu.
+## Sürüm geçmişi: v1 = tek "player_bond" sözlüğü; v2 = "relationships" koleksiyonu;
+## v3 = mod seçenekleri ve yaşlanmayı durdurma alanları (eksikse varsayılanla dolar).
 
-const DATA_VERSION := 2
+const DATA_VERSION := 3
 const PLAYER_ID := "player:local"
 
 const PERSONALITY_AXES: Array[String] = [
@@ -24,6 +25,10 @@ var mode: String = "classic"
 var birth_unix: float = 0.0
 var life_total_days: float = 30.0
 var appearance: Dictionary = {}
+var mode_options: Dictionary = {}     # ör. {"origin": "adopted"}
+var aging_paused: bool = false        # yalnızca Zamansız Yaşam
+var paused_since: float = 0.0
+var paused_total: float = 0.0         # yaşlanmanın durdurulduğu toplam süre (sn)
 
 # --- gelişen ---
 var personality: Dictionary = {}
@@ -79,8 +84,67 @@ static func create_new(
 	return c
 
 
+## Yaş hesabında kullanılan saat: yaşlanmanın durdurulduğu süreler çıkarılır.
+func age_clock(now_unix: float) -> float:
+	var paused_now: float = (now_unix - paused_since) if aging_paused else 0.0
+	return now_unix - paused_total - paused_now
+
+
 func age_years(now_unix: float) -> float:
-	return LifeClock.age_years(birth_unix, now_unix, life_total_days)
+	return LifeClock.age_years(birth_unix, age_clock(now_unix), life_total_days)
+
+
+## Modun başlangıç koşullarını uygular. Bütün modlar aynı karakter verisini kullanır;
+## yalnızca başlangıç koşulu ve izinler değişir.
+## options: life_days (30/60/90/…), origin ("biological"/"adopted"), start_age (Zamansız Yaşam).
+func setup_mode(p_mode: String, options: Dictionary, now_unix: float) -> void:
+	mode = p_mode
+	mode_options = options.duplicate(true)
+	life_total_days = maxf(1.0, float(options.get("life_days", 30.0)))
+	var start_age: float = 0.0
+	if mode == "dream_child" and str(options.get("origin", "biological")) == "adopted":
+		start_age = float(options.get("start_age", 5.0))
+		# Evlat edinilen çocuk oyuncuya hemen güvenmez; bağ zamanla kurulur.
+		var dims: Dictionary = bond()
+		dims["trust"] = 0.15
+		dims["attachment"] = 0.03
+		dims["affection"] = 0.15
+		MemorySystem.add(self, "activity", "adopted", 0.1, 0.8, now_unix)
+	elif mode == "timeless":
+		start_age = clampf(float(options.get("start_age", 0.0)), 0.0, 79.0)
+	start_at_age(start_age, now_unix)
+
+
+## Doğum zamanını, karakter şu anda verilen yaşta olacak şekilde ayarlar.
+func start_at_age(age: float, now_unix: float) -> void:
+	birth_unix = age_clock(now_unix) - LifeClock.seconds_for_age(age, life_total_days)
+
+
+func can_change_life_length() -> bool:
+	return mode == "timeless"
+
+
+## Zamansız Yaşam: yaşam süresi değişir, karakterin şimdiki yaşı ve geçmişi korunur;
+## evreler yeni süreye göre yeniden hesaplanır.
+func change_life_length(days: float, now_unix: float) -> bool:
+	if not can_change_life_length():
+		return false
+	var current_age: float = age_years(now_unix)
+	life_total_days = maxf(1.0, days)
+	start_at_age(current_age, now_unix)
+	return true
+
+
+## Zamansız Yaşam: yaşlanmayı durdurur ya da yeniden başlatır.
+func set_aging_paused(paused: bool, now_unix: float) -> bool:
+	if mode != "timeless" or paused == aging_paused:
+		return false
+	if paused:
+		paused_since = now_unix
+	else:
+		paused_total += now_unix - paused_since
+	aging_paused = paused
+	return true
 
 
 func stage(now_unix: float) -> String:
@@ -121,6 +185,10 @@ func to_dict() -> Dictionary:
 		"birth_unix": birth_unix,
 		"life_total_days": life_total_days,
 		"appearance": appearance,
+		"mode_options": mode_options,
+		"aging_paused": aging_paused,
+		"paused_since": paused_since,
+		"paused_total": paused_total,
 		"personality": personality,
 		"habits": habits,
 		"relationships": relationships,
@@ -148,6 +216,11 @@ static func from_dict(d: Dictionary) -> CharacterData:
 	c.birth_unix = float(d.get("birth_unix", 0.0))
 	c.life_total_days = float(d.get("life_total_days", 30.0))
 	c.appearance = d.get("appearance", {})
+	var opts: Variant = d.get("mode_options", {})
+	c.mode_options = opts if opts is Dictionary else {}
+	c.aging_paused = bool(d.get("aging_paused", false))
+	c.paused_since = float(d.get("paused_since", 0.0))
+	c.paused_total = float(d.get("paused_total", 0.0))
 	c.personality = d.get("personality", {})
 	for axis in PERSONALITY_AXES:
 		if not c.personality.has(axis):

@@ -26,6 +26,23 @@ static func age_years(birth_unix: float, now_unix: float, total_days: float) -> 
 	return float(elder_range[1])
 
 
+## age_years'ın tersi: belirtilen yaşa ulaşmak için doğumdan bu yana geçmesi gereken süre (sn).
+static func seconds_for_age(age: float, total_days: float) -> float:
+	var cfg: Dictionary = PConfig.simulation()["life"]
+	var scale_factor: float = total_days / float(cfg["standard_total_days"])
+	var acc: float = 0.0
+	for stage in STAGES:
+		var length: float = float(cfg["stage_days"][stage])
+		var r: Array = cfg["stage_age_range"][stage]
+		var a0: float = float(r[0])
+		var a1: float = float(r[1])
+		if age < a1 or stage == "elder":
+			var f: float = clampf((age - a0) / (a1 - a0), 0.0, 1.0)
+			return (acc + f * length) * scale_factor * 86400.0
+		acc += length
+	return acc * scale_factor * 86400.0
+
+
 static func stage_for_age(age: float) -> String:
 	var ranges: Dictionary = PConfig.simulation()["life"]["stage_age_range"]
 	for stage in STAGES:

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1280" viewBox="0 0 720 1280">
+  <!-- Oturma odası. Pencere camı saydamdır: arkadaki gökyüzü katmanı (gece/gündüz) görünür. -->
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe7cf"/><stop offset="1" stop-color="#ffd9b8"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d99a5f"/><stop offset="1" stop-color="#c7834a"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 0 H720 V820 H0 Z M70 300 V560 H290 V300 Z" fill="url(#wall)" fill-rule="evenodd"/>
+  <g fill="#ffd2ab" opacity="0.6">
+    <rect x="330" y="0" width="22" height="820"/><rect x="420" y="0" width="22" height="820"/>
+    <rect x="510" y="0" width="22" height="820"/><rect x="600" y="0" width="22" height="820"/>
+    <rect x="690" y="0" width="22" height="820"/>
+  </g>
+  <rect x="0" y="820" width="720" height="460" fill="url(#floor)"/>
+  <g stroke="#b5733d" stroke-width="4">
+    <line x1="0" y1="900" x2="720" y2="900"/><line x1="0" y1="990" x2="720" y2="990"/>
+    <line x1="0" y1="1090" x2="720" y2="1090"/><line x1="0" y1="1200" x2="720" y2="1200"/>
+    <line x1="180" y1="820" x2="180" y2="900"/><line x1="520" y1="820" x2="520" y2="900"/>
+    <line x1="320" y1="900" x2="320" y2="990"/><line x1="90" y1="990" x2="90" y2="1090"/>
+    <line x1="610" y1="990" x2="610" y2="1090"/><line x1="400" y1="1090" x2="400" y2="1200"/>
+  </g>
+  <rect x="0" y="806" width="720" height="22" fill="#fff4e8" stroke="#3b2a24" stroke-width="6"/>
+
+  <!-- pencere çerçevesi ve perdeler -->
+  <g stroke="#3b2a24" stroke-width="8" stroke-linejoin="round">
+    <rect x="70" y="300" width="220" height="260" rx="10" fill="none"/>
+    <line x1="180" y1="300" x2="180" y2="560"/><line x1="70" y1="430" x2="290" y2="430"/>
+    <rect x="54" y="556" width="252" height="20" rx="8" fill="#fff4e8"/>
+    <path d="M48 282 H312" stroke-width="10" stroke-linecap="round"/>
+    <path d="M44 286 Q60 420 40 600 Q76 590 96 600 Q86 440 104 286 Z" fill="#7fb7a4"/>
+    <path d="M316 286 Q300 420 320 600 Q284 590 264 600 Q274 440 256 286 Z" fill="#7fb7a4"/>
+  </g>
+
+  <!-- tablo -->
+  <g stroke="#3b2a24" stroke-width="8" stroke-linejoin="round">
+    <rect x="440" y="330" width="170" height="130" rx="6" fill="#ffffff"/>
+    <path d="M456 444 L500 384 L532 420 L560 392 L596 444 Z" fill="#8fd0a8" stroke-width="6"/>
+    <circle cx="578" cy="360" r="14" fill="#ffd166" stroke-width="6"/>
+  </g>
+
+  <!-- koltuk (karakterin arkasında) -->
+  <g stroke="#3b2a24" stroke-width="8" stroke-linejoin="round">
+    <rect x="150" y="610" width="420" height="160" rx="40" fill="#6b8fe0"/>
+    <rect x="110" y="680" width="80" height="170" rx="34" fill="#5a7ccc"/>
+    <rect x="530" y="680" width="80" height="170" rx="34" fill="#5a7ccc"/>
+    <rect x="170" y="740" width="380" height="100" rx="26" fill="#7a9ce8"/>
+    <line x1="360" y1="744" x2="360" y2="836"/>
+    <rect x="150" y="846" width="20" height="26" rx="4" fill="#3b2a24"/>
+    <rect x="550" y="846" width="20" height="26" rx="4" fill="#3b2a24"/>
+  </g>
+  <g stroke="#3b2a24" stroke-width="6" stroke-linejoin="round">
+    <rect x="200" y="650" width="90" height="70" rx="20" fill="#ffd166" transform="rotate(-8 245 685)"/>
+    <rect x="432" y="650" width="90" height="70" rx="20" fill="#ff9aa2" transform="rotate(8 477 685)"/>
+  </g>
+
+  <!-- saksı bitkisi -->
+  <g stroke="#3b2a24" stroke-width="7" stroke-linejoin="round">
+    <path d="M630 640 C600 560 640 520 650 600 C660 520 700 540 676 640 Z" fill="#5fbf7f"/>
+    <path d="M622 640 H690 L680 720 H632 Z" fill="#e07a5f"/>
+  </g>
+
+  <!-- halı (karakterin altında) -->
+  <ellipse cx="360" cy="1010" rx="250" ry="62" fill="#ef8f6f" stroke="#3b2a24" stroke-width="8"/>
+  <ellipse cx="360" cy="1010" rx="200" ry="44" fill="none" stroke="#ffd9b8" stroke-width="8" stroke-dasharray="18 14"/>
+</svg>
