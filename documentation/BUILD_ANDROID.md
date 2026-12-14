@@ -16,7 +16,7 @@ Adımlar:
 4. Bitince çalışmaya tıkla → en altta **Artifacts → Peridrama-debug-apk** → indir (zip içinde APK).
 5. Telefona aktar, aç, "bilinmeyen kaynaklardan yüklemeye izin ver" de, kur.
 
-Kolay paylaşım: `v0.2.0` gibi bir etiket (tag) gönderirsen APK ayrıca **Releases** sayfasına eklenir;
+Kolay indirme: `main` dalına her yüklemede testler geçerse APK **Releases** sayfasına da eklenir;
 oradaki bağlantıyı telefonda doğrudan açabilirsin.
 
 Test başarısız olursa çalışma kırmızı görünür ama APK yine üretilir; `kayitlar` dosyasında

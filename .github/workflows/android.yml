@@ -101,11 +101,15 @@ jobs:
           echo "::notice::Duman testi geçti (ana menü, oda, 2D/2.5D/3D, çevrimdışı dönüş)."
 
       - name: APK üret (debug)
+        id: apk
         run: |
           set -euo pipefail
           mkdir -p build
           godot --headless --path . --export-debug "Android" build/Peridrama-debug.apk 2>&1 | tee export-log.txt
           test -s build/Peridrama-debug.apk
+          VERSION=$(grep -oP '^version/name="\K[^"]+' export_presets.cfg)
+          cp build/Peridrama-debug.apk "build/Peridrama-${VERSION}.apk"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           ls -lh build/
 
       - name: APK'yı yükle
@@ -125,11 +129,21 @@ jobs:
             export-log.txt
           if-no-files-found: ignore
 
-      - name: Etiketliyse Release'e ekle (yalnızca testler geçtiyse)
-        if: startsWith(github.ref, 'refs/tags/v') && steps.tests.outcome == 'success' && steps.smoke.outcome == 'success'
+      # main dalına ya da "v" etiketine yüklemede, tüm testler geçtiyse APK Releases sayfasına eklenir.
+      # Telefondan: depo → Releases → en üstteki sürüm → .apk dosyasına dokun.
+      - name: Release'e ekle (yalnızca testler geçtiyse)
+        if: (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && steps.tests.outcome == 'success' && steps.smoke.outcome == 'success'
         uses: softprops/action-gh-release@v2
         with:
-          files: build/Peridrama-debug.apk
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('v{0}-derleme{1}', steps.apk.outputs.version, github.run_number) }}
+          name: Peridrama ${{ steps.apk.outputs.version }} (derleme ${{ github.run_number }})
+          target_commitish: ${{ github.sha }}
+          make_latest: "true"
+          body: |
+            Debug APK — telefona kurup denemek içindir (Google Play'e yüklenemez).
+            Birim testleri ve duman testi (ana menü, oda, 2D/2.5D/3D, çevrimdışı dönüş) geçti.
+            Kurulum: APK'yı indir → aç → "bilinmeyen kaynaklara izin ver" → Yükle.
+          files: build/Peridrama-${{ steps.apk.outputs.version }}.apk
 
       - name: Test sonucu
         if: steps.tests.outcome == 'failure' || steps.smoke.outcome == 'failure'
