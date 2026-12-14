@@ -59,6 +59,7 @@ func _ready() -> void:
 	GameState.health_changed.connect(_on_health_changed)
 	GameState.dream_added.connect(_on_dream)
 	GameState.life_phase.connect(_on_life_phase)
+	GameState.social_changed.connect(_on_social)
 	GameState.pet_passed.connect(func(p: Dictionary) -> void:
 		_show_toast("%s huzur içinde aramızdan ayrıldı." % str(p.get("name", ""))))
 	var r: String = RoomActivity.room_for(GameState.character.current_activity)
@@ -513,6 +514,7 @@ func _rebuild_view() -> void:
 		cv.character.item_dropped.connect(_on_item_dropped)
 		cv.character.item_hover.connect(_on_item_hover)
 		cv.pet_tapped.connect(_on_pet_tapped)
+		cv.companion_tapped.connect(_on_companion_tapped)
 		cv.pet_item_dropped.connect(_on_pet_item_dropped)
 		_sync_pets()
 	_sync_view()
@@ -580,6 +582,7 @@ func _process(delta: float) -> void:
 		cv.character.set_sick(HealthSystem.look(c))
 		cv.set_decor(c.decor.get(_room, {}))
 		_sync_pets()
+		_sync_companion()
 		if _overlay == null:
 			cv.character.setup(c.appearance)
 	if stage != _actions_age:
@@ -891,6 +894,64 @@ func _on_pet_item_dropped(pet_id: String, item: String) -> void:
 	_pet_say(pet_id, PetLines.pet_line(pet, "fed_" + r), UiStyle.item_tex(item))
 
 
+# ------------------------------------------------------------------ sosyal hayat
+
+## Misafir (yalnızca oturma odasında) ya da ev arkadaşı (o anki odasında) görünür.
+func _sync_companion() -> void:
+	var cv := _view as CartoonRoomView
+	var c: CharacterData = GameState.character
+	var st: Dictionary = Social.state(c)
+	var vis_id: String = str(st.get("visitor", {}).get("id", ""))
+	var npc: Dictionary = {}
+	var act: String = ""
+	if vis_id != "" and _room == "living":
+		npc = Social.find(c, vis_id)
+		act = "relax_sofa"
+	elif Social.housemate_room(c) == _room:
+		npc = Social.housemate(c)
+		act = str(st.get("hm_activity", ""))
+	if npc.is_empty():
+		cv.set_companion("")
+		return
+	cv.set_companion(str(npc["id"]), npc.get("appearance", {}), LifeClock.stage_for_age(Social.age_of(c, npc)), act)
+
+
+func _on_companion_tapped(npc_id: String) -> void:
+	_pet_say("companion", GameState.chat_with(npc_id))
+	if _view is CartoonRoomView and (_view as CartoonRoomView).companion != null:
+		(_view as CartoonRoomView).companion.react("happy")
+
+
+func _on_social(ev: Dictionary) -> void:
+	var c: CharacterData = GameState.character
+	if c == null:
+		return
+	match str(ev.get("event", "")):
+		"message":
+			var npc: Dictionary = Social.find(c, str(ev.get("npc", "")))
+			_show_toast("%s mesaj attı" % str(npc.get("name", "")))
+			return
+		"news":
+			return
+	var npc2: Dictionary = ev.get("npc", {})
+	var nm: String = str(npc2.get("name", ""))
+	if str(ev.get("activity", "")) != "":
+		# Karakterin kendi seçtiği buluşma sonuçlandı.
+		match str(ev.get("result", "")):
+			"accepted":
+				_show_toast("%s, %s ile görüştü" % [c.display_name, nm])
+			"busy", "declined":
+				_say("%s müsait değilmiş..." % nm)
+		return
+	match str(ev.get("result", "")):
+		"accepted":
+			_react("happy")
+			_say("%s: “%s”" % [nm, str(ev.get("line", ""))], UiStyle.tex("res://assets/ui/fx_heart.svg"), 3.0)
+		"argument":
+			_react("refused")
+			_say(str(ev.get("line", "")))
+
+
 # ------------------------------------------------------------------ mini oyunlar
 
 ## Oyunlar ekranından seçilen oyun. Birlikte oyunlarda karakter önce kabul etmeli.
@@ -983,6 +1044,12 @@ func open_panel(kind: String) -> void:
 			var gp := GamesPanel.new()
 			gp.play.connect(func(gid: String) -> void: start_minigame.call_deferred(gid))
 			_open_overlay(gp)
+		"contacts":
+			_open_overlay(ContactsPanel.new())
+		"messages":
+			var mp := MessagesPanel.new()
+			mp.open_app.connect(func(app: String) -> void: _open_app.call_deferred(app))
+			_open_overlay(mp)
 		"doctor":
 			var dp := DoctorPanel.new()
 			dp.open_app.connect(func(app: String) -> void: _open_app.call_deferred(app))

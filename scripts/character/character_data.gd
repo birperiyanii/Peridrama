@@ -14,9 +14,11 @@ extends RefCounted
 ## v5 = evcil hayvanlar, sokak hayvanı, ilerleme sayaçları, başarımlar, koleksiyonlar,
 ##      mini oyun skorları, beceriler (eski kayıtlarda boş başlar, mevcut veri korunur);
 ## v6 = sağlık durumu (hastalıklar, geçmiş, doğuştan yatkınlıklar), rüyalar, kişilik izi,
-##      yaşamın sonu ve hayvan anıları (eski kayıtlarda boş başlar).
+##      yaşamın sonu ve hayvan anıları (eski kayıtlarda boş başlar);
+## v7 = mahalle (NPC'ler) ve sosyal durum: mesajlar, haberler, misafir, ev arkadaşı
+##      (eski kayıtlarda mahalle ilk açılışta oluşturulur).
 
-const DATA_VERSION := 6
+const DATA_VERSION := 7
 const PLAYER_ID := "player:local"
 
 const PERSONALITY_AXES: Array[String] = [
@@ -81,6 +83,10 @@ var dreams: Array = []                # rüya günlüğü
 var personality_log: Dictionary = {}  # öz değerlendirme için kişilik anlık görüntüsü ve tarihi
 var life_end: Dictionary = {}         # LifeEnd: son dönem ve veda
 var pet_memorial: Array = []          # aramızdan ayrılan hayvanlar
+
+# --- sosyal hayat
+var npcs: Array = []                  # Social: mahalledeki NPC'ler (kendi bakışları "view" içinde)
+var social: Dictionary = {}           # mesajlar, mahalle haberleri, misafir, ev arkadaşı
 
 
 static func create_new(
@@ -164,6 +170,9 @@ func setup_mode(p_mode: String, options: Dictionary, now_unix: float) -> void:
 		MemorySystem.add(self, "activity", "adopted", 0.1, 0.8, now_unix)
 	elif mode == "timeless":
 		start_age = clampf(float(options.get("start_age", 0.0)), 0.0, 79.0)
+	elif mode == "together":
+		# Birlikte Yaşam yetişkinlikte başlar (romantik ilişki yalnızca iki yetişkin arasında).
+		start_age = clampf(float(options.get("start_age", 24.0)), 18.0, 50.0)
 	start_at_age(start_age, now_unix)
 	last_stage = stage(now_unix)
 
@@ -264,6 +273,8 @@ func to_dict() -> Dictionary:
 		"personality_log": personality_log,
 		"life_end": life_end,
 		"pet_memorial": pet_memorial,
+		"npcs": npcs,
+		"social": social,
 		"memories": memories,
 		"journal": journal,
 		"next_memory_id": next_memory_id,
@@ -356,6 +367,8 @@ static func from_dict(d: Dictionary) -> CharacterData:
 	c.personality_log = _dict(d, "personality_log")
 	c.life_end = _dict(d, "life_end")
 	c.pet_memorial = _arr(d, "pet_memorial")
+	c.npcs = _arr(d, "npcs")
+	c.social = _dict(d, "social")
 	c.apply_economy_defaults()
 	HealthSystem.assign_traits(c)
 	for key in ["hair_style", "shirt", "pattern", "accessory"]:

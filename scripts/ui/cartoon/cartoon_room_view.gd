@@ -9,6 +9,11 @@ const FEET := Vector2(360, 1012)
 ## Evcil hayvanların yer noktaları (tasarım koordinatı, ayak/taban ortası).
 const PET_SLOTS: Array[Vector2] = [Vector2(128, 1080), Vector2(572, 1088)]
 const STRAY_SLOT := Vector2(610, 1070)
+## Misafir ya da ev arkadaşı varken hayvanlar sola toplanır.
+const PET_SLOTS_SHARED: Array[Vector2] = [Vector2(110, 1086), Vector2(250, 1118)]
+const COMPANION_FEET := Vector2(578, 1006)
+
+signal companion_tapped(npc_id: String)
 
 signal pet_tapped(pet_id: String)
 signal pet_item_dropped(pet_id: String, item: String)
@@ -29,6 +34,8 @@ var _pets_layer: Control
 var _pet_views: Dictionary = {}     # pet id → PetView
 var _stray_view: PetView = null
 var _stray_species: String = ""
+var companion: CartoonCharacter = null
+var companion_id: String = ""
 
 
 func view_mode() -> String:
@@ -170,6 +177,7 @@ func relayout() -> void:
 		character.position = _home_pos
 	_layout_decor()
 	_layout_pets()
+	_layout_companion()
 
 
 func set_character_present(present: bool, animate: bool = true) -> void:
@@ -252,6 +260,38 @@ func set_pets(list: Array, stray_species: String = "") -> void:
 		_layout_pets.call_deferred()
 
 
+## Misafir ya da ev arkadaşı (NPC). Boş kimlik kaldırır.
+func set_companion(npc_id: String, appearance: Dictionary = {}, p_stage: String = "adult", p_activity: String = "") -> void:
+	if npc_id != companion_id:
+		companion_id = npc_id
+		if companion != null:
+			companion.queue_free()
+			companion = null
+		if npc_id != "":
+			companion = CartoonCharacter.new()
+			add_child(companion)
+			move_child(companion, _pets_layer.get_index() + 1)
+			companion.setup(appearance)
+			companion.set_stage(p_stage)
+			companion.tapped.connect(func() -> void: companion_tapped.emit(companion_id))
+		_layout_companion()
+		_layout_pets()
+	if companion != null:
+		if companion.stage != p_stage:
+			companion.set_stage(p_stage)
+			_layout_companion()
+		companion.set_state("" if p_activity == "idle" else p_activity, "happiness")
+
+
+func _layout_companion() -> void:
+	if companion == null:
+		return
+	var origin := Vector2((size.x - DESIGN.x * _s) / 2.0, (size.y - DESIGN.y * _s) / 2.0)
+	var cs: float = _s * companion.stage_scale() * 0.9
+	companion.scale = Vector2(cs, cs)
+	companion.position = origin + COMPANION_FEET * _s - companion.pivot_offset
+
+
 func pet_view(pet_id: String) -> PetView:
 	if pet_id == "stray":
 		return _stray_view
@@ -260,6 +300,11 @@ func pet_view(pet_id: String) -> PetView:
 
 ## Hayvanın ekrandaki dikdörtgeni (konuşma balonu için).
 func pet_rect(pet_id: String) -> Rect2:
+	if pet_id == "companion":
+		if companion == null:
+			return Rect2()
+		var cs: Vector2 = companion.scale
+		return Rect2(companion.position + companion.pivot_offset * (Vector2.ONE - cs), companion.size * cs)
 	var pv: PetView = pet_view(pet_id)
 	if pv == null:
 		return Rect2()
@@ -275,7 +320,8 @@ func _layout_pets() -> void:
 	var now: float = Time.get_unix_time_from_system()
 	for id in _pet_views.keys():
 		var pv: PetView = _pet_views[id]
-		var slot: Vector2 = PET_SLOTS[mini(i, PET_SLOTS.size() - 1)]
+		var slots: Array[Vector2] = PET_SLOTS_SHARED if companion_id != "" else PET_SLOTS
+		var slot: Vector2 = slots[mini(i, slots.size() - 1)]
 		i += 1
 		var k: float = (0.78 if pv.habitat() != "floor" else 0.62) * float(PetSim.stage(pv.pet, now).get("scale", 1.0))
 		_place_pet(pv, origin + slot * _s, _s * k)

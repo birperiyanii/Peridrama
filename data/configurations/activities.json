@@ -814,6 +814,316 @@
       "min_age": 0,
       "player_only": true,
       "suggestable": false
+    },
+    "call_friend": {
+      "label": "Arkadaşıyla telefonda konuşuyor",
+      "suggest_label": "Bir arkadaşını arasın",
+      "duration_sec": 600,
+      "drivers": {
+        "social": 0.9
+      },
+      "effects": {
+        "social": 10
+      },
+      "emotion_impulses": {
+        "loneliness": -0.15,
+        "happiness": 0.05
+      },
+      "hour_pref": [
+        [
+          10,
+          21,
+          0.1
+        ],
+        [
+          22,
+          24,
+          -0.6
+        ],
+        [
+          0,
+          8,
+          -1.0
+        ]
+      ],
+      "affinity": {
+        "extraversion": 0.4,
+        "talkativeness": 0.5
+      },
+      "emotion_pull": {
+        "loneliness": 0.7
+      },
+      "desire_weight": 0.6,
+      "memory_valence": 0.3,
+      "prop": "item_phone",
+      "want": "Bir arkadaşımla konuşmak istiyorum",
+      "min_age": 6,
+      "requires_social": {
+        "min_role": "friend"
+      }
+    },
+    "meet_friend": {
+      "label": "Arkadaşıyla dışarıda",
+      "suggest_label": "Arkadaşıyla buluşsun",
+      "duration_sec": 2400,
+      "drivers": {
+        "social": 1.0,
+        "fun": 0.5
+      },
+      "effects": {
+        "social": 20,
+        "fun": 12,
+        "energy": -6
+      },
+      "emotion_impulses": {
+        "loneliness": -0.25,
+        "happiness": 0.1,
+        "boredom": -0.2
+      },
+      "hour_pref": [
+        [
+          10,
+          19,
+          0.2
+        ],
+        [
+          20,
+          24,
+          -0.8
+        ],
+        [
+          0,
+          9,
+          -1.2
+        ]
+      ],
+      "affinity": {
+        "extraversion": 0.5,
+        "spontaneity": 0.3
+      },
+      "emotion_pull": {
+        "loneliness": 0.6,
+        "boredom": 0.4
+      },
+      "desire_weight": 0.7,
+      "memory_valence": 0.45,
+      "room": "outside",
+      "place_label": "Arkadaşıyla dışarıda",
+      "place_icon": "res://assets/ui/app_contacts.svg",
+      "prop": "item_ball",
+      "want": "Arkadaşlarımla buluşmak istiyorum",
+      "min_age": 7,
+      "requires_social": {
+        "min_role": "friend"
+      },
+      "weather_pref": {
+        "sunny": 0.2,
+        "rain": -0.6,
+        "storm": -1.5,
+        "snow": 0.0,
+        "cloudy": 0.0
+      }
+    },
+    "talk_phone": {
+      "label": "Telefonda konuşuyor",
+      "suggest_label": "Telefonla arasın",
+      "duration_sec": 600,
+      "drivers": {
+        "social": 0.8
+      },
+      "effects": {},
+      "emotion_impulses": {},
+      "affinity": {
+        "talkativeness": 0.4
+      },
+      "emotion_pull": {
+        "loneliness": 0.5
+      },
+      "base": 0.3,
+      "desire_weight": 0.0,
+      "memory_valence": 0.2,
+      "prop": "item_phone",
+      "want": "",
+      "min_age": 3,
+      "player_only": true,
+      "suggestable": false
+    },
+    "hang_out": {
+      "label": "Arkadaşıyla dışarıda",
+      "suggest_label": "Arkadaşıyla buluşsun",
+      "duration_sec": 3600,
+      "drivers": {
+        "social": 0.9,
+        "fun": 0.5
+      },
+      "effects": {
+        "energy": -6
+      },
+      "emotion_impulses": {},
+      "affinity": {
+        "extraversion": 0.4
+      },
+      "emotion_pull": {
+        "loneliness": 0.5,
+        "boredom": 0.4
+      },
+      "base": 0.3,
+      "desire_weight": 0.0,
+      "memory_valence": 0.3,
+      "room": "outside",
+      "place_label": "Arkadaşıyla dışarıda",
+      "place_icon": "res://assets/ui/app_contacts.svg",
+      "prop": "item_ball",
+      "want": "",
+      "min_age": 6,
+      "player_only": true,
+      "suggestable": false
+    },
+    "date_out": {
+      "label": "Randevuda",
+      "suggest_label": "Randevuya çıksın",
+      "duration_sec": 3600,
+      "drivers": {
+        "social": 0.9,
+        "fun": 0.4
+      },
+      "effects": {
+        "energy": -5
+      },
+      "emotion_impulses": {
+        "excitement": 0.15
+      },
+      "affinity": {
+        "extraversion": 0.3,
+        "courage": 0.3
+      },
+      "emotion_pull": {
+        "loneliness": 0.5
+      },
+      "base": 0.35,
+      "desire_weight": 0.0,
+      "memory_valence": 0.4,
+      "room": "outside",
+      "place_label": "Randevuda",
+      "place_icon": "res://assets/ui/fx_heart.svg",
+      "prop": "",
+      "want": "",
+      "min_age": 18,
+      "player_only": true,
+      "suggestable": false
+    },
+    "host_friend": {
+      "label": "Misafir ağırlıyor",
+      "suggest_label": "Arkadaşını eve çağırsın",
+      "duration_sec": 3600,
+      "drivers": {
+        "social": 0.9,
+        "fun": 0.3
+      },
+      "effects": {},
+      "emotion_impulses": {},
+      "affinity": {
+        "extraversion": 0.3,
+        "warmth": 0.3
+      },
+      "emotion_pull": {
+        "loneliness": 0.5
+      },
+      "base": 0.3,
+      "desire_weight": 0.0,
+      "memory_valence": 0.3,
+      "room": "living",
+      "prop": "item_cookie",
+      "want": "",
+      "min_age": 3,
+      "player_only": true,
+      "suggestable": false
+    },
+    "together_dinner": {
+      "label": "Ev arkadaşıyla yemek yiyor",
+      "suggest_label": "Birlikte yemek yesinler",
+      "duration_sec": 1500,
+      "drivers": {
+        "hunger": 0.8,
+        "social": 0.5
+      },
+      "effects": {
+        "hunger": 40,
+        "social": 10
+      },
+      "emotion_impulses": {
+        "happiness": 0.1,
+        "loneliness": -0.2
+      },
+      "hour_pref": [
+        [
+          12,
+          14,
+          0.3
+        ],
+        [
+          18,
+          21,
+          0.5
+        ]
+      ],
+      "affinity": {
+        "warmth": 0.3,
+        "extraversion": 0.2
+      },
+      "emotion_pull": {
+        "loneliness": 0.4
+      },
+      "desire_weight": 0.5,
+      "memory_valence": 0.4,
+      "room": "kitchen",
+      "prop": "item_soup",
+      "want": "Birlikte yemek yiyelim",
+      "min_age": 18,
+      "requires_social": {
+        "housemate": true
+      }
+    },
+    "together_tv": {
+      "label": "Ev arkadaşıyla film izliyor",
+      "suggest_label": "Birlikte film izlesinler",
+      "duration_sec": 1800,
+      "drivers": {
+        "fun": 0.6,
+        "social": 0.5
+      },
+      "effects": {
+        "fun": 25,
+        "social": 10,
+        "energy": 3
+      },
+      "emotion_impulses": {
+        "happiness": 0.1,
+        "calm": 0.1
+      },
+      "hour_pref": [
+        [
+          19,
+          23,
+          0.4
+        ]
+      ],
+      "affinity": {
+        "warmth": 0.3
+      },
+      "emotion_pull": {
+        "loneliness": 0.4,
+        "boredom": 0.4
+      },
+      "desire_weight": 0.5,
+      "memory_valence": 0.35,
+      "room": "living",
+      "prop": "item_tv",
+      "want": "Birlikte film izleyelim",
+      "min_age": 18,
+      "requires_social": {
+        "housemate": true
+      }
     }
   }
 }

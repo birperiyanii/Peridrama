@@ -303,7 +303,7 @@ func show_create() -> void:
 	_clear()
 	_sliders.clear()
 	_origin = "biological"
-	_start_age = 0.0
+	_start_age = float(_modes_cfg().get("together_start_age", 24)) if _mode == "together" else 0.0
 	var mode_def: Dictionary = _mode_def(_mode)
 	var col := _page_column(30)
 	col.add_child(_header(str(mode_def.get("title", "")), show_modes))
@@ -375,6 +375,18 @@ func show_create() -> void:
 			_age_label.text = "%d yaş" % int(v)
 			_refresh_preview())
 
+	if _mode == "together":
+		form.add_child(_section_title("Başlangıç yaşı"))
+		var ages: Array = []
+		for a in [20, 24, 30, 40]:
+			ages.append([str(a), "%d yaş" % a])
+		form.add_child(_chips(ages, str(int(_start_age)), func(v: String) -> void:
+			_start_age = float(v)
+			_refresh_preview()))
+		var tn := UiStyle.label("Mahallende yaşıtların, komşuların var. Tanış, arkadaş ol; ikiniz de isterseniz sevgili olun ve birlikte yaşayın.", 19, UiStyle.MUTED)
+		tn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		form.add_child(tn)
+
 	form.add_child(_section_title("Yaşam süresi"))
 	var lengths: Array = []
 	for d in _modes_cfg().get("life_lengths", [30, 60, 90]):
@@ -397,7 +409,7 @@ func _preview_stage() -> String:
 	var age: float = 0.0
 	if _mode == "dream_child" and _origin == "adopted":
 		age = float(_modes_cfg().get("adopted_start_age", 5))
-	elif _mode == "timeless":
+	elif _mode == "timeless" or _mode == "together":
 		age = _start_age
 	return LifeClock.stage_for_age(age)
 
@@ -523,7 +535,7 @@ func _on_start() -> void:
 	var options: Dictionary = {"life_days": _life_days, "origin": _origin}
 	if _mode == "dream_child" and _origin == "adopted":
 		options["start_age"] = float(_modes_cfg().get("adopted_start_age", 5))
-	elif _mode == "timeless":
+	elif _mode == "timeless" or _mode == "together":
 		options["start_age"] = _start_age
 	var name_text: String = _name_edit.text.strip_edges()
 	if name_text == "":

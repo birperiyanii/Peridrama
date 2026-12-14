@@ -269,6 +269,56 @@ func _run() -> void:
 	await _shot("bebek", 1.0)
 	home_b.queue_free()
 	GameState.stop()
+	await _wait(0.1)
+	# Birlikte Yaşam: yetişkin karakter, mahalle, ev arkadaşı (yuva 2 kenara alınıp yeniden kullanılır)
+	LifeArchive.retire_slot(2, GameState.now())
+	GameState.new_game(2, "Deniz", {"skin_color": "#e0aa7e", "hair_color": "#2b1d18", "hair_style": "curly", "shirt": "shirt_mint"}, {"extraversion": 0.6}, "together", {"life_days": 30, "start_age": 26.0})
+	var dz: CharacterData = GameState.character
+	var mate: Dictionary = {}
+	for npc in dz.npcs:
+		if str(npc["role"]) == "peer":
+			mate = npc
+			break
+	for k in ["affection", "closeness", "trust", "romantic_attraction"]:
+		Relationship.add(Social.rel(dz, mate), k, 0.7)
+		mate["view"][k] = 0.75
+	var other: Dictionary = dz.npcs[1] if str(dz.npcs[0]["id"]) == str(mate["id"]) else dz.npcs[0]
+	Relationship.add(Social.rel(dz, other), "affection", 0.4)
+	Relationship.add(Social.rel(dz, other), "closeness", 0.4)
+	for d in 4:
+		Social.daily(dz, GameState.now() - (4 - d) * 86400.0, GameState.sim.rng)
+	var home_t: Node = load("res://scenes/main/home.tscn").instantiate()
+	add_child(home_t)
+	await _wait(0.6)
+	home_t.call("open_panel", "contacts")
+	await _shot("rehber", 0.6)
+	var cpanel: Variant = home_t.get("_overlay")
+	if cpanel != null:
+		cpanel.call("show_person", str(mate["id"]))
+	await _shot("rehber-kisi", 0.5)
+	home_t.call("close_overlay")
+	home_t.call("open_panel", "messages")
+	await _shot("mesajlar", 0.5)
+	var mpanel: Variant = home_t.get("_overlay")
+	if mpanel != null:
+		mpanel.call("show_tab", "news")
+	await _shot("mahalle-haberleri", 0.4)
+	home_t.call("close_overlay")
+	Social.set_role(dz, mate, "partner", true)
+	Social.set_role(dz, mate, "housemate", true)
+	Social.state(dz)["housemate"] = str(mate["id"])
+	Social.state(dz)["hm_activity"] = "relax_sofa"
+	Social.state(dz)["hm_left"] = 9999.0
+	GameState.sim.start_activity("together_tv")
+	home_t.call("set_room", "living", false)
+	await _wait(0.5)
+	home_t.call("_on_companion_tapped", str(mate["id"]))
+	await _shot("birlikte-yasam", 0.5)
+	GameState.sim.start_activity("meet_friend")
+	home_t.call("set_room", "living", false)
+	await _shot("arkadasiyla-disarida", 0.6)
+	home_t.queue_free()
+	GameState.stop()
 	GameState.new_game(3, "Nine", {"skin_color": "#f6d5b8", "hair_color": "#4a3123", "hair_style": "bun", "shirt": "shirt_lavender"}, {}, "timeless", {"life_days": 30, "start_age": 72.0})
 	var home_e: Node = load("res://scenes/main/home.tscn").instantiate()
 	add_child(home_e)

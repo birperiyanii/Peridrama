@@ -18,6 +18,7 @@ signal health_event(event: Dictionary)
 signal dream_added(dream: Dictionary)
 signal life_event(kind: String)        # "final_started" | "ended"
 signal pet_passed(pet: Dictionary)
+signal social_event(event: Dictionary)
 
 var c: CharacterData
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -60,6 +61,7 @@ func tick(real_dt: float, now_unix: float) -> void:
 	var le: String = LifeEnd.tick(c, dt, now_unix, rng)
 	if le != "":
 		_on_life_event(le, now_unix)
+	Social.tick(c, dt, now_unix, rng)
 	_day_check_timer += real_dt
 	if _day_check_timer >= 10.0:
 		_day_check_timer = 0.0
@@ -138,6 +140,11 @@ func _bt_finish(_ctx: Dictionary, _dt: float) -> int:
 	var started: Dictionary = HealthSystem.on_activity(c, id, _now, rng)
 	if not started.is_empty():
 		health_event.emit({"event": "start", "id": started["id"]})
+	if ActivityDB.get_def(id).has("requires_social"):
+		var res: Dictionary = Social.on_character_activity(c, id, _now, rng)
+		if not res.is_empty():
+			res["activity"] = id
+			social_event.emit(res)
 	DesireSystem.fulfill(c, id)
 	c.last_activity = id
 	activities_finished += 1
@@ -254,6 +261,7 @@ func catch_up(elapsed_sec: float, now_unix: float) -> Dictionary:
 		if le != "":
 			life = le
 			_on_life_event(le, t)
+		Social.daily(c, t, rng)
 		EmotionSystem.update(c, dt)
 		DesireSystem.tick(c, rng, dt, t)
 		var pick: Dictionary = UtilityAI.choose(c, rng, LifeClock.local_hour(t), t)
@@ -351,6 +359,8 @@ func _check_day_roll(now_unix: float) -> void:
 	if c.last_day_key == key:
 		return
 	c.last_day_key = key
+	for ev in Social.daily(c, now_unix, rng):
+		social_event.emit(ev)
 	Reflection.drift(c)
 	# Öz değerlendirme 5 yaşından itibaren (bebek kendine dair sayfa yazmaz).
 	if c.age_cache >= 5.0:

@@ -71,6 +71,8 @@ static func is_eligible(c: CharacterData, id: String) -> bool:
 		return false
 	if bool(def.get("only_if_sick", false)) and not HealthSystem.is_sick(c):
 		return false
+	if def.has("requires_social") and not Social.matches(c, def["requires_social"]):
+		return false
 	if HealthSystem.blocks(c, id):
 		return false
 	var limits: Dictionary = def.get("only_if_below", {})

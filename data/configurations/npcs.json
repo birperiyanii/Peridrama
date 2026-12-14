@@ -1,0 +1,236 @@
+{
+ "schema_version": 1,
+ "names": [
+  "Ece",
+  "Mert",
+  "Zeynep",
+  "Can",
+  "Elif",
+  "Emre",
+  "Defne",
+  "Kerem",
+  "Ada",
+  "Deniz",
+  "Selin",
+  "Arda",
+  "Nehir",
+  "Barış",
+  "İpek",
+  "Kaan",
+  "Lale",
+  "Onur",
+  "Su",
+  "Tuna",
+  "Melis",
+  "Efe",
+  "Yaren",
+  "Ozan"
+ ],
+ "elder_names": [
+  "Nermin",
+  "Hasan",
+  "Saadet",
+  "Rıza",
+  "Gülten",
+  "Cemil"
+ ],
+ "cast": [
+  {
+   "role": "peer",
+   "offset": [
+    -1.5,
+    1.5
+   ],
+   "count": 4
+  },
+  {
+   "role": "neighbor",
+   "offset": [
+    22.0,
+    36.0
+   ],
+   "count": 2
+  },
+  {
+   "role": "elder_neighbor",
+   "offset": [
+    48.0,
+    60.0
+   ],
+   "count": 1
+  }
+ ],
+ "role_labels": {
+  "acquaintance": "Tanıdık",
+  "neighbor": "Komşu",
+  "friend": "Arkadaş",
+  "best_friend": "Yakın arkadaş",
+  "partner": "Sevgili",
+  "housemate": "Ev arkadaşı",
+  "rival": "Küs"
+ },
+ "romance_min_age": 18,
+ "romance_max_age_gap": 12,
+ "contact_decay_per_day": 0.015,
+ "npc_initiate_chance": 0.35,
+ "news_chance_per_day": 0.6,
+ "conflict_chance": 0.06,
+ "max_messages": 40,
+ "interactions": {
+  "call": {
+   "label": "Ara",
+   "icon": "res://assets/items/item_phone.svg",
+   "effects": {
+    "social": 12
+   },
+   "dims": {
+    "affection": 0.02,
+    "closeness": 0.02,
+    "familiarity": 0.03
+   }
+  },
+  "invite": {
+   "label": "Eve davet et",
+   "icon": "res://assets/ui/room_living.svg",
+   "effects": {
+    "social": 25,
+    "fun": 10
+   },
+   "dims": {
+    "affection": 0.04,
+    "closeness": 0.04,
+    "familiarity": 0.04
+   },
+   "visit_sec": 3600
+  },
+  "meet": {
+   "label": "Dışarıda buluş",
+   "icon": "res://assets/ui/room_garden.svg",
+   "effects": {
+    "social": 25,
+    "fun": 15
+   },
+   "dims": {
+    "affection": 0.04,
+    "closeness": 0.05,
+    "familiarity": 0.04
+   },
+   "outside_sec": 3600
+  },
+  "date": {
+   "label": "Randevuya çık",
+   "icon": "res://assets/ui/fx_heart.svg",
+   "effects": {
+    "social": 20,
+    "fun": 15
+   },
+   "dims": {
+    "affection": 0.05,
+    "closeness": 0.05,
+    "romantic_attraction": 0.08
+   },
+   "outside_sec": 3600,
+   "adult": true
+  },
+  "confess": {
+   "label": "Sevgili olmayı teklif et",
+   "icon": "res://assets/ui/fx_heart.svg",
+   "adult": true,
+   "needs": {
+    "affection": 0.5,
+    "romantic_attraction": 0.4
+   }
+  },
+  "move_in": {
+   "label": "Birlikte yaşamayı teklif et",
+   "icon": "res://assets/ui/app_shelter.svg",
+   "mode": "together",
+   "adult": true,
+   "needs": {
+    "affection": 0.55,
+    "closeness": 0.55,
+    "trust": 0.45
+   }
+  },
+  "apologize": {
+   "label": "Barışmayı dene",
+   "icon": "res://assets/ui/need_social.svg",
+   "needs_role": "rival"
+  }
+ },
+ "lines": {
+  "accept": [
+   "Olur, çok sevinirim!",
+   "Harika fikir!",
+   "Tamam, geliyorum!"
+  ],
+  "busy": [
+   "Şu an okuldayım, sonra konuşalım.",
+   "Şu an işteyim, akşam olur mu?"
+  ],
+  "decline": [
+   "Bugün pek havamda değilim.",
+   "Başka zaman olur mu?",
+   "Biraz yorgunum, kusura bakma."
+  ],
+  "confess_yes": [
+   "Ben de seni çok seviyorum!",
+   "Evet! Bunu bekliyordum."
+  ],
+  "confess_no": [
+   "Seni çok seviyorum ama arkadaş kalalım.",
+   "Henüz hazır değilim, biraz zaman ver."
+  ],
+  "move_yes": [
+   "Birlikte yaşamak mı? Evet!",
+   "Çok isterim, eşyalarımı topluyorum!"
+  ],
+  "move_no": [
+   "Bunun için biraz erken, değil mi?",
+   "Önce biraz daha tanışalım."
+  ],
+  "apology_yes": [
+   "Tamam, unutalım gitsin.",
+   "Ben de özür dilerim, barışalım."
+  ],
+  "apology_no": [
+   "Biraz daha zamana ihtiyacım var.",
+   "Hâlâ kırgınım."
+  ],
+  "argument": [
+   "Bugün biraz tartıştık.",
+   "Aramızda küçük bir kırgınlık oldu."
+  ],
+  "visit_chat": [
+   "Evin çok güzelmiş!",
+   "Bugün neler yaptın?",
+   "Seninle vakit geçirmek iyi geliyor.",
+   "Bunu sana anlatmam lazım..."
+  ]
+ },
+ "npc_messages": [
+  "{name}: Bugün parka gelsene!",
+  "{name}: Seni düşündüm, nasılsın?",
+  "{name}: Yeni bir oyun buldum, birlikte oynayalım mı?",
+  "{name}: Hafta sonu ne yapıyorsun?"
+ ],
+ "news": {
+  "friends": "{a} ile {b} yakın arkadaş oldu.",
+  "argue": "{a} ile {b} tartıştı.",
+  "makeup": "{a} ile {b} barıştı.",
+  "couple": "{a} ile {b} birlikte yürüyüşe çıktı."
+ },
+ "housemate_activities": [
+  "relax_sofa",
+  "watch_tv",
+  "read_book",
+  "eat_meal",
+  "water_plants",
+  "chat_phone",
+  "sleep"
+ ],
+ "together_bonus": {
+  "social": 8,
+  "fun": 6
+ }
+}

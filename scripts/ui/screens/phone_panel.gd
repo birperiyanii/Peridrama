@@ -41,6 +41,8 @@ func _build() -> void:
 		["wallet", "Cüzdan", "res://assets/ui/app_wallet.svg"],
 		["calendar", "Takvim", "res://assets/ui/app_calendar.svg"],
 		["wardrobe", "Gardırop", "res://assets/ui/btn_wardrobe.svg"],
+		["contacts", "Rehber", "res://assets/ui/app_contacts.svg"],
+		["messages", "Mesajlar%s" % (" (%d)" % Social.unread(GameState.character) if Social.unread(GameState.character) > 0 else ""), "res://assets/ui/app_messages.svg"],
 		["doctor", "Doktor", "res://assets/ui/app_doctor.svg"],
 		["pharmacy", "Eczane", "res://assets/ui/app_pharmacy.svg"],
 		["shelter", "Barınak", "res://assets/ui/app_shelter.svg"],

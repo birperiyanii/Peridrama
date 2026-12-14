@@ -11,6 +11,8 @@ const LIFE_EVENTS: Dictionary = {
 	"pet_adopted": ["Yeni bir dost edindi", "res://assets/ui/btn_pets.svg"],
 	"pet_lost": ["Can dostuna veda etti", "res://assets/ui/grave.svg"],
 	"final_days": ["Son günlerine girdi", "res://assets/ui/need_health.svg"],
+	"became_partner": ["Sevgili oldular", "res://assets/ui/fx_heart.svg"],
+	"moved_in": ["Birlikte yaşamaya başladılar", "res://assets/ui/app_shelter.svg"],
 }
 const TYPE_TEXT: Dictionary = {
 	"player_accepted": "Önerini kabul etti",
@@ -23,6 +25,9 @@ const TYPE_TEXT: Dictionary = {
 	"minigame": "Birlikte oyun oynadık",
 	"health": "Hastalandı",
 	"health_recovered": "İyileşti",
+	"social_confess_no": "Teklifi şimdilik geri çevrildi",
+	"social_move_in_no": "Birlikte yaşama teklifi ertelendi",
+	"social_apologize_no": "Barışmak için zamana ihtiyaç var",
 }
 
 
@@ -115,6 +120,12 @@ func _describe(m: Dictionary) -> Array:
 	if type == "health" or type == "health_recovered":
 		var hd: Dictionary = HealthSystem.def(act)
 		return ["%s: %s" % [str(TYPE_TEXT[type]), str(hd.get("label", "")).to_lower()], str(hd.get("icon", "res://assets/ui/need_health.svg"))]
+	if type == "social":
+		var parts: PackedStringArray = act.split(":")
+		var who: Dictionary = Social.find(GameState.character, parts[1] if parts.size() > 1 else "")
+		var what: String = {"call": "Telefonda konuştu", "invite": "Eve misafir geldi", "meet": "Arkadaşıyla buluştu",
+			"date": "Randevuya çıktı", "argument": "Tartıştılar", "makeup": "Barıştılar"}.get(parts[0], "Arkadaşıyla vakit geçirdi")
+		return ["%s%s" % [what, (": " + str(who.get("name", ""))) if not who.is_empty() else ""], "res://assets/ui/app_contacts.svg"]
 	if type == "minigame":
 		var g: Dictionary = MiniGames.game_def(act)
 		return ["%s: %s" % [str(TYPE_TEXT[type]), str(g.get("label", ""))], str(g.get("icon", "res://assets/ui/app_games.svg"))]

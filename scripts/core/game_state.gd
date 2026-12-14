@@ -17,6 +17,7 @@ signal health_changed(event: Dictionary)
 signal dream_added(dream: Dictionary)
 signal life_phase(kind: String)          # "final_started" | "ended"
 signal pet_passed(pet: Dictionary)
+signal social_changed(event: Dictionary)
 
 var character: CharacterData = null
 var sim: SimEngine = null
@@ -52,6 +53,9 @@ func new_game(
 	var now: float = Time.get_unix_time_from_system()
 	character = CharacterData.create_new(p_name, appearance, tendencies, now, int(now) ^ hash(p_name))
 	character.setup_mode(mode, options, now)
+	var cast_rng := RandomNumberGenerator.new()
+	cast_rng.seed = int(now) ^ hash(character.id)
+	Social.generate_cast(character, now, cast_rng)
 	var shirt: String = str(character.appearance.get("shirt", ""))
 	if shirt != "" and not character.wardrobe.has(shirt):
 		character.wardrobe.append(shirt)
@@ -67,6 +71,10 @@ func continue_game(p_slot: int) -> bool:
 	if loaded == null:
 		return false
 	character = loaded
+	if character.npcs.is_empty():
+		var cast_rng := RandomNumberGenerator.new()
+		cast_rng.seed = hash(character.id)
+		Social.generate_cast(character, Time.get_unix_time_from_system(), cast_rng)
 	_start(p_slot)
 	var now: float = Time.get_unix_time_from_system()
 	var elapsed: float = maxf(0.0, now - character.last_saved_unix)
@@ -94,6 +102,7 @@ func _start(p_slot: int) -> void:
 	sim.life_event.connect(func(kind: String) -> void:
 		life_phase.emit(kind)
 		save_now())
+	sim.social_event.connect(func(ev: Dictionary) -> void: social_changed.emit(ev))
 	sim.pet_passed.connect(func(p: Dictionary) -> void:
 		pet_passed.emit(p)
 		pets_changed.emit()
@@ -264,6 +273,75 @@ func _on_activity_finished(id: String) -> void:
 		Progress.bump(character, "snow_play")
 	if id == "visit_doctor":
 		_finish_doctor_visit()
+
+
+# ---------------------------------------------------------------- sosyal hayat
+
+const SOCIAL_ACTIVITY: Dictionary = {"call": "talk_phone", "meet": "hang_out", "date": "date_out", "invite": "host_friend"}
+
+
+## Oyuncunun önerdiği sosyal etkileşim. İki taraf da karar verir: önce karakter (öneri sistemiyle,
+## ya da teklif için kendi duygularıyla), sonra NPC. Dönüş: {result, line, who}
+##   result: "accepted" | "refused" (karakter istemedi) | "busy" | "declined" (NPC istemedi) |
+##           "argument" | "blocked" (+ reason) | "postponed" | "undecided"
+func social_interact(npc_id: String, kind: String) -> Dictionary:
+	if character == null:
+		return {}
+	var npc: Dictionary = Social.find(character, npc_id)
+	if npc.is_empty():
+		return {"result": "blocked", "reason": "unknown"}
+	var why: String = Social.blocked_reason(character, npc, kind)
+	if why != "":
+		return {"result": "blocked", "reason": why}
+	if RoomActivity.is_outside(character.current_activity):
+		return {"result": "blocked", "reason": "away"}
+	var d: Dictionary = Social.dims(character, npc)
+	if SOCIAL_ACTIVITY.has(kind):
+		var own: String = sim.suggest(str(SOCIAL_ACTIVITY[kind]), now())
+		if own != "accepted":
+			return {"result": "refused" if own == "refused" else own, "who": "self"}
+	else:
+		# Teklifler için karakterin kendi duyguları yeterli mi?
+		var feel: float = 0.0
+		match kind:
+			"confess":
+				feel = float(d.get("affection", 0.0)) + float(d.get("romantic_attraction", 0.0))
+			"move_in":
+				feel = float(d.get("affection", 0.0)) + float(d.get("closeness", 0.0))
+			"apologize":
+				feel = 1.0 - float(d.get("resentment", 0.0)) + 0.3 * float(character.personality.get("warmth", 0.0))
+		if feel < 0.8:
+			return {"result": "refused", "who": "self"}
+	var res: Dictionary = Social.interact(character, npc_id, kind, now(), sim.rng)
+	var r: String = str(res.get("result", ""))
+	if SOCIAL_ACTIVITY.has(kind) and r != "accepted":
+		sim.start_activity("idle")
+	social_changed.emit(res)
+	_check_achievements()
+	save_now()
+	return res
+
+
+## Misafire ya da ev arkadaşına dokunmak: kısa sohbet.
+func chat_with(npc_id: String) -> String:
+	if character == null:
+		return ""
+	var npc: Dictionary = Social.find(character, npc_id)
+	if npc.is_empty():
+		return ""
+	Relationship.add(Social.rel(character, npc), "familiarity", 0.01)
+	Relationship.add({"dims": npc["view"]}, "affection", 0.005)
+	NeedsSystem.apply_effects(character, {"social": 3})
+	npc["last_contact"] = now()
+	var lines: Array = Social.cfg().get("lines", {}).get("visit_chat", [""])
+	return "%s: %s" % [str(npc["name"]), str(lines[sim.rng.randi() % lines.size()])]
+
+
+func mark_messages_read() -> void:
+	if character == null:
+		return
+	for m in Social.state(character).get("messages", []):
+		m["read"] = true
 
 
 # ---------------------------------------------------------------- yaşamın sonu

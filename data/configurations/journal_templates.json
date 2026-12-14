@@ -292,6 +292,70 @@
         "id": "e_pt2",
         "text": "Birlikte oynadık, çok güldüm."
       }
+    ],
+    "call_friend": [
+      {
+        "id": "e_cf1",
+        "text": "Bir arkadaşımı aradım, uzun uzun konuştuk."
+      },
+      {
+        "id": "e_cf2",
+        "text": "Telefonda arkadaşımla dertleştim."
+      }
+    ],
+    "meet_friend": [
+      {
+        "id": "e_mf1",
+        "text": "Arkadaşlarımla dışarıda buluştum, çok güldük."
+      },
+      {
+        "id": "e_mf2",
+        "text": "Dışarıda arkadaşımla vakit geçirdim."
+      }
+    ],
+    "hang_out": [
+      {
+        "id": "e_ho1",
+        "text": "Arkadaşımla buluştuk, iyi ki gitmişim."
+      }
+    ],
+    "date_out": [
+      {
+        "id": "e_do1",
+        "text": "Bugün bir randevum vardı. Kalbim hâlâ hızlı atıyor."
+      },
+      {
+        "id": "e_do2",
+        "text": "Randevuya çıktık; zaman nasıl geçti anlamadım."
+      }
+    ],
+    "host_friend": [
+      {
+        "id": "e_hf1",
+        "text": "Eve misafir geldi, birlikte çay içtik."
+      },
+      {
+        "id": "e_hf2",
+        "text": "Arkadaşım bize geldi, ev şenlendi."
+      }
+    ],
+    "together_dinner": [
+      {
+        "id": "e_td1",
+        "text": "Ev arkadaşımla birlikte yemek yedik, sohbet çok güzeldi."
+      }
+    ],
+    "together_tv": [
+      {
+        "id": "e_tt1",
+        "text": "Akşam birlikte film izledik, battaniyenin altında."
+      }
+    ],
+    "talk_phone": [
+      {
+        "id": "e_tp1",
+        "text": "Telefonda konuştuk; sesini duymak iyi geldi."
+      }
     ]
   },
   "tail_pos": [

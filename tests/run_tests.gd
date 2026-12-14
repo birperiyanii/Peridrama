@@ -29,6 +29,8 @@ func _init() -> void:
 		t_health_risk_and_traits, t_medicine_flow,
 		t_dreams, t_dream_from_sleep, t_personality_drift_and_reflection, t_life_end_not_sudden,
 		t_life_end_paused_and_young, t_pet_farewell, t_life_archive,
+		t_social_cast, t_social_two_sided, t_social_romance_adults_only, t_social_move_in,
+		t_social_daily, t_social_autonomous,
 	]
 	for t in tests:
 		print("# ", t.get_method())
@@ -1018,3 +1020,174 @@ func t_life_archive() -> void:
 	LifeArchive.retire_slot(3, T0 + 5.0)
 	_check(not SaveManager.slot_exists(3), "yuva yeni hayat için boşaldı")
 	_check(FileAccess.file_exists(SaveManager.slot_path(3, ".retired_%d" % int(T0 + 5.0))), "eski kayıt silinmedi, kenara alındı")
+
+
+
+# ---------------------------------------------------------------- Paket 4: sosyal hayat
+
+func _social_char(seed_value: int, age: float, mode: String = "classic") -> CharacterData:
+	var c := _make(seed_value)
+	c.mode = mode
+	c.start_at_age(age, T0)
+	c.age_years(T0)
+	Social.generate_cast(c, T0, _rng(seed_value))
+	return c
+
+
+## Hafta sonu öğle saati (kimse okulda/işte değil): T0'dan sonraki ilk cumartesi 12:00 civarı.
+func _weekend_noon() -> float:
+	var t: float = T0
+	for i in 14 * 24:
+		var d: Dictionary = LifeClock.local_datetime(t)
+		if int(d["weekday"]) == 6 and int(d["hour"]) == 12:
+			return t
+		t += 3600.0
+	return T0
+
+
+func t_social_cast() -> void:
+	var c := _social_char(110, 10.0)
+	_check(c.npcs.size() == 7, "mahallede 7 kişi")
+	var peers: int = 0
+	for npc in c.npcs:
+		if str(npc["role"]) == "peer":
+			peers += 1
+			if peers == 1:
+				_check(absf(Social.age_of(c, npc) - 10.0) <= 1.6, "yaşıt yaşı yakın")
+	_check(peers == 4, "4 yaşıt")
+	var n0: int = c.npcs.size()
+	Social.generate_cast(c, T0, _rng(1))
+	_check(c.npcs.size() == n0, "mahalle bir kez oluşturuluyor")
+	var d: Dictionary = c.to_dict()
+	var back := CharacterData.from_dict(d)
+	_check(back.npcs.size() == 7 and CharacterData.DATA_VERSION >= 7, "mahalle kayda yazılıyor")
+
+
+func t_social_two_sided() -> void:
+	var c := _social_char(111, 25.0)
+	var r := _rng(111)
+	var t: float = _weekend_noon()
+	var npc: Dictionary = c.npcs[0]
+	var seen: Dictionary = {}
+	for i in 80:
+		var res: Dictionary = Social.interact(c, str(npc["id"]), "meet", t + i * 60.0, r)
+		seen[str(res["result"])] = true
+		if Social.has_role(c, npc, "rival"):
+			Social.set_role(c, npc, "rival", false)
+	_check(seen.has("accepted"), "NPC buluşmayı kabul edebiliyor")
+	_check(seen.has("declined") or seen.has("argument"), "NPC bazen istemiyor ya da tartışma çıkıyor")
+	var mine: float = float(Social.dims(c, npc)["affection"])
+	var theirs: float = float(npc["view"]["affection"])
+	_check(mine > 0.1 and theirs > 0.1, "iki tarafın bakışı da değişti")
+	var npc2: Dictionary = c.npcs[1]
+	for i in 30:
+		Social._argument(c, npc2, t)
+	_check(Social.role_of(c, npc2) == "rival", "sık tartışma küslüğe dönüştü")
+	_check(Social.blocked_reason(c, npc2, "meet") == "rival", "küsken buluşulmuyor")
+	_check(Social.blocked_reason(c, npc2, "apologize") == "", "barışmayı denemek mümkün")
+
+
+func t_social_romance_adults_only() -> void:
+	var kid := _social_char(112, 12.0)
+	for npc in kid.npcs:
+		if str(npc["role"]) == "peer":
+			_check(Social.blocked_reason(kid, npc, "confess") == "not_adult", "çocukken romantik teklif yok")
+			_check(Social.blocked_reason(kid, npc, "date") == "not_adult", "çocukken randevu yok")
+	var teen := _social_char(113, 17.0)
+	var ok_teen: bool = true
+	for npc in teen.npcs:
+		if Social.romance_ok(teen, npc):
+			ok_teen = false
+	_check(ok_teen, "17 yaşında hiçbir romantik ilişki açılmıyor")
+	var adult := _social_char(114, 26.0)
+	var peer: Dictionary = {}
+	for npc in adult.npcs:
+		if str(npc["role"]) == "peer":
+			peer = npc
+	_check(Social.romance_ok(adult, peer), "iki yetişkin arasında romantik ilişki mümkün")
+	var elder: Dictionary = {}
+	for npc in adult.npcs:
+		if str(npc["role"]) == "elder_neighbor":
+			elder = npc
+	_check(not Social.romance_ok(adult, elder), "yaş farkı büyükse romantik seçenek yok")
+	var r := _rng(114)
+	var t: float = _weekend_noon()
+	var res: Dictionary = Social.interact(adult, str(peer["id"]), "confess", t, r)
+	_check(str(res["result"]) == "declined", "NPC henüz hazır değilken teklifi geri çeviriyor")
+	peer["view"]["affection"] = 0.9
+	peer["view"]["romantic_attraction"] = 0.9
+	var got: bool = false
+	for i in 10:
+		if str(Social.interact(adult, str(peer["id"]), "confess", t + i, r)["result"]) == "accepted":
+			got = true
+			break
+	_check(got and Social.role_of(adult, peer) == "partner", "karşılıklı sevgide sevgili oldular")
+
+
+func t_social_move_in() -> void:
+	var c := _social_char(115, 28.0, "classic")
+	var peer: Dictionary = {}
+	for npc in c.npcs:
+		if str(npc["role"]) == "peer":
+			peer = npc
+	Social.set_role(c, peer, "partner", true)
+	_check(Social.blocked_reason(c, peer, "move_in") == "mode", "Klasik Yaşam'da birlikte yaşama yok")
+	var t := _social_char(116, 28.0, "together")
+	var p2: Dictionary = {}
+	for npc in t.npcs:
+		if str(npc["role"]) == "peer":
+			p2 = npc
+	_check(Social.blocked_reason(t, p2, "move_in") == "not_close", "yakın değilken teklif edilemez")
+	Social.set_role(t, p2, "partner", true)
+	p2["view"]["affection"] = 0.95
+	p2["view"]["closeness"] = 0.95
+	p2["view"]["trust"] = 0.9
+	var r := _rng(116)
+	var got: bool = false
+	for i in 10:
+		if str(Social.interact(t, str(p2["id"]), "move_in", _weekend_noon() + i, r)["result"]) == "accepted":
+			got = true
+			break
+	_check(got and str(Social.housemate(t).get("id", "")) == str(p2["id"]), "birlikte yaşamaya başladılar")
+	_check(ActivityDB.is_eligible(t, "together_tv"), "ev arkadaşıyla film izlenebilir")
+	for i in 20:
+		Social.tick(t, 700.0, _weekend_noon() + 3600.0 + i * 700.0, r)
+	_check(Social.housemate_room(t) != "" or str(Social.state(t).get("hm_activity", "")) == "at_work", "ev arkadaşı evde kendi işini yapıyor")
+
+
+func t_social_daily() -> void:
+	var c := _social_char(117, 30.0)
+	var r := _rng(117)
+	var npc: Dictionary = c.npcs[0]
+	Relationship.add(Social.rel(c, npc), "closeness", 0.5)
+	var before: float = float(Social.dims(c, npc)["closeness"])
+	var msgs: int = 0
+	var news: int = 0
+	for day in 20:
+		for ev in Social.daily(c, T0 + (day + 4) * 86400.0, r):
+			if str(ev["event"]) == "message":
+				msgs += 1
+			else:
+				news += 1
+	_check(float(Social.dims(c, npc)["closeness"]) < before, "görüşülmeyince yakınlık azaldı")
+	_check(msgs > 0, "NPC'ler kendiliğinden mesaj atıyor (%d)" % msgs)
+	_check(news > 3, "mahalle haberleri oluşuyor (%d)" % news)
+	_check(Social.daily(c, T0 + 23.0 * 86400.0, r).is_empty(), "aynı gün ikinci kez işlenmiyor")
+	var sim := SimEngine.new(c, 117)
+	var n0: int = Social.state(c)["news"].size()
+	sim.catch_up(4.0 * 86400.0, T0 + 40.0 * 86400.0)
+	_check(Social.state(c)["news"].size() >= n0, "sen yokken de mahalle yaşıyor")
+
+
+func t_social_autonomous() -> void:
+	var c := _social_char(118, 20.0)
+	_check(not ActivityDB.is_eligible(c, "call_friend"), "arkadaşı yokken arkadaşını aramaz")
+	var npc: Dictionary = c.npcs[0]
+	Relationship.add(Social.rel(c, npc), "affection", 0.5)
+	Relationship.add(Social.rel(c, npc), "closeness", 0.5)
+	_check(ActivityDB.is_eligible(c, "call_friend"), "arkadaşı varken arayabilir")
+	var res: Dictionary = Social.on_character_activity(c, "call_friend", _weekend_noon(), _rng(118))
+	_check(res.has("result"), "karakterin kendi araması sonuçlandı (%s)" % str(res.get("result", "")))
+	_check(not ActivityDB.is_eligible(c, "together_dinner"), "ev arkadaşı yokken birlikte yemek yok")
+	var baby := _social_char(119, 1.0)
+	_check(Social.blocked_reason(baby, baby.npcs[0], "call") == "too_young", "bebek telefon edemez")
