@@ -350,7 +350,9 @@ func t_rooms_config() -> void:
 	var rooms_ok: bool = true
 	for act in ActivityDB.ids():
 		var room: String = RoomActivity.room_for(act)
-		if room != "" and not ids.has(room):
+		if room != "" and room != "outside" and not ids.has(room):
+			rooms_ok = false
+		if room == "outside" and not ActivityDB.get_def(act).has("place_label"):
 			rooms_ok = false
 	_check(rooms_ok, "her aktivitenin odası tanımlı")
 	var modes: Array = PConfig.load_json("res://data/configurations/modes.json").get("modes", [])
@@ -729,7 +731,8 @@ func t_health_start_and_recover() -> void:
 	HealthSystem.tick(c, 3600.0, T0 + 3600.0, r)
 	_check(float(c.needs["health"]) < h0, "hastalık sağlığı azaltıyor")
 	_check(float(c.needs["energy"]) < e0, "enerji daha hızlı düşüyor")
-	var events: Array = HealthSystem.tick(c, float(cond["total"]) + 10.0, T0 + 200000.0, r)
+	# Uzun adım "uygulama kapalı" olarak verilir: yeni hastalık başlamaz, yalnızca iyileşme ilerler.
+	var events: Array = HealthSystem.tick(c, float(cond["total"]) + 10.0, T0 + 200000.0, r, true)
 	var recovered: bool = false
 	for ev in events:
 		if str(ev["event"]) == "recovered":
