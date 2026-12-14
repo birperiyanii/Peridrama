@@ -60,10 +60,10 @@ func _refresh() -> void:
 	var ids: Array = ItemDB.in_shop(shop_id)
 	ids.sort()
 	for id in ids:
-		_grid.add_child(_card(str(id)))
+		_grid.add_child(_item_card(str(id)))
 
 
-func _card(id: String) -> Control:
+func _item_card(id: String) -> Control:
 	var c: CharacterData = GameState.character
 	var def: Dictionary = ItemDB.get_def(id)
 	var p := PanelContainer.new()
